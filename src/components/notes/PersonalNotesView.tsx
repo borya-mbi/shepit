@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus, Loader2, FolderOpen, MoreHorizontal, Pencil, Trash2, Check } from "lucide-react";
+import { Plus, Loader2, FolderOpen, MoreHorizontal, Pencil, Trash2, Check, Upload } from "lucide-react";
 import { Button } from "../ui/button";
 import {
   DropdownMenu,
@@ -48,6 +48,7 @@ interface PersonalNotesViewProps {
   meetingRecordingRequest?: { noteId: number; folderId: number; event: any } | null;
   onMeetingRecordingRequestHandled?: () => void;
   isMeetingMode?: boolean;
+  onUploadClick?: () => void;
 }
 
 export default function PersonalNotesView({
@@ -55,6 +56,7 @@ export default function PersonalNotesView({
   meetingRecordingRequest,
   onMeetingRecordingRequestHandled,
   isMeetingMode,
+  onUploadClick,
 }: PersonalNotesViewProps) {
   const { t } = useTranslation();
   const notes = useNotes();
@@ -606,15 +608,28 @@ export default function PersonalNotesView({
             <span className="text-xs font-medium uppercase tracking-wider text-foreground/50 dark:text-foreground/25">
               {t("notes.list.title")}
             </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleNewNote}
-              aria-label={t("notes.list.newNote")}
-              className="h-5 w-5 rounded-md text-muted-foreground/50 dark:text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5"
-            >
-              <Plus size={13} />
-            </Button>
+            <div className="flex items-center gap-1">
+              {onUploadClick && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onUploadClick}
+                  aria-label={t("sidebar.upload")}
+                  className="h-5 w-5 rounded-md text-muted-foreground/50 dark:text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5"
+                >
+                  <Upload size={12} />
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleNewNote}
+                aria-label={t("notes.list.newNote")}
+                className="h-5 w-5 rounded-md text-muted-foreground/50 dark:text-muted-foreground/30 hover:text-foreground/60 hover:bg-foreground/5"
+              >
+                <Plus size={13} />
+              </Button>
+            </div>
           </div>
 
           <div className="flex-1 overflow-y-auto">

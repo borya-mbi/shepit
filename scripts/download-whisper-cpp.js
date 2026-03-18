@@ -112,26 +112,6 @@ async function downloadBinary(platformArch, config, release, isForce = false) {
 }
 
 async function main() {
-  if (VERSION_OVERRIDE) {
-    console.log(`\n[whisper-server] Using pinned version: ${VERSION_OVERRIDE}`);
-  } else {
-    console.log("\n[whisper-server] Fetching latest release...");
-  }
-  const release = await getRelease();
-
-  if (!release) {
-    console.error(`[whisper-server] Could not fetch release from ${WHISPER_CPP_REPO}`);
-    console.log(`\nMake sure release exists: https://github.com/${WHISPER_CPP_REPO}/releases`);
-    process.exitCode = 1;
-    return;
-  }
-
-  console.log(`\nDownloading whisper-server binaries (${release.tag})...\n`);
-
-  fs.mkdirSync(BIN_DIR, { recursive: true });
-
-  const args = parseArgs();
-
   if (args.isCurrent) {
     if (!BINARIES[args.platformArch]) {
       console.error(`Unsupported platform/arch: ${args.platformArch}`);
@@ -139,10 +119,25 @@ async function main() {
       return;
     }
 
-    console.log(`Downloading for target platform (${args.platformArch}):`);
+    const config = BINARIES[args.platformArch];
+    const outputPath = path.join(BIN_DIR, config.outputName);
+    if (fs.existsSync(outputPath) && !args.isForce) {
+      console.log(`  [server] ${args.platformArch}: Already exists (use --force to re-download)`);
+      return;
+    }
+
+    const release = await getRelease();
+    if (!release) {
+      console.error(`[whisper-server] Could not fetch release from ${WHISPER_CPP_REPO}`);
+      console.log(`\nMake sure release exists: https://github.com/${WHISPER_CPP_REPO}/releases`);
+      process.exitCode = 1;
+      return;
+    }
+
+    console.log(`\nDownloading whisper-server binaries (${release.tag})...\n`);
     const ok = await downloadBinary(
       args.platformArch,
-      BINARIES[args.platformArch],
+      config,
       release,
       args.isForce
     );

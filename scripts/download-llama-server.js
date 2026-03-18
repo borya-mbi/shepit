@@ -170,26 +170,6 @@ function getEntriesForPlatformArch(platformArch) {
 }
 
 async function main() {
-  if (VERSION_OVERRIDE) {
-    console.log(`\n[llama-server] Using pinned version: ${VERSION_OVERRIDE}`);
-  } else {
-    console.log("\n[llama-server] Fetching latest release...");
-  }
-  const release = await getRelease();
-
-  if (!release) {
-    console.error(`[llama-server] Could not fetch release from ${LLAMA_CPP_REPO}`);
-    console.log(`\nMake sure release exists: https://github.com/${LLAMA_CPP_REPO}/releases`);
-    process.exitCode = 1;
-    return;
-  }
-
-  console.log(`\nDownloading llama-server binaries (${release.tag})...\n`);
-
-  fs.mkdirSync(BIN_DIR, { recursive: true });
-
-  const args = parseArgs();
-
   if (args.isCurrent) {
     const entries = getEntriesForPlatformArch(args.platformArch);
 
@@ -202,6 +182,20 @@ async function main() {
     console.log(`Downloading for target platform (${args.platformArch}):`);
 
     for (const [key, config] of entries) {
+      const outputPath = path.join(BIN_DIR, config.outputName);
+      if (fs.existsSync(outputPath) && !args.isForce) {
+        console.log(`  ${key}: Already exists (use --force to re-download)`);
+        continue;
+      }
+
+      const release = await getRelease();
+      if (!release) {
+        console.error(`[llama-server] Could not fetch release from ${LLAMA_CPP_REPO}`);
+        console.log(`\nMake sure release exists: https://github.com/${LLAMA_CPP_REPO}/releases`);
+        process.exitCode = 1;
+        return;
+      }
+
       const ok = await downloadBinary(key, config, release, args.isForce);
       if (!ok && config.optional) {
         console.warn(`  ${key}: Skipping optional variant`);

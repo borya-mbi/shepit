@@ -235,13 +235,11 @@ class WhisperManager {
     };
   }
 
-  async transcribeLocalWhisper(audioBlob, options = {}) {
+  async transcribeLocalWhisper(audioSource, options = {}) {
     debugLogger.logWhisperPipeline("transcribeLocalWhisper - start", {
       options,
-      audioBlobType: audioBlob?.constructor?.name,
-      audioBlobSize: audioBlob?.byteLength || audioBlob?.size || 0,
-      serverAvailable: this.serverManager.isAvailable(),
-      serverReady: this.serverManager.ready,
+      sourceType: typeof audioSource === "string" ? "path" : "buffer",
+      sourceSize: typeof audioSource === "string" ? "N/A" : audioSource?.byteLength || 0,
     });
 
     // Server mode required
@@ -261,11 +259,15 @@ class WhisperManager {
       throw new Error(`Whisper model "${model}" not downloaded. Please download it from Settings.`);
     }
 
-    return await this.transcribeViaServer(audioBlob, model, language, initialPrompt);
+    return await this.transcribeViaServer(audioSource, model, language, initialPrompt);
   }
 
-  async transcribeViaServer(audioBlob, model, language, initialPrompt = null) {
-    debugLogger.info("Transcription mode: SERVER", { model, language: language || "auto" });
+  async transcribeViaServer(audioSource, model, language, initialPrompt = null) {
+    debugLogger.info("Transcription mode: SERVER", {
+      model,
+      language: language || "auto",
+      sourceType: typeof audioSource === "string" ? "path" : "buffer",
+    });
     const modelPath = this.getModelPath(model);
 
     // Start server if not running or if model changed
@@ -275,35 +277,44 @@ class WhisperManager {
       this.currentServerModel = model;
     }
 
-    // Convert audioBlob to Buffer if needed
-    let audioBuffer;
-    if (Buffer.isBuffer(audioBlob)) {
-      audioBuffer = audioBlob;
-    } else if (ArrayBuffer.isView(audioBlob)) {
-      audioBuffer = Buffer.from(audioBlob.buffer, audioBlob.byteOffset, audioBlob.byteLength);
-    } else if (audioBlob instanceof ArrayBuffer) {
-      audioBuffer = Buffer.from(audioBlob);
-    } else if (typeof audioBlob === "string") {
-      audioBuffer = Buffer.from(audioBlob, "base64");
-    } else if (audioBlob && audioBlob.buffer && typeof audioBlob.byteLength === "number") {
-      audioBuffer = Buffer.from(audioBlob.buffer, audioBlob.byteOffset || 0, audioBlob.byteLength);
+    let audioData;
+    if (typeof audioSource === "string") {
+      // It's a file path
+      audioData = audioSource;
     } else {
-      throw new Error(`Unsupported audio data type: ${typeof audioBlob}`);
+      // Convert audioSource to Buffer if needed
+      if (Buffer.isBuffer(audioSource)) {
+        audioData = audioSource;
+      } else if (ArrayBuffer.isView(audioSource)) {
+        audioData = Buffer.from(audioSource.buffer, audioSource.byteOffset, audioSource.byteLength);
+      } else if (audioSource instanceof ArrayBuffer) {
+        audioData = Buffer.from(audioSource);
+      } else if (typeof audioSource === "string") {
+        audioData = Buffer.from(audioSource, "base64");
+      } else if (audioSource && audioSource.buffer && typeof audioSource.byteLength === "number") {
+        audioData = Buffer.from(
+          audioSource.buffer,
+          audioSource.byteOffset || 0,
+          audioSource.byteLength
+        );
+      } else {
+        throw new Error(`Unsupported audio data type: ${typeof audioSource}`);
+      }
     }
 
-    if (!audioBuffer || audioBuffer.length === 0) {
-      throw new Error("Audio buffer is empty - no audio data received");
+    if (!audioData || (typeof audioData !== "string" && audioData.length === 0)) {
+      throw new Error("Audio source is empty");
     }
 
     debugLogger.logWhisperPipeline("transcribeViaServer - sending to server", {
-      bufferSize: audioBuffer.length,
+      source: typeof audioData === "string" ? "path" : `buffer(${audioData.length})`,
       model,
       language,
       port: this.serverManager.port,
     });
 
     const startTime = Date.now();
-    const result = await this.serverManager.transcribe(audioBuffer, { language, initialPrompt });
+    const result = await this.serverManager.transcribe(audioData, { language, initialPrompt });
     const elapsed = Date.now() - startTime;
 
     debugLogger.logWhisperPipeline("transcribeViaServer - completed", {

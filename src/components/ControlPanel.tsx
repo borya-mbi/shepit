@@ -733,6 +733,7 @@ export default function ControlPanel() {
                   meetingRecordingRequest={meetingRecordingRequest}
                   onMeetingRecordingRequestHandled={handleMeetingRecordingRequestHandled}
                   isMeetingMode={isMeetingMode}
+                  onUploadClick={() => setActiveView("upload")}
                 />
               </Suspense>
             )}

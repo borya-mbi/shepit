@@ -397,31 +397,24 @@ class WhisperServerManager extends EventEmitter {
     }
   }
 
-  async transcribe(audioBuffer, options = {}) {
+  async transcribe(audioSource, options = {}) {
     if (!this.ready || !this.process) {
       throw new Error("whisper-server is not running");
     }
 
-    // Debug: Log audio buffer info
+    // Debug: Log info
     debugLogger.debug("whisper-server transcribe called", {
-      bufferLength: audioBuffer?.length || 0,
-      bufferType: audioBuffer?.constructor?.name,
-      firstBytes:
-        audioBuffer?.length >= 16
-          ? Array.from(audioBuffer.slice(0, 16))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join(" ")
-          : "too short",
+      sourceType: typeof audioSource === "string" ? "path" : "buffer",
+      sourceLength: typeof audioSource === "string" ? "N/A" : audioSource?.length || 0,
     });
 
     const { language, initialPrompt } = options;
 
     // Always convert to 16kHz mono WAV - whisper.cpp requires this exact format
-    let finalBuffer = audioBuffer;
     if (!this.canConvert) {
       throw new Error("FFmpeg not found - required for audio conversion");
     }
-    finalBuffer = await this._convertToWav(audioBuffer);
+    const finalBuffer = await this._convertToWav(audioSource);
 
     const boundary = `----WhisperBoundary${Date.now()}`;
     const parts = [];
@@ -475,7 +468,7 @@ class WhisperServerManager extends EventEmitter {
             "Content-Type": `multipart/form-data; boundary=${boundary}`,
             "Content-Length": body.length,
           },
-          timeout: 300000,
+          timeout: 3600000, // 1 hour
         },
         (res) => {
           let data = "";
@@ -517,18 +510,30 @@ class WhisperServerManager extends EventEmitter {
     });
   }
 
-  async _convertToWav(audioBuffer) {
+  async _convertToWav(audioSource) {
     const tempDir = getSafeTempDir();
     const timestamp = Date.now();
-    const tempInputPath = path.join(tempDir, `whisper-input-${timestamp}.webm`);
+    const isPath = typeof audioSource === "string";
+
+    let tempInputPath = null;
+    if (isPath) {
+      tempInputPath = audioSource;
+    } else {
+      tempInputPath = path.join(tempDir, `whisper-input-${timestamp}.webm`);
+      fs.writeFileSync(tempInputPath, audioSource);
+    }
+
     const tempWavPath = path.join(tempDir, `whisper-output-${timestamp}.wav`);
 
     try {
-      fs.writeFileSync(tempInputPath, audioBuffer);
       await convertToWav(tempInputPath, tempWavPath, { sampleRate: 16000, channels: 1 });
       return fs.readFileSync(tempWavPath);
     } finally {
-      for (const f of [tempInputPath, tempWavPath]) {
+      // Clean up temp WAV and temp input (if we created it)
+      const filesToCleanup = [tempWavPath];
+      if (!isPath) filesToCleanup.push(tempInputPath);
+
+      for (const f of filesToCleanup) {
         try {
           if (fs.existsSync(f)) fs.unlinkSync(f);
         } catch {

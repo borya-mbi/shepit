@@ -718,7 +718,12 @@ class IPCHandlers {
       const result = await dialog.showOpenDialog({
         properties: ["openFile"],
         filters: [
+          {
+            name: "Audio/Video Files",
+            extensions: ["mp3", "wav", "m4a", "webm", "ogg", "flac", "aac", "mp4", "mkv", "avi", "mov"],
+          },
           { name: "Audio Files", extensions: ["mp3", "wav", "m4a", "webm", "ogg", "flac", "aac"] },
+          { name: "Video Files", extensions: ["mp4", "mkv", "avi", "mov", "webm"] },
         ],
       });
       if (result.canceled || !result.filePaths.length) {
@@ -738,14 +743,15 @@ class IPCHandlers {
     });
 
     ipcMain.handle("transcribe-audio-file", async (event, filePath, options = {}) => {
-      const fs = require("fs");
       try {
-        const audioBuffer = fs.readFileSync(filePath);
         if (options.provider === "nvidia") {
+          const fs = require("fs");
+          const audioBuffer = fs.readFileSync(filePath);
           const result = await this.parakeetManager.transcribeLocalParakeet(audioBuffer, options);
           return result;
         }
-        const result = await this.whisperManager.transcribeLocalWhisper(audioBuffer, options);
+        // Pass the filePath directly for Whisper to handle large files/video
+        const result = await this.whisperManager.transcribeLocalWhisper(filePath, options);
         return result;
       } catch (error) {
         debugLogger.error("Audio file transcription error", { error: error.message });
