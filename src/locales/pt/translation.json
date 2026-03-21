@@ -182,8 +182,8 @@
     },
     "billing": {
       "pastDueTitle": "Não foi possível processar seu pagamento",
-      "pastDueDescription": "Sem problemas — você está no plano gratuito por enquanto. Atualize o pagamento em Configurações para voltar ao Pro.",
-      "bannerDescription": "Você está no plano gratuito por enquanto — ainda tem {{limit}} palavras por semana. Atualize seu pagamento para voltar ao Pro.",
+      "pastDueDescription": "Sem problemas - você está no plano gratuito por enquanto. Atualize o pagamento em Configurações para voltar ao Pro.",
+      "bannerDescription": "Você está no plano gratuito por enquanto - ainda tem {{limit}} palavras por semana. Atualize seu pagamento para voltar ao Pro.",
       "updatePayment": "Atualizar pagamento"
     },
     "history": {
@@ -219,7 +219,7 @@
     },
     "cloudMigration": {
       "title": "Boas-vindas ao OpenWhispr Pro",
-      "description": "Seu teste grátis de 7 dias está ativo! Mudamos sua transcrição para o OpenWhispr Cloud para resultados mais rápidos e precisos. Suas configurações anteriores foram salvas — volte quando quiser em Configurações.",
+      "description": "Seu teste grátis de 7 dias está ativo! Mudamos sua transcrição para o OpenWhispr Cloud para resultados mais rápidos e precisos. Suas configurações anteriores foram salvas - volte quando quiser em Configurações.",
       "viewSettings": "Ver configurações"
     },
     "aiCta": {
@@ -401,7 +401,7 @@
         "windowsReady": "O Windows não exige permissões especiais para colagem automática. Tudo pronto!",
         "linuxReadyWithMethod": "A colagem automática está disponível usando {{method}}. Tudo pronto!",
         "waylandClipboardMode": "A colagem automática não está disponível nesta sessão Wayland. O OpenWhispr copiará o texto para a área de transferência e você poderá colar com Ctrl+V.",
-        "optionalPasteTool": "Para colagem automática, instale {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nSem isso, você ainda pode usar o OpenWhispr — o texto será copiado para a área de transferência e você poderá colar com Ctrl+V."
+        "optionalPasteTool": "Para colagem automática, instale {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nSem isso, você ainda pode usar o OpenWhispr - o texto será copiado para a área de transferência e você poderá colar com Ctrl+V."
       },
       "alerts": {
         "accessibilityNeeded": "Permissões de acessibilidade necessárias! Conceda nas configurações do sistema."
@@ -753,11 +753,11 @@
       "defaultPrompt": "Prompt padrão",
       "modes": {
         "agent": {
-          "description": "Acionado por \"{{agentName}}\" — executa comandos, responde perguntas, redige conteúdo",
+          "description": "Acionado por \"{{agentName}}\" - executa comandos, responde perguntas, redige conteúdo",
           "label": "Agente"
         },
         "cleanup": {
-          "description": "Caminho rápido — remove palavras de preenchimento, corrige gramática e pontuação",
+          "description": "Caminho rápido - remove palavras de preenchimento, corrige gramática e pontuação",
           "label": "Limpeza"
         }
       },
@@ -869,8 +869,8 @@
       "planDescriptions": {
         "freeUsage": "{{used}} / {{limit}} palavras esta semana",
         "nextBilling": "Próxima cobrança: {{date}}",
-        "pastDue": "{{used}} / {{limit}} palavras gratuitas esta semana — atualize o pagamento para restaurar o Pro",
-        "trial": "{{days}} dias restantes — transcrições ilimitadas",
+        "pastDue": "{{used}} / {{limit}} palavras gratuitas esta semana - atualize o pagamento para restaurar o Pro",
+        "trial": "{{days}} dias restantes - transcrições ilimitadas",
         "unlimited": "Ilimitado"
       },
       "planLabels": {
@@ -1081,7 +1081,7 @@
     },
     "dictionary": {
       "title": "Dicionário personalizado",
-      "description": "Ensine à IA o seu vocabulário — nomes, jargões e termos que ela poderia não reconhecer",
+      "description": "Ensine à IA o seu vocabulário - nomes, jargões e termos que ela poderia não reconhecer",
       "addWordOrPhrase": "Adicionar palavra ou frase",
       "placeholder": "Adicionar uma palavra ou frase...",
       "add": "Adicionar",
@@ -1092,7 +1092,7 @@
       "clearDictionaryTitle": "Limpar dicionário?",
       "clearDictionaryDescription": "Isso removerá todas as palavras do seu dicionário personalizado. Esta ação não pode ser desfeita.",
       "clearAll": "Limpar tudo",
-      "agentNameAutoManaged": "Gerenciado automaticamente — sincronizado com o nome do agente",
+      "agentNameAutoManaged": "Gerenciado automaticamente - sincronizado com o nome do agente",
       "removeWord": "Remover palavra",
       "noWords": "Nenhuma palavra ainda",
       "wordsAppearHere": "Palavras que você adicionar aparecerão aqui",
@@ -1262,7 +1262,7 @@
         "newVersionAvailable": "Nova versão disponível",
         "restarting": "Reiniciando...",
         "title": "Atualizações",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "Novidades na v{{version}}"
       }
     },
@@ -1295,7 +1295,7 @@
       "description": "Controle quais dados saem do seu dispositivo. Tudo está desativado por padrão.",
       "title": "Privacidade",
       "usageAnalytics": "Análise de uso",
-      "usageAnalyticsDescription": "Ajude-nos a melhorar o OpenWhispr compartilhando métricas anônimas de desempenho. Nunca enviamos conteúdo de transcrição — apenas dados de tempo e erros.",
+      "usageAnalyticsDescription": "Ajude-nos a melhorar o OpenWhispr compartilhando métricas anônimas de desempenho. Nunca enviamos conteúdo de transcrição - apenas dados de tempo e erros.",
       "dataRetention": "Retenção de dados",
       "dataRetentionDescription": "Armazenar transcrições e áudio localmente no seu histórico. Quando desativado, as transcrições são coladas mas não salvas."
     },
@@ -1401,7 +1401,7 @@
   "upgradePrompt": {
     "paymentFailed": "Não foi possível processar seu pagamento",
     "weeklyLimit": "Você atingiu seu limite semanal",
-    "pastDueDescription": "Você está no plano gratuito por enquanto — sem problemas, você ainda tem {{limit}} palavras por semana.\nAtualize sua forma de pagamento para voltar ao Pro ilimitado.",
+    "pastDueDescription": "Você está no plano gratuito por enquanto - sem problemas, você ainda tem {{limit}} palavras por semana.\nAtualize sua forma de pagamento para voltar ao Pro ilimitado.",
     "limitDescription": "{{used}} de {{limit}} palavras usadas.\nSua transcrição foi salva e colada.",
     "updatePayment": "Atualizar forma de pagamento",
     "updatePaymentDescription": "Volte às transcrições ilimitadas do Pro.",
@@ -1565,7 +1565,7 @@
       "chunkProgress": "Transcrevendo parte {{completed}} de {{total}}...",
       "paidPlanRequired": "A transcrição na nuvem para arquivos acima de 25 MB requer um plano pago. Arquivos grandes são processados com o OpenWhispr Cloud para resultados confiáveis e de alta qualidade.",
       "byokTooLarge": "Chaves API de terceiros suportam apenas arquivos de até 25 MB.",
-      "byokTooLargeDetail": "Para arquivos acima de 25 MB, o OpenWhispr Cloud cuida da divisão, processamento paralelo e remontagem — para resultados confiáveis sem depender dos limites de provedores de terceiros.",
+      "byokTooLargeDetail": "Para arquivos acima de 25 MB, o OpenWhispr Cloud cuida da divisão, processamento paralelo e remontagem - para resultados confiáveis sem depender dos limites de provedores de terceiros.",
       "byokTooLargeNeedsAccount": "Crie uma conta e mude para um plano pago para transcrever arquivos maiores com o OpenWhispr Cloud.",
       "byokTooLargeNeedsUpgrade": "Mude para um plano pago para transcrever arquivos maiores com o OpenWhispr Cloud.",
       "switchToCloudForLargeFiles": "Mude para o OpenWhispr Cloud para transcrever este arquivo.",
@@ -1638,7 +1638,7 @@
       },
       "actions": {
         "title": "Ações com IA",
-        "description": "As ações transformam suas notas — limpam transcrições, resumem reuniões e muito mais. Use ações integradas ou crie as suas.",
+        "description": "As ações transformam suas notas - limpam transcrições, resumem reuniões e muito mais. Use ações integradas ou crie as suas.",
         "builtInLabel": "Integrada",
         "createTitle": "Crie sua própria ação",
         "createDescription": "Defina uma ação personalizada com seu próprio prompt de IA. Você sempre pode editar ou adicionar mais nas configurações.",
@@ -1669,7 +1669,7 @@
     "autoManaged": "Gerenciado automaticamente",
     "inputHint": "Pressione Enter para adicionar",
     "title": "Dicionário personalizado",
-    "description": "Ensine a IA o seu vocabulário — nomes, jargões e termos que ela poderia não reconhecer",
+    "description": "Ensine a IA o seu vocabulário - nomes, jargões e termos que ela poderia não reconhecer",
     "clearTitle": "Limpar o dicionário?",
     "clearDescription": "Isso removerá todas as palavras do seu dicionário personalizado. Esta ação não pode ser desfeita.",
     "addPlaceholder": "Adicionar uma palavra ou frase..."
@@ -1710,7 +1710,7 @@
     "rollingLimit": "Limite semanal contínuo",
     "upgradeToPro": "Fazer upgrade para Pro",
     "useYourOwnKey": "Usar sua própria chave API",
-    "upgradeUnlimited": "Fazer upgrade para Pro — transcrições ilimitadas"
+    "upgradeUnlimited": "Fazer upgrade para Pro - transcrições ilimitadas"
   },
   "support": {
     "joinDiscord": "Entrar no Discord",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "O OpenWhispr é um gravador de reuniões, não um bot",
-      "description": "O OpenWhispr captura áudio diretamente do seu sistema — ele nunca entra nas suas reuniões como participante. Basta conectar seu calendário e fazer anotações normalmente."
+      "description": "O OpenWhispr captura áudio diretamente do seu sistema - ele nunca entra nas suas reuniões como participante. Basta conectar seu calendário e fazer anotações normalmente."
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "Crie uma conta ou entre para gravar e transcrever reuniões.",
     "connectCalendar": "Conecte seu calendário",
     "connectCalendarDescription": "Vincule seu Google Calendar para ver próximas reuniões e gravar notas automaticamente.",
-    "notABot": "O OpenWhispr grava usando o áudio do seu sistema — ele nunca entra nas reuniões como um bot.",
+    "notABot": "O OpenWhispr grava usando o áudio do seu sistema - ele nunca entra nas reuniões como um bot.",
     "connectCalendarButton": "Conectar calendário"
   },
   "notesView": {

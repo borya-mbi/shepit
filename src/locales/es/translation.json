@@ -1120,7 +1120,7 @@
       "clearDictionaryTitle": "¿Borrar diccionario?",
       "clearDictionaryDescription": "Esto eliminará todas las palabras de tu diccionario personalizado. Esta acción no se puede deshacer.",
       "clearAll": "Borrar todo",
-      "agentNameAutoManaged": "Gestionado automáticamente — sincronizado con el nombre del agente",
+      "agentNameAutoManaged": "Gestionado automáticamente - sincronizado con el nombre del agente",
       "removeWord": "Eliminar palabra",
       "noWords": "Aún no hay palabras",
       "wordsAppearHere": "Las palabras que añadas aparecerán aquí",
@@ -1290,7 +1290,7 @@
         "newVersionAvailable": "Nueva versión disponible",
         "restarting": "Reiniciando...",
         "title": "Actualizaciones",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "Novedades en v{{version}}"
       }
     },
@@ -1710,7 +1710,7 @@
     "rollingLimit": "Límite semanal renovable",
     "upgradeToPro": "Actualizar a Pro",
     "useYourOwnKey": "Usar tu propia clave API",
-    "upgradeUnlimited": "Actualizar a Pro — transcripciones ilimitadas"
+    "upgradeUnlimited": "Actualizar a Pro - transcripciones ilimitadas"
   },
   "support": {
     "joinDiscord": "Unirse a Discord",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "OpenWhispr es un grabador de reuniones, no un bot",
-      "description": "OpenWhispr captura el audio directamente de tu sistema — nunca se une a tus reuniones como participante. Solo conecta tu calendario y toma notas con normalidad."
+      "description": "OpenWhispr captura el audio directamente de tu sistema - nunca se une a tus reuniones como participante. Solo conecta tu calendario y toma notas con normalidad."
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "Crea una cuenta o inicia sesión para grabar y transcribir reuniones.",
     "connectCalendar": "Conecta tu calendario",
     "connectCalendarDescription": "Vincula tu Google Calendar para ver próximas reuniones y grabar notas automáticamente.",
-    "notABot": "OpenWhispr graba usando el audio de tu sistema — nunca se une a las reuniones como un bot.",
+    "notABot": "OpenWhispr graba usando el audio de tu sistema - nunca se une a las reuniones como un bot.",
     "connectCalendarButton": "Conectar calendario"
   },
   "notesView": {

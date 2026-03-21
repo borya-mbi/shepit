@@ -74,6 +74,7 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
   const isCloudMode = useSettingsStore(selectIsCloudReasoningMode);
   const useReasoningModel = useSettingsStore((s) => s.useReasoningModel);
   const reasoningModel = useSettingsStore((s) => s.reasoningModel);
+  const reasoningProviderFromStore = useSettingsStore((s) => s.reasoningProvider);
 
   useEffect(() => {
     const legacyPrompts = localStorage.getItem("customPrompts");
@@ -133,7 +134,7 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
         ? "openwhispr"
         : reasoningModel
           ? getModelProvider(reasoningModel)
-          : "openai";
+          : reasoningProviderFromStore;
 
       logger.debug(
         "PromptStudio test starting",
@@ -363,7 +364,7 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
               ? "openwhispr"
               : reasoningModel
                 ? getModelProvider(reasoningModel)
-                : "openai";
+                : reasoningProviderFromStore;
             const providerConfig = PROVIDER_CONFIG[reasoningProvider] || {
               label: reasoningProvider.charAt(0).toUpperCase() + reasoningProvider.slice(1),
             };

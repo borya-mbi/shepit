@@ -781,11 +781,11 @@
       "defaultPrompt": "デフォルトプロンプト",
       "modes": {
         "agent": {
-          "description": "「{{agentName}}」で起動 — コマンド実行、質問への回答、コンテンツ作成",
+          "description": "「{{agentName}}」で起動 - コマンド実行、質問への回答、コンテンツ作成",
           "label": "エージェント"
         },
         "cleanup": {
-          "description": "高速パス — フィラーワードの除去、文法・句読点の修正",
+          "description": "高速パス - フィラーワードの除去、文法・句読点の修正",
           "label": "クリーンアップ"
         }
       },
@@ -1109,7 +1109,7 @@
     },
     "dictionary": {
       "title": "カスタム辞書",
-      "description": "AIにあなたの語彙を教えましょう — 名前、専門用語、見逃しがちな用語など",
+      "description": "AIにあなたの語彙を教えましょう - 名前、専門用語、見逃しがちな用語など",
       "addWordOrPhrase": "単語またはフレーズを追加",
       "placeholder": "単語またはフレーズを追加...",
       "add": "追加",
@@ -1120,7 +1120,7 @@
       "clearDictionaryTitle": "辞書をクリアしますか？",
       "clearDictionaryDescription": "カスタム辞書からすべての単語が削除されます。この操作は元に戻せません。",
       "clearAll": "すべてクリア",
-      "agentNameAutoManaged": "自動管理 — エージェント名と同期",
+      "agentNameAutoManaged": "自動管理 - エージェント名と同期",
       "removeWord": "単語を削除",
       "noWords": "まだ単語がありません",
       "wordsAppearHere": "追加した単語がここに表示されます",
@@ -1290,7 +1290,7 @@
         "newVersionAvailable": "新しいバージョンが利用可能",
         "restarting": "再起動中...",
         "title": "アップデート",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "v{{version}} の新機能"
       }
     },
@@ -1566,7 +1566,7 @@
       },
       "actions": {
         "title": "AI アクション",
-        "description": "アクションでノートを変換できます — 文字起こしの整理、議事録の要約など。組み込みアクションを使うか、独自のアクションを作成できます。",
+        "description": "アクションでノートを変換できます - 文字起こしの整理、議事録の要約など。組み込みアクションを使うか、独自のアクションを作成できます。",
         "builtInLabel": "組み込み",
         "createTitle": "独自のアクションを作成",
         "createDescription": "独自の AI プロンプトでカスタムアクションを定義できます。設定からいつでも編集・追加できます。",
@@ -1597,7 +1597,7 @@
     "autoManaged": "自動管理",
     "inputHint": "Enter で追加",
     "title": "カスタム辞書",
-    "description": "AIに語彙を学習させましょう — 名前、専門用語、見落とされがちな表現など",
+    "description": "AIに語彙を学習させましょう - 名前、専門用語、見落とされがちな表現など",
     "clearTitle": "辞書をクリアしますか？",
     "clearDescription": "カスタム辞書のすべての単語が削除されます。この操作は元に戻せません。",
     "addPlaceholder": "単語やフレーズを追加..."
@@ -1710,7 +1710,7 @@
     "rollingLimit": "週間制限（ローリング方式）",
     "upgradeToPro": "Proにアップグレード",
     "useYourOwnKey": "自分のAPIキーを使用",
-    "upgradeUnlimited": "Proにアップグレード — 無制限の文字起こし"
+    "upgradeUnlimited": "Proにアップグレード - 無制限の文字起こし"
   },
   "support": {
     "joinDiscord": "Discord に参加",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "OpenWhispr はミーティング録音ツールであり、ボットではありません",
-      "description": "OpenWhispr はシステムから直接オーディオをキャプチャします — 参加者としてミーティングに参加することはありません。カレンダーを接続して、通常通りノートを取るだけです。"
+      "description": "OpenWhispr はシステムから直接オーディオをキャプチャします - 参加者としてミーティングに参加することはありません。カレンダーを接続して、通常通りノートを取るだけです。"
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "アカウントを作成またはログインして、会議を録音・文字起こしできます。",
     "connectCalendar": "カレンダーを接続",
     "connectCalendarDescription": "Google カレンダーを連携して、今後のミーティングを確認し、自動的にノートを記録します。",
-    "notABot": "OpenWhispr はシステムオーディオで録音します — ボットとしてミーティングに参加することはありません。",
+    "notABot": "OpenWhispr はシステムオーディオで録音します - ボットとしてミーティングに参加することはありません。",
     "connectCalendarButton": "カレンダーを接続"
   },
   "notesView": {

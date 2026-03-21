@@ -781,11 +781,11 @@
       "defaultPrompt": "預設提示詞",
       "modes": {
         "agent": {
-          "description": "由「{{agentName}}」觸發——執行指令、回答問題、撰寫內容",
+          "description": "由「{{agentName}}」觸發--執行指令、回答問題、撰寫內容",
           "label": "助理"
         },
         "cleanup": {
-          "description": "快速處理——移除語助詞，修正文法和標點",
+          "description": "快速處理--移除語助詞，修正文法和標點",
           "label": "文字整理"
         }
       },
@@ -897,8 +897,8 @@
       "planDescriptions": {
         "freeUsage": "本週已使用 {{used}} / {{limit}} 字",
         "nextBilling": "下次扣款日：{{date}}",
-        "pastDue": "本週 {{used}} / {{limit}} 免費字數——更新付款方式以恢復 Pro",
-        "trial": "剩餘 {{days}} 天——無限轉錄",
+        "pastDue": "本週 {{used}} / {{limit}} 免費字數--更新付款方式以恢復 Pro",
+        "trial": "剩餘 {{days}} 天--無限轉錄",
         "unlimited": "無限"
       },
       "planLabels": {
@@ -1109,7 +1109,7 @@
     },
     "dictionary": {
       "title": "自訂詞典",
-      "description": "教 AI 你的詞彙 — 名字、術語和它可能遺漏的詞語",
+      "description": "教 AI 你的詞彙 - 名字、術語和它可能遺漏的詞語",
       "addWordOrPhrase": "新增單字或片語",
       "placeholder": "新增一個單字或片語...",
       "add": "新增",
@@ -1120,7 +1120,7 @@
       "clearDictionaryTitle": "清除詞典？",
       "clearDictionaryDescription": "這將移除自訂詞典中的所有字詞。此操作無法復原。",
       "clearAll": "全部清除",
-      "agentNameAutoManaged": "自動管理 — 與助理名稱同步",
+      "agentNameAutoManaged": "自動管理 - 與助理名稱同步",
       "removeWord": "移除字詞",
       "noWords": "尚無字詞",
       "wordsAppearHere": "你新增的字詞將顯示在這裡",
@@ -1290,7 +1290,7 @@
         "newVersionAvailable": "有新版本可用",
         "restarting": "重新啟動中...",
         "title": "更新",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "v{{version}} 的新功能"
       }
     },
@@ -1323,7 +1323,7 @@
       "description": "控制哪些資料會離開你的裝置。預設全部關閉。",
       "title": "隱私權",
       "usageAnalytics": "使用分析",
-      "usageAnalyticsDescription": "分享匿名的效能指標，協助我們改善 OpenWhispr。我們絕不會傳送轉錄內容——只有計時和錯誤資料。",
+      "usageAnalyticsDescription": "分享匿名的效能指標，協助我們改善 OpenWhispr。我們絕不會傳送轉錄內容--只有計時和錯誤資料。",
       "dataRetention": "資料保留",
       "dataRetentionDescription": "將轉錄和音訊本地儲存至歷史記錄。停用後，轉錄內容會被貼上但不會被儲存。"
     },
@@ -1565,7 +1565,7 @@
       "chunkProgress": "正在轉錄第 {{completed}} 部分，共 {{total}} 部分...",
       "paidPlanRequired": "超過 25 MB 的檔案需要付費方案才能使用雲端轉錄。大型檔案透過 OpenWhispr Cloud 處理，確保可靠、高品質的結果。",
       "byokTooLarge": "第三方 API 金鑰僅支援 25 MB 以內的檔案。",
-      "byokTooLargeDetail": "超過 25 MB 的檔案由 OpenWhispr Cloud 負責分割、平行處理和重組——無需依賴第三方服務限制，即可獲得可靠的結果。",
+      "byokTooLargeDetail": "超過 25 MB 的檔案由 OpenWhispr Cloud 負責分割、平行處理和重組--無需依賴第三方服務限制，即可獲得可靠的結果。",
       "byokTooLargeNeedsAccount": "建立帳戶並升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
       "byokTooLargeNeedsUpgrade": "升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
       "switchToCloudForLargeFiles": "切換到 OpenWhispr Cloud 來轉錄此檔案。",
@@ -1638,7 +1638,7 @@
       },
       "actions": {
         "title": "AI 驅動的動作",
-        "description": "動作可以處理你的筆記——整理轉錄、摘要會議等。使用內建動作或建立你自己的。",
+        "description": "動作可以處理你的筆記--整理轉錄、摘要會議等。使用內建動作或建立你自己的。",
         "builtInLabel": "內建",
         "createTitle": "建立你的動作",
         "createDescription": "使用你自己的 AI 提示詞定義自訂動作。你隨時可以在設定中編輯或新增更多。",
@@ -1669,7 +1669,7 @@
     "autoManaged": "助理名稱（自動管理）",
     "inputHint": "按 Enter 新增",
     "title": "自訂字典",
-    "description": "教 AI 學習你的詞彙 — 名字、專業術語和它可能遺漏的表達",
+    "description": "教 AI 學習你的詞彙 - 名字、專業術語和它可能遺漏的表達",
     "clearTitle": "清空字典？",
     "clearDescription": "這將移除自訂字典中的所有詞彙。此操作無法復原。",
     "addPlaceholder": "新增詞語或片語..."
@@ -1710,7 +1710,7 @@
     "rollingLimit": "滾動式每週額度",
     "upgradeToPro": "升級至 Pro",
     "useYourOwnKey": "使用自己的 API Key",
-    "upgradeUnlimited": "升級至 Pro — 無限轉錄"
+    "upgradeUnlimited": "升級至 Pro - 無限轉錄"
   },
   "support": {
     "joinDiscord": "加入 Discord",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "OpenWhispr 是會議錄製工具，不是機器人",
-      "description": "OpenWhispr 直接從您的系統擷取音訊 — 它不會以參與者身分加入您的會議。只需連接日曆，正常記錄筆記即可。"
+      "description": "OpenWhispr 直接從您的系統擷取音訊 - 它不會以參與者身分加入您的會議。只需連接日曆，正常記錄筆記即可。"
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "建立帳戶或登入以錄製和轉錄會議。",
     "connectCalendar": "連接您的日曆",
     "connectCalendarDescription": "關聯 Google 日曆以查看即將到來的會議並自動記錄筆記。",
-    "notABot": "OpenWhispr 透過系統音訊錄製 — 它不會以機器人身分加入您的會議。",
+    "notABot": "OpenWhispr 透過系統音訊錄製 - 它不會以機器人身分加入您的會議。",
     "connectCalendarButton": "連接日曆"
   },
   "notesView": {

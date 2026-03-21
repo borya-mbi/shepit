@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Cloud, Key } from "lucide-react";
+import { Cloud, Key, Info } from "lucide-react";
+import { Tooltip } from "../ui/tooltip";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { HotkeyInput } from "../ui/HotkeyInput";
 import { Toggle } from "../ui/toggle";
@@ -34,6 +35,12 @@ export default function AgentModeSettings() {
     setCustomReasoningApiKey,
     cloudReasoningBaseUrl,
     setCloudReasoningBaseUrl,
+    reasoningTemperature,
+    setReasoningTemperature,
+    reasoningRepeatPenalty,
+    setReasoningRepeatPenalty,
+    reasoningTopP,
+    setReasoningTopP,
   } = useSettingsStore();
 
   const isCloudMode = isSignedIn && cloudAgentMode === "openwhispr";
@@ -202,6 +209,102 @@ export default function AgentModeSettings() {
               />
             </div>
           )}
+
+          {/* Inference Parameters */}
+          <div className="pt-2">
+            <div className="px-1 mb-2">
+              <h4 className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 flex items-center gap-1.5">
+                {t("settingsPage.aiModels.inferenceParams")}
+              </h4>
+              <p className="text-[10px] text-muted-foreground/60">
+                {t("settingsPage.aiModels.inferenceParamsDescription")}
+              </p>
+            </div>
+            
+            <SettingsPanel>
+              <SettingsPanelRow>
+                <div className="w-full space-y-3 py-1">
+                  {/* Temperature */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <label className="text-[11px] font-medium text-foreground capitalize">
+                          Temperature
+                        </label>
+                        <Tooltip content={t("settingsPage.aiModels.temperatureHelp")}>
+                          <Info className="w-3 h-3 text-muted-foreground/50 cursor-help" />
+                        </Tooltip>
+                      </div>
+                      <span className="text-[10px] font-mono text-primary bg-primary/5 px-1.5 py-0.5 rounded leading-none">
+                        {reasoningTemperature.toFixed(2)}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value={reasoningTemperature}
+                      onChange={(e) => setReasoningTemperature(parseFloat(e.target.value))}
+                      className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                    />
+                  </div>
+
+                  {/* Repeat Penalty */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <label className="text-[11px] font-medium text-foreground capitalize">
+                          Repeat Penalty
+                        </label>
+                        <Tooltip content={t("settingsPage.aiModels.repeatPenaltyHelp")}>
+                          <Info className="w-3 h-3 text-muted-foreground/50 cursor-help" />
+                        </Tooltip>
+                      </div>
+                      <span className="text-[10px] font-mono text-primary bg-primary/5 px-1.5 py-0.5 rounded leading-none">
+                        {reasoningRepeatPenalty.toFixed(2)}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="2"
+                      step="0.05"
+                      value={reasoningRepeatPenalty}
+                      onChange={(e) => setReasoningRepeatPenalty(parseFloat(e.target.value))}
+                      className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                    />
+                  </div>
+
+                  {/* Top P */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <label className="text-[11px] font-medium text-foreground capitalize">
+                          Top P
+                        </label>
+                        <Tooltip content={t("settingsPage.aiModels.topPHelp")}>
+                          <Info className="w-3 h-3 text-muted-foreground/50 cursor-help" />
+                        </Tooltip>
+                      </div>
+                      <span className="text-[10px] font-mono text-primary bg-primary/5 px-1.5 py-0.5 rounded leading-none">
+                        {reasoningTopP.toFixed(2)}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value={reasoningTopP}
+                      onChange={(e) => setReasoningTopP(parseFloat(e.target.value))}
+                      className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                    />
+                  </div>
+                </div>
+              </SettingsPanelRow>
+            </SettingsPanel>
+          </div>
 
           {/* Custom System Prompt */}
           <div>

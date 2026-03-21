@@ -38,7 +38,19 @@ const TranscriptionModelPicker = React.lazy(() => import("../TranscriptionModelP
 
 type UploadState = "idle" | "selected" | "transcribing" | "complete" | "error";
 
-const SUPPORTED_EXTENSIONS = ["mp3", "wav", "m4a", "webm", "ogg", "flac", "aac", "mp4", "mkv", "avi", "mov"];
+const SUPPORTED_EXTENSIONS = [
+  "mp3",
+  "wav",
+  "m4a",
+  "webm",
+  "ogg",
+  "flac",
+  "aac",
+  "mp4",
+  "mkv",
+  "avi",
+  "mov",
+];
 
 const BYOK_MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB — hard limit for bring-your-own-key
 const CLOUD_FREE_MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB — free plan cloud limit
@@ -569,7 +581,8 @@ export default function UploadAudioView({ onNoteCreated, onOpenSettings }: Uploa
                 {t("notes.upload.setupTitle")}
               </h2>
               <p className="text-xs text-foreground/30 text-center leading-relaxed max-w-[280px]">
-                {t("notes.upload.setupDescription") || "Upload audio or video files to transcribe them into notes using local or cloud models."}
+                {t("notes.upload.setupDescription") ||
+                  "Upload audio or video files to transcribe them into notes using local or cloud models."}
               </p>
             </div>
 

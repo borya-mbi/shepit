@@ -8,6 +8,7 @@ import ptPrompts from "./pt/prompts.json";
 import ruPrompts from "./ru/prompts.json";
 import zhCNPrompts from "./zh-CN/prompts.json";
 import zhTWPrompts from "./zh-TW/prompts.json";
+import ukPrompts from "./uk/prompts.json";
 
 export interface PromptBundle {
   cleanupPrompt: string;
@@ -25,6 +26,7 @@ export const ru: PromptBundle = ruPrompts;
 export const ja: PromptBundle = jaPrompts;
 export const zhCN: PromptBundle = zhCNPrompts;
 export const zhTW: PromptBundle = zhTWPrompts;
+export const uk: PromptBundle = ukPrompts;
 
 export const PROMPTS_BY_LOCALE = {
   en,
@@ -37,4 +39,5 @@ export const PROMPTS_BY_LOCALE = {
   ja,
   "zh-CN": zhCN,
   "zh-TW": zhTW,
+  uk,
 } as const;

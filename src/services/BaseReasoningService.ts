@@ -6,6 +6,8 @@ export interface ReasoningConfig {
   temperature?: number;
   contextSize?: number;
   systemPrompt?: string;
+  topP?: number;
+  repeatPenalty?: number;
 }
 
 export abstract class BaseReasoningService {

@@ -112,6 +112,8 @@ async function downloadBinary(platformArch, config, release, isForce = false) {
 }
 
 async function main() {
+  const args = parseArgs(process.argv.slice(2));
+
   if (args.isCurrent) {
     if (!BINARIES[args.platformArch]) {
       console.error(`Unsupported platform/arch: ${args.platformArch}`);
@@ -152,6 +154,7 @@ async function main() {
     }
   } else {
     console.log("Downloading binaries for all platforms:");
+    const release = await getRelease();
     for (const platformArch of Object.keys(BINARIES)) {
       await downloadBinary(platformArch, BINARIES[platformArch], release, args.isForce);
     }

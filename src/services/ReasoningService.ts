@@ -271,6 +271,7 @@ class ReasoningService extends BaseReasoningService {
       model,
       messages,
       temperature: config.temperature ?? 0.3,
+      top_p: config.topP,
       max_tokens:
         config.maxTokens ||
         Math.max(
@@ -413,6 +414,15 @@ class ReasoningService extends BaseReasoningService {
       timestamp: new Date().toISOString(),
     });
 
+    // Inject user-configured inference parameters from settings store
+    const settings = getSettings();
+    const mergedConfig: ReasoningConfig = {
+      temperature: settings.reasoningTemperature,
+      topP: settings.reasoningTopP,
+      repeatPenalty: settings.reasoningRepeatPenalty,
+      ...config, // caller overrides take priority
+    };
+
     try {
       let result: string;
       const startTime = Date.now();
@@ -424,25 +434,25 @@ class ReasoningService extends BaseReasoningService {
 
       switch (provider) {
         case "openai":
-          result = await this.processWithOpenAI(text, trimmedModel, agentName, config);
+          result = await this.processWithOpenAI(text, trimmedModel, agentName, mergedConfig);
           break;
         case "anthropic":
-          result = await this.processWithAnthropic(text, trimmedModel, agentName, config);
+          result = await this.processWithAnthropic(text, trimmedModel, agentName, mergedConfig);
           break;
         case "local":
-          result = await this.processWithLocal(text, trimmedModel, agentName, config);
+          result = await this.processWithLocal(text, trimmedModel, agentName, mergedConfig);
           break;
         case "gemini":
-          result = await this.processWithGemini(text, trimmedModel, agentName, config);
+          result = await this.processWithGemini(text, trimmedModel, agentName, mergedConfig);
           break;
         case "groq":
-          result = await this.processWithGroq(text, model, agentName, config);
+          result = await this.processWithGroq(text, model, agentName, mergedConfig);
           break;
         case "openwhispr":
-          result = await this.processWithOpenWhispr(text, model, agentName, config);
+          result = await this.processWithOpenWhispr(text, model, agentName, mergedConfig);
           break;
         case "custom":
-          result = await this.processWithOpenAI(text, trimmedModel, agentName, config);
+          result = await this.processWithOpenAI(text, trimmedModel, agentName, mergedConfig);
           break;
         default:
           throw new Error(`Unsupported reasoning provider: ${provider}`);
@@ -562,6 +572,9 @@ class ReasoningService extends BaseReasoningService {
 
             if (apiConfig.supportsTemperature) {
               requestBody.temperature = config.temperature || 0.3;
+              if (config.topP !== undefined) {
+                requestBody.top_p = config.topP;
+              }
             }
 
             const res = await fetch(endpoint, {

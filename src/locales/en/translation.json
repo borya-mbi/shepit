@@ -90,7 +90,7 @@
   "upgradePrompt": {
     "paymentFailed": "We couldn't process your payment",
     "weeklyLimit": "You've reached your weekly limit",
-    "pastDueDescription": "You're on the free plan for now — don't worry, you still get {{limit}} words per week.\nUpdate your payment method to get back to unlimited Pro.",
+    "pastDueDescription": "You're on the free plan for now - don't worry, you still get {{limit}} words per week.\nUpdate your payment method to get back to unlimited Pro.",
     "limitDescription": "{{used}} of {{limit}} words used.\nYour transcription was saved and pasted.",
     "updatePayment": "Update payment method",
     "updatePaymentDescription": "Get back to unlimited Pro transcriptions.",
@@ -840,7 +840,7 @@
           "label": "Agent"
         },
         "cleanup": {
-          "description": "Fast path — removes filler words, fixes grammar and punctuation",
+          "description": "Fast path - removes filler words, fixes grammar and punctuation",
           "label": "Cleanup"
         }
       },
@@ -1119,6 +1119,11 @@
       "description": "Clean up transcriptions, handle commands, and fix errors while preserving your tone.",
       "enableTextCleanup": "Enable text cleanup",
       "enableTextCleanupDescription": "AI improves transcription quality",
+      "inferenceParams": "Inference Parameters",
+      "inferenceParamsDescription": "Fine-tune model behavior for text cleanup",
+      "temperatureHelp": "Low = deterministic, High = creative. Recommended: 0.0-0.1",
+      "repeatPenaltyHelp": "Penalizes repeated words. Fixes looping. Recommended: 1.15-1.20",
+      "topPHelp": "Limits vocabulary to the most probable tokens. Recommended: 0.1",
       "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Just works. No configuration needed.",
       "title": "AI Text Enhancement",
@@ -1164,7 +1169,7 @@
     },
     "dictionary": {
       "title": "Custom Dictionary",
-      "description": "Teach the AI your vocabulary — names, jargon, and terms it might otherwise miss",
+      "description": "Teach the AI your vocabulary - names, jargon, and terms it might otherwise miss",
       "addWordOrPhrase": "Add word or phrase",
       "placeholder": "Add a word or phrase...",
       "add": "Add",
@@ -1175,7 +1180,7 @@
       "clearDictionaryTitle": "Clear dictionary?",
       "clearDictionaryDescription": "This will remove all words from your custom dictionary. This action cannot be undone.",
       "clearAll": "Clear all",
-      "agentNameAutoManaged": "Auto-managed — synced from agent name",
+      "agentNameAutoManaged": "Auto-managed - synced from agent name",
       "removeWord": "Remove word",
       "noWords": "No words yet",
       "wordsAppearHere": "Words you add will appear here",
@@ -1350,7 +1355,7 @@
         "newVersionAvailable": "New version available",
         "restarting": "Restarting...",
         "title": "Updates",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "What's new in v{{version}}"
       }
     },
@@ -1383,7 +1388,7 @@
       "description": "Control what data leaves your device. Everything is off by default.",
       "title": "Privacy",
       "usageAnalytics": "Usage analytics",
-      "usageAnalyticsDescription": "Help us improve OpenWhispr by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
+      "usageAnalyticsDescription": "Help us improve OpenWhispr by sharing anonymous performance metrics. We never send transcription content - only timing and error data.",
       "audioRetention": "Audio Retention",
       "audioRetentionDescription": "Store audio recordings locally for re-transcription and download. Files are automatically deleted after the retention period.",
       "audioRetentionDisabled": "Disabled",
@@ -1597,7 +1602,7 @@
     "rollingLimit": "Rolling weekly limit",
     "upgradeToPro": "Upgrade to Pro",
     "useYourOwnKey": "Use Your Own Key",
-    "upgradeUnlimited": "Upgrade to Pro — unlimited transcriptions"
+    "upgradeUnlimited": "Upgrade to Pro - unlimited transcriptions"
   },
   "notes": {
     "folders": {
@@ -1673,7 +1678,7 @@
       "largeFileNote": "Large files are split and transcribed in parallel.",
       "chunkProgress": "Transcribing part {{completed}} of {{total}}...",
       "byokTooLarge": "Third-party API keys only support files up to 25 MB.",
-      "byokTooLargeDetail": "For files over 25 MB, OpenWhispr Cloud handles splitting, parallel processing, and reassembly — so you get reliable results without depending on third-party provider limits.",
+      "byokTooLargeDetail": "For files over 25 MB, OpenWhispr Cloud handles splitting, parallel processing, and reassembly - so you get reliable results without depending on third-party provider limits.",
       "byokTooLargeNeedsAccount": "Create an account and upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
       "byokTooLargeNeedsUpgrade": "Upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
       "switchToCloudForLargeFiles": "Switch to OpenWhispr Cloud to transcribe this file.",
@@ -1746,7 +1751,7 @@
       },
       "actions": {
         "title": "AI-Powered Actions",
-        "description": "Actions transform your notes — clean up transcriptions, summarize meetings, and more. Use built-in actions or create your own.",
+        "description": "Actions transform your notes - clean up transcriptions, summarize meetings, and more. Use built-in actions or create your own.",
         "builtInLabel": "Built-in",
         "createTitle": "Create your own action",
         "createDescription": "Define a custom action with your own AI prompt. You can always edit or add more later in settings.",
@@ -1770,7 +1775,7 @@
   },
   "dictionary": {
     "title": "Custom Dictionary",
-    "description": "Teach the AI your vocabulary — names, jargon, and terms it might otherwise miss",
+    "description": "Teach the AI your vocabulary - names, jargon, and terms it might otherwise miss",
     "clearTitle": "Clear dictionary?",
     "clearDescription": "This will remove all words from your custom dictionary. This action cannot be undone.",
     "addWord": "Add word",
@@ -1779,7 +1784,7 @@
     "clearAll": "Clear all",
     "howItWorks": "How it works",
     "howItWorksDetail": "Words are fed as context hints to the speech model, helping it recognize uncommon terms. For difficult words, try adding context like \"The word is Synty\" alongside the word itself.",
-    "autoManaged": "Auto-managed — synced from agent name",
+    "autoManaged": "Auto-managed - synced from agent name",
     "inputHint": "Separate multiple words with commas. Add context phrases like \"The word is Synty\" for better recognition."
   },
   "support": {
@@ -1925,7 +1930,7 @@
     },
     "notABot": {
       "title": "OpenWhispr is a meeting recorder, not a bot",
-      "description": "OpenWhispr captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
+      "description": "OpenWhispr captures audio directly from your system - it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
     }
   },
   "upcoming": {
@@ -1942,7 +1947,7 @@
     "signInDescription": "Create an account or sign in to record and transcribe meetings.",
     "connectCalendar": "Connect your calendar",
     "connectCalendarDescription": "Link your Google Calendar to see upcoming meetings and automatically record notes.",
-    "notABot": "OpenWhispr records using your system audio — it never joins meetings as a bot.",
+    "notABot": "OpenWhispr records using your system audio - it never joins meetings as a bot.",
     "connectCalendarButton": "Connect Calendar"
   },
   "notesView": {

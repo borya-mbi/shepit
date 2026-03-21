@@ -28,6 +28,9 @@ export interface ReasoningSettings {
   reasoningProvider: string;
   cloudReasoningBaseUrl?: string;
   cloudReasoningMode: string;
+  reasoningTemperature: number;
+  reasoningRepeatPenalty: number;
+  reasoningTopP: number;
 }
 
 export interface HotkeySettings {
@@ -176,6 +179,9 @@ function useSettingsInternal() {
     cloudTranscriptionModel: store.cloudTranscriptionModel,
     cloudTranscriptionBaseUrl: store.cloudTranscriptionBaseUrl,
     cloudReasoningBaseUrl: store.cloudReasoningBaseUrl,
+    reasoningTemperature: store.reasoningTemperature,
+    reasoningRepeatPenalty: store.reasoningRepeatPenalty,
+    reasoningTopP: store.reasoningTopP,
     cloudTranscriptionMode: store.cloudTranscriptionMode,
     cloudReasoningMode: store.cloudReasoningMode,
     customDictionary: store.customDictionary,
@@ -211,6 +217,9 @@ function useSettingsInternal() {
     setUseReasoningModel: store.setUseReasoningModel,
     setReasoningModel: store.setReasoningModel,
     setReasoningProvider: store.setReasoningProvider,
+    setReasoningTemperature: store.setReasoningTemperature,
+    setReasoningRepeatPenalty: store.setReasoningRepeatPenalty,
+    setReasoningTopP: store.setReasoningTopP,
     setOpenaiApiKey: store.setOpenaiApiKey,
     setAnthropicApiKey: store.setAnthropicApiKey,
     setGeminiApiKey: store.setGeminiApiKey,

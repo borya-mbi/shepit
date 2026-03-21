@@ -628,6 +628,12 @@ declare global {
 
       openExternal: (url: string) => Promise<{ success: boolean; error?: string }>;
 
+      // Update notification overlay specifics
+      onUpdateNotificationData?: (callback: (data: any) => void) => () => void;
+      getUpdateNotificationData?: () => Promise<any>;
+      updateNotificationReady?: () => Promise<void>;
+      updateNotificationRespond?: (action: string) => Promise<{ success: boolean }>;
+
       // Hotkey management
       updateHotkey: (key: string) => Promise<{ success: boolean; message: string }>;
       setHotkeyListeningMode?: (

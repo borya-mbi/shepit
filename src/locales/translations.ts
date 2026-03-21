@@ -8,6 +8,7 @@ import ptTranslation from "./pt/translation.json";
 import ruTranslation from "./ru/translation.json";
 import zhCNTranslation from "./zh-CN/translation.json";
 import zhTWTranslation from "./zh-TW/translation.json";
+import ukTranslation from "./uk/translation.json";
 
 export const TRANSLATIONS_BY_LOCALE = {
   en: enTranslation,
@@ -20,4 +21,5 @@ export const TRANSLATIONS_BY_LOCALE = {
   ja: jaTranslation,
   "zh-CN": zhCNTranslation,
   "zh-TW": zhTWTranslation,
+  uk: ukTranslation,
 } as const;

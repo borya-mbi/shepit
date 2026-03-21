@@ -1,0 +1,1955 @@
+{
+  "settings": {
+    "language": {
+      "sectionTitle": "Мова",
+      "sectionDescription": "Налаштуйте мову інтерфейсу та транскрипції незалежно одну від одної",
+      "uiLabel": "Мова інтерфейсу",
+      "uiDescription": "Виберіть мову інтерфейсу OpenWhispr",
+      "transcriptionLabel": "Мова транскрипції",
+      "transcriptionDescription": "Виберіть мову, якою ви розмовляєте, для точнішої транскрипції"
+    }
+  },
+  "tray": {
+    "toggleDictation": {
+      "show": "Показати панель диктування",
+      "hide": "Сховати панель диктування"
+    },
+    "openControlPanel": "Відкрити панель керування",
+    "quit": "Вийти з OpenWhispr",
+    "tooltip": "OpenWhispr - голосове диктування"
+  },
+  "menu": {
+    "appLabel": "OpenWhispr",
+    "quit": "Вийти з OpenWhispr",
+    "speech": "Мовлення",
+    "help": "Довідка",
+    "learnMore": "Дізнатися більше",
+    "file": "Файл",
+    "closeWindow": "Закрити вікно"
+  },
+  "window": {
+    "voiceRecorderTitle": "Диктофон",
+    "controlPanelTitle": "Панель керування",
+    "agentChatTitle": "Чат агента"
+  },
+  "dialog": {
+    "openLink": {
+      "title": "Не вдалося відкрити посилання",
+      "message": "Не вдалося відкрити посилання у браузері:\n{{url}}\n\nПомилка: {{error}}"
+    },
+    "loadFailure": {
+      "title": "OpenWhispr не вдалося завантажити",
+      "message": "OpenWhispr не зміг завантажити інтерфейс.",
+      "detail": {
+        "window": "Вікно: {{windowName}}",
+        "error": "Помилка {{errorCode}}: {{errorDescription}}",
+        "url": "URL: {{url}}",
+        "hint": "Спробуйте перевстановити програму або запустити з прапором --log-level=debug."
+      }
+    }
+  },
+  "startup": {
+    "error": {
+      "title": "Помилка запуску OpenWhispr",
+      "message": "Не вдалося запустити програму:\n\n{{error}}\n\nБудь ласка, повідомте про цю проблему."
+    },
+    "globeHotkey": {
+      "title": "Клавіша Globe недоступна",
+      "message": "OpenWhispr не зміг активувати гарячу клавішу Globe.",
+      "details": {
+        "unknown": "Невідома помилка під час запуску слухача клавіші Globe.",
+        "fallback": "Комбінація з клавішею Globe буде вимкнена; інші гарячі клавіші продовжать працювати.",
+        "devHint": "Виконайте `npm run compile:globe` та перезберіть програму для генерації бінарного файлу слухача.",
+        "reinstallHint": "Спробуйте перевстановити OpenWhispr або зверніться до підтримки, якщо проблема не зникає."
+      }
+    }
+  },
+  "hotkey": {
+    "errors": {
+      "callbackRequired": "Для налаштування гарячої клавіші потрібна функція зворотного виклику",
+      "globeOnlyMac": "Клавіша Globe доступна лише на macOS.",
+      "alreadyRegistered": "«{{hotkey}}» вже зареєстрована іншою програмою.",
+      "osReserved": "«{{hotkey}}» може бути зарезервована вашою операційною системою.",
+      "registrationFailed": "Не вдалося зареєструвати «{{hotkey}}». Можливо, її використовує інша програма.",
+      "trySuggestions": "Спробуйте: {{suggestions}}",
+      "slotConflict": "Ця гаряча клавіша вже використовується для {{slot}}."
+    }
+  },
+  "systemSettings": {
+    "microphone": "Відкрийте системні налаштування для налаштування дозволів мікрофона.",
+    "sound": "Відкрийте системні налаштування звуку (наприклад, pavucontrol).",
+    "accessibility": "Налаштування універсального доступу недоступні на цій платформі."
+  },
+  "titleBar": {
+    "quitTitle": "Закрити OpenWhispr",
+    "quitConfirmTitle": "Закрити OpenWhispr?",
+    "quitConfirmDescription": "Це закриє OpenWhispr і зупинить фонові процеси.",
+    "quit": "Закрити",
+    "cancel": "Скасувати"
+  },
+  "upgradePrompt": {
+    "paymentFailed": "Не вдалося обробити платіж",
+    "weeklyLimit": "Ви досягли тижневого ліміту",
+    "pastDueDescription": "Зараз ви на безкоштовному плані - не хвилюйтеся, у вас є {{limit}} слів на тиждень.\nОновіть спосіб оплати, щоб повернутися до безлімітного Pro.",
+    "limitDescription": "Використано {{used}} з {{limit}} слів.\nВаша транскрипція збережена та вставлена.",
+    "updatePayment": "Оновити спосіб оплати",
+    "updatePaymentDescription": "Поверніться до безлімітних Pro-транскрипцій.",
+    "upgradeToPro": "Перейти на Pro",
+    "upgradeDescription": "Безлімітні транскрипції від $8/міс.",
+    "useApiKey": "Використовувати свій API-ключ",
+    "useApiKeyDescription": "Свій ключ - без обмежень.",
+    "switchToLocal": "Перейти на локальний режим",
+    "switchToLocalDescription": "Офлайн-транскрипція. Без обмежень.",
+    "rollingWeeklyLimit": "Змінний тижневий ліміт"
+  },
+  "windowControls": {
+    "minimize": "Згорнути",
+    "maximize": "Розгорнути",
+    "restore": "Відновити",
+    "close": "Закрити"
+  },
+  "windows": {
+    "pttUnavailable": "Нативний слухач Push-to-Talk недоступний"
+  },
+  "common": {
+    "back": "Назад",
+    "next": "Далі",
+    "complete": "Готово",
+    "reset": "Скинути",
+    "refresh": "Оновити",
+    "download": "Завантажити",
+    "cancel": "Скасувати",
+    "recommended": "Рекомендовано",
+    "active": "Активно",
+    "cloud": "Хмара",
+    "local": "Локально",
+    "apiKey": "API-ключ",
+    "model": "Модель",
+    "loading": "Завантаження...",
+    "unknown": "Невідомо",
+    "availableModels": "Доступні моделі",
+    "fast": "Швидкий",
+    "hold": "Утримання",
+    "private": "Приватний",
+    "tap": "Натискання",
+    "close": "Закрити",
+    "dismiss": "Приховати"
+  },
+  "onboarding": {
+    "steps": {
+      "welcome": "Привітання",
+      "setup": "Налаштування",
+      "permissions": "Дозволи",
+      "activation": "Активація"
+    },
+    "hotkey": {
+      "couldNotRegisterTitle": "Не вдалося зареєструвати гарячу клавішу",
+      "couldNotRegisterDescription": "Ця комбінація клавіш, можливо, вже використовується. Спробуйте іншу."
+    },
+    "setup": {
+      "title": "Налаштування",
+      "description": "Виберіть мову та надайте дозволи",
+      "language": "Мова"
+    },
+    "permissions": {
+      "title": "Дозволи",
+      "microphoneTitle": "Мікрофон",
+      "microphoneDescription": "Записує ваш голос для транскрипції",
+      "grant": "Надати",
+      "accessibilityTitle": "Універсальний доступ",
+      "accessibilityDescription": "Увімкніть у Системних налаштуваннях",
+      "testAndGrant": "Перевірити та надати",
+      "requiredForApp": "Необхідно для роботи OpenWhispr",
+      "microphoneRequired": "Потрібен доступ до мікрофона",
+      "openSystemSettings": "Відкрити Системні налаштування",
+      "screenRecordingTitle": "Системне аудіо",
+      "screenRecordingDescription": "Записує аудіо інших учасників дзвінків та нарад. Ми ніколи не записуємо ваш екран.",
+      "optional": "Необов'язково"
+    },
+    "transcription": {
+      "title": "Налаштування транскрипції",
+      "description": "Виберіть режим та провайдера",
+      "preferredLanguage": "Бажана мова"
+    },
+    "activation": {
+      "title": "Налаштування активації",
+      "description": "Налаштуйте спосіб запуску диктування",
+      "hotkey": "Гаряча клавіша",
+      "mode": "Режим",
+      "tapDescription": "Натисніть для старту/зупинки",
+      "holdDescription": "Утримуйте під час мовлення",
+      "test": "Тест",
+      "hotkeyToStartStop": "{{hotkey}} для старту/зупинки",
+      "holdHotkey": "Утримуйте {{hotkey}}",
+      "textareaPlaceholder": "Натисніть сюди та використовуйте гарячу клавішу для диктування..."
+    }
+  },
+  "controlPanel": {
+    "update": {
+      "readyTitle": "Оновлення готове до встановлення",
+      "readyDescription": "Натисніть «Встановити оновлення», щоб перезапустити програму з новою версією.",
+      "problemTitle": "Проблема з оновленням",
+      "problemDescription": "Не вдалося завершити оновлення. Спробуйте пізніше.",
+      "installTitle": "Встановити оновлення",
+      "installDescription": "OpenWhispr перезапуститься для застосування оновлення. Поточна робота буде збережена.",
+      "couldNotInstallTitle": "Не вдалося встановити оновлення",
+      "couldNotInstallDescription": "Щось пішло не так. Спробуйте ще раз.",
+      "couldNotDownloadTitle": "Не вдалося завантажити оновлення",
+      "couldNotDownloadDescription": "Перевірте підключення до інтернету та спробуйте знову.",
+      "installing": "Встановлення...",
+      "installButton": "Встановити оновлення",
+      "availableButton": "Доступне оновлення"
+    },
+    "limit": {
+      "weeklyTitle": "Тижневий ліміт досягнуто",
+      "weeklyDescription": "Ваш ліміт оновлюється на змінній основі. Перейдіть на Pro або використовуйте свій API-ключ для безлімітного використання."
+    },
+    "accessibilityMissing": {
+      "title": "Необхідні дозволи універсального доступу",
+      "description": "Ми виявили, що OpenWhispr потребує дозволів універсального доступу для коректної роботи. Увімкніть їх нижче."
+    },
+    "billing": {
+      "pastDueTitle": "Не вдалося обробити платіж",
+      "pastDueDescription": "Не хвилюйтеся - зараз ви на безкоштовному плані. Оновіть спосіб оплати в налаштуваннях, щоб повернутися до Pro.",
+      "bannerDescription": "Зараз ви на безкоштовному плані - у вас є {{limit}} слів на тиждень. Оновіть спосіб оплати, щоб повернутися до Pro.",
+      "updatePayment": "Оновити платіж"
+    },
+    "history": {
+      "couldNotLoadTitle": "Не вдалося завантажити історію",
+      "couldNotLoadDescription": "Сталася помилка під час завантаження транскрипцій. Спробуйте закрити та знову відкрити програму.",
+      "copiedTitle": "Скопійовано!",
+      "copiedDescription": "Текст скопійовано в буфер обміну",
+      "couldNotCopyTitle": "Не вдалося скопіювати",
+      "couldNotCopyDescription": "Сталася помилка під час копіювання в буфер обміну. Спробуйте знову.",
+      "deleteTitle": "Видалити транскрипцію",
+      "deleteDescription": "Ця транскрипція буде видалена безповоротно.",
+      "couldNotDeleteTitle": "Не вдалося видалити",
+      "couldNotDeleteDescription": "Ця транскрипція, можливо, вже була видалена.",
+      "couldNotDeleteDescriptionGeneric": "Щось пішло не так. Спробуйте знову.",
+      "empty": "Транскрипцій поки що немає",
+      "dataRetentionDisabled": "Зберігання даних вимкнено. Транскрипції та аудіо не зберігаються в історії.",
+      "press": "Натисніть",
+      "toStart": "щоб почати",
+      "dateGroups": {
+        "today": "Сьогодні",
+        "yesterday": "Вчора"
+      },
+      "transcriptionFailed": "Транскрипція не вдалася",
+      "failedCtaSettings": "Налаштуйте провайдера транскрипції",
+      "failedCtaAndRetry": "потім натисніть повторити",
+      "failedCtaSettingsOnly": "Налаштуйте провайдера транскрипції в Налаштуваннях",
+      "clearAll": "Очистити все",
+      "clearAllTitle": "Очистити всі транскрипції",
+      "clearAllDescription": "Усі транскрипції та аудіофайли будуть безповоротно видалені.",
+      "clearAllSuccess": "Історію очищено",
+      "clearAllErrorTitle": "Не вдалося очистити історію",
+      "clearAllErrorDescription": "Щось пішло не так. Спробуйте ще раз."
+    },
+    "cloudMigration": {
+      "title": "Ласкаво просимо до OpenWhispr Pro",
+      "description": "Ваш 7-денний безкоштовний пробний період активовано! Ми переключили транскрипцію на OpenWhispr Cloud для швидших та точніших результатів. Ваші попередні налаштування збережені - ви можете повернутися до них у будь-який момент у налаштуваннях.",
+      "viewSettings": "Відкрити налаштування"
+    },
+    "aiCta": {
+      "title": "Покращуйте транскрипції за допомогою ШІ",
+      "description": "Автоматично виправляйте граматику, пунктуацію та форматування прямо під час диктування.",
+      "enable": "Увімкнути ШІ-покращення"
+    },
+    "loading": "Завантаження...",
+    "gpu": {
+      "bannerTitle": "Доступне прискорення GPU",
+      "bannerDescription": "Увімкніть прискорення GPU для підвищення продуктивності.",
+      "enableButton": "Увімкнути GPU",
+      "dismissButton": "Не зараз"
+    }
+  },
+  "reasoning": {
+    "mode": {
+      "cloud": "Хмара",
+      "local": "Локально",
+      "localDescription": "Працює на вашому пристрої. Повна приватність, працює офлайн.",
+      "cloudDescription": "Просунуті моделі через API. Швидко та потужно, потрібен інтернет."
+    },
+    "custom": {
+      "endpointWithProtocol": "Введіть повну базову URL-адресу, включно з протоколом (наприклад, https://server/v1).",
+      "httpsRequired": "Потрібен HTTPS (HTTP допускається лише для локальної мережі).",
+      "endpointUnauthorized": "Кінцева точка відхилила запит (401/403). Додайте API-ключ або змініть налаштування авторизації сервера.",
+      "endpointTitle": "URL кінцевої точки",
+      "endpointExamples": "Приклади:",
+      "ollama": "(Ollama)",
+      "localAi": "(LocalAI)",
+      "apiKeyOptional": "API-ключ (необов'язково)",
+      "apiKeyHelp": "Необов'язково. Надсилається як Bearer-токен для автентифікації. Це не ваш API-ключ OpenAI.",
+      "applyAndRefresh": "Застосувати та оновити",
+      "queryPrefix": "Ми запитаємо",
+      "querySuffix": "для отримання списку доступних моделей.",
+      "modelsReloadHint": "Моделі перезавантажаться, коли ви залишите поле URL або натиснете «Застосувати та оновити».",
+      "enterEndpoint": "Введіть URL кінцевої точки вище для завантаження моделей.",
+      "fetchingModels": "Отримання списку моделей з кінцевої точки...",
+      "noModels": "Моделі не знайдено. Перевірте URL кінцевої точки.",
+      "providerName": "Користувацький",
+      "ownerLabel": "Автор: {{owner}}",
+      "unableToLoadModels": "Не вдалося завантажити моделі з кінцевої точки."
+    },
+    "getApiKey": "Отримати API-ключ ->",
+    "selectModel": "Виберіть модель",
+    "availableModels": "Доступні моделі"
+  },
+  "transcription": {
+    "deleteModel": {
+      "title": "Видалити модель",
+      "description": "Ви впевнені, що хочете видалити цю модель? Для повторного використання її потрібно буде завантажити знову."
+    },
+    "parakeet": {
+      "multilingual": "25 мов",
+      "english": "Англійська"
+    },
+    "apiKeyOptional": "API-ключ (необов'язково)",
+    "getKey": "Отримати ключ ->",
+    "endpointUrl": "URL кінцевої точки",
+    "customProvider": "Користувацький",
+    "fallback": {
+      "whisperModelDescription": "Модель",
+      "parakeetModelDescription": "Модель NVIDIA Parakeet"
+    },
+    "whisperModels": "Моделі Whisper"
+  },
+  "hooks": {
+    "audioRecording": {
+      "errorTitles": {
+        "sessionExpired": "Сесія закінчилася",
+        "offline": "Немає підключення до інтернету",
+        "dailyLimitReached": "Денний ліміт досягнуто"
+      },
+      "fallback": {
+        "title": "Резервний режим",
+        "description": "Локальний Whisper не спрацював. Використано OpenAI API."
+      },
+      "noAudio": {
+        "title": "Звук не виявлено",
+        "description": "У записі не виявлено звуку. Спробуйте ще раз."
+      }
+    },
+    "clipboard": {
+      "pasteFailed": {
+        "title": "Помилка вставки з буфера обміну",
+        "description": "Не вдалося вставити з буфера обміну. Спробуйте ввести текст вручну або використати Cmd+V/Ctrl+V."
+      }
+    },
+    "hotkeyRegistration": {
+      "titles": {
+        "invalidHotkey": "Неприпустима гаряча клавіша",
+        "notRegistered": "Гаряча клавіша не зареєстрована",
+        "saved": "Гарячу клавішу збережено",
+        "error": "Помилка гарячої клавіші"
+      },
+      "errors": {
+        "enterValidHotkey": "Введіть припустиму гарячу клавішу",
+        "unsupportedShortcut": "Ця комбінація клавіш не підтримується.",
+        "couldNotRegister": "Не вдалося зареєструвати цю клавішу. Виберіть іншу.",
+        "failedToRegister": "Не вдалося зареєструвати гарячу клавішу. Спробуйте ще раз."
+      },
+      "messages": {
+        "nowUsing": "Тепер для диктування використовується {{hotkey}}"
+      }
+    },
+    "modelDownload": {
+      "errors": {
+        "timeout": "Перевищено час очікування завантаження. Перевірте підключення до інтернету та спробуйте знову.",
+        "notFound": "Не вдалося підключитися до сервера завантаження. Перевірте підключення до інтернету.",
+        "corrupted": "Завантаження не завершено або файл пошкоджено. Спробуйте ще раз.",
+        "rateLimited": "Сервер завантаження обмежує кількість запитів. Зачекайте кілька хвилин і спробуйте знову.",
+        "server": "Помилка сервера ({{error}}). Спробуйте пізніше.",
+        "generic": "Помилка завантаження: {{error}}",
+        "extractionFailed": "Модель завантажено, але встановлення не вдалося. Натисніть «Завантажити» для повторного встановлення без повторного завантаження.",
+        "unknown": "Невідома помилка"
+      },
+      "downloadFailed": {
+        "title": "Помилка завантаження"
+      },
+      "installationFailed": {
+        "title": "Помилка встановлення"
+      },
+      "downloadInProgress": {
+        "title": "Завантаження в процесі",
+        "description": "Дочекайтеся завершення поточного завантаження або скасуйте його."
+      },
+      "modelDeleted": {
+        "title": "Модель видалено",
+        "descriptionWithSpace": "Модель успішно видалено! Звільнено {{sizeMb}} МБ дискового простору.",
+        "description": "Модель успішно видалено!"
+      },
+      "deleteFailed": {
+        "title": "Помилка видалення",
+        "description": "Не вдалося видалити модель: {{error}}"
+      },
+      "downloadCancelled": {
+        "title": "Завантаження скасовано",
+        "description": "Завантаження було скасовано."
+      }
+    },
+    "permissions": {
+      "paths": {
+        "windowsMicrophone": "Параметри -> Конфіденційність -> Мікрофон",
+        "linuxSound": "системні налаштування звуку",
+        "defaultSound": "Системні налаштування -> Звук -> Вхід",
+        "linuxPrivacy": "системні налаштування конфіденційності",
+        "defaultPrivacy": "Системні налаштування -> Конфіденційність та безпека -> Мікрофон"
+      },
+      "micErrors": {
+        "accessFailed": "Не вдалося отримати доступ до мікрофона. Спробуйте ще раз.",
+        "noMicrophones": "Мікрофони не виявлено. Підключіть мікрофон або виберіть його в {{settingsPath}}.",
+        "permissionDenied": "Дозвіл відхилено. Відкрийте {{privacyPath}} та дозвольте доступ для OpenWhispr.",
+        "couldNotStart": "Не вдалося запустити вибраний мікрофон. Виберіть пристрій введення в {{settingsPath}} та повторіть тест.",
+        "noActiveInput": "Активний пристрій введення звуку не знайдено. Виберіть мікрофон у {{settingsPath}}.",
+        "unknown": "Помилка доступу до мікрофона: {{error}}. Виберіть інший пристрій введення та спробуйте знову.",
+        "unknownFallback": "Невідома помилка"
+      },
+      "settingsTitles": {
+        "microphone": "Налаштування мікрофона",
+        "sound": "Налаштування звуку",
+        "accessibility": "Налаштування універсального доступу"
+      },
+      "settingsErrors": {
+        "unableToOpenMicrophone": "Не вдалося відкрити налаштування мікрофона. Відкрийте системні налаштування вручну.",
+        "unableToOpenSound": "Не вдалося відкрити налаштування звуку. Відкрийте системні налаштування вручну.",
+        "unableToOpenAccessibility": "Не вдалося відкрити налаштування універсального доступу. Відкрийте системні налаштування вручну."
+      },
+      "micUnavailable": "API мікрофона недоступні в цьому середовищі. Перезапустіть програму.",
+      "titles": {
+        "microphoneUnavailable": "Мікрофон недоступний",
+        "microphonePermissionRequired": "Потрібен дозвіл на використання мікрофона",
+        "accessibilityNeeded": "Потрібні дозволи універсального доступу",
+        "readyToGo": "Все готово!",
+        "waylandClipboardMode": "Режим буфера обміну в Wayland",
+        "optionalPasteTool": "Додатково: встановіть утиліту вставки"
+      },
+      "descriptions": {
+        "accessibilityNeeded": "Надайте дозволи універсального доступу в системних налаштуваннях для автоматичної вставки тексту.",
+        "windowsReady": "Windows не вимагає спеціальних дозволів для автоматичної вставки. Все готово!",
+        "linuxReadyWithMethod": "Автоматична вставка доступна через {{method}}. Все готово!",
+        "waylandClipboardMode": "Автоматична вставка недоступна в цій сесії Wayland. OpenWhispr скопіює текст у буфер обміну, і ви зможете вставити його за допомогою Ctrl+V.",
+        "optionalPasteTool": "Для автоматичної вставки встановіть {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nБез цього інструменту OpenWhispr копіюватиме текст у буфер обміну, і ви зможете вставити його за допомогою Ctrl+V."
+      },
+      "alerts": {
+        "accessibilityNeeded": "Потрібні дозволи універсального доступу! Надайте їх у системних налаштуваннях."
+      },
+      "notes": {
+        "waylandWtype": "\n\nПримітка: для програм XWayland також працює xdotool.",
+        "waylandXwaylandOnly": "\n\nПримітка: автоматична вставка працює лише для програм XWayland."
+      },
+      "labels": {
+        "defaultPasteTool": "xdotool",
+        "xdotoolXwayland": "xdotool (програми XWayland)"
+      },
+      "accessibilityTestText": "Тест універсального доступу OpenWhispr",
+      "warning": {
+        "messages": {
+          "macos": "Перевірте налаштування звуку, щоб вибрати пристрій введення",
+          "windows": "Перевірте налаштування Windows, щоб вибрати пристрій введення",
+          "linux": "Перевірте системні налаштування звуку, щоб вибрати пристрій введення"
+        },
+        "soundLabel": "Звук",
+        "privacyLabel": "Конфіденційність"
+      }
+    }
+  },
+  "auth": {
+    "cloudNotConfigured": "Хмара не налаштована",
+    "common": {
+      "back": "Назад",
+      "continue": "Продовжити",
+      "or": "або"
+    },
+    "emailStep": {
+      "continueWithEmail": "Продовжити з електронною поштою",
+      "continueWithoutAccount": "Продовжити без акаунта",
+      "emailPlaceholder": "you@example.com"
+    },
+    "errors": {
+      "accountExistsSignIn": "Акаунт з цією електронною поштою вже існує. Увійдіть до системи.",
+      "accountNotFoundCreate": "Акаунт з цією електронною поштою не знайдено. Створіть акаунт.",
+      "authNotConfigured": "Автентифікація не налаштована",
+      "createAccountFailed": "Не вдалося створити акаунт",
+      "failedProviderSignIn": "Не вдалося увійти через {{provider}}",
+      "failedUserCheck": "Не вдалося перевірити акаунт користувача",
+      "generic": "Щось пішло не так. Спробуйте ще раз.",
+      "invalidCredentials": "Невірна адреса електронної пошти або пароль",
+      "plusAliasUnsupported": "Аліаси електронної пошти із символом «+» не підтримуються"
+    },
+    "getStarted": "Почати",
+    "legal": {
+      "and": "та",
+      "prefix": "Продовжуючи, ви погоджуєтеся з нашими",
+      "privacy": "Політикою конфіденційності",
+      "suffix": "",
+      "terms": "Умовами використання"
+    },
+    "passwordForm": {
+      "createAccount": "Створити акаунт",
+      "createAccountButton": "Створити акаунт",
+      "createAccountLink": "Створити акаунт",
+      "createPasswordPlaceholder": "Придумайте пароль",
+      "creatingAccount": "Створення акаунта...",
+      "enterPasswordPlaceholder": "Введіть пароль",
+      "forgotPassword": "Забули пароль?",
+      "fullNamePlaceholder": "Повне ім'я",
+      "haveAccount": "Вже є акаунт?",
+      "newHere": "Вперше тут?",
+      "passwordMinLength": "Пароль повинен містити не менше 8 символів",
+      "signIn": "Увійти",
+      "signInLink": "Увійти",
+      "signingIn": "Вхід...",
+      "welcomeBack": "З поверненням"
+    },
+    "signedIn": {
+      "ready": "Готово",
+      "welcomeBack": "З поверненням",
+      "welcomeBackName": "З поверненням, {{name}}"
+    },
+    "social": {
+      "completeInBrowser": "Завершіть вхід у браузері",
+      "continueWithGoogle": "Продовжити з Google"
+    },
+    "welcomeSubtitle": "Диктуйте будь-де голосом",
+    "welcomeTitle": "Ласкаво просимо до OpenWhispr",
+    "sessionExpired": "Сесія закінчилася. Будь ласка, увійдіть знову."
+  },
+  "cleanupPrompt": "Очищення",
+  "developerSection": {
+    "currentLogFile": "Поточний файл логів",
+    "debugMode": {
+      "disabledDescription": "Увімкніть для збору детальної діагностичної інформації",
+      "enabledDescription": "Ведеться запис обробки аудіо, API-запитів та системних операцій",
+      "label": "Режим налагодження"
+    },
+    "description": "Збирайте детальні логи для діагностики проблем",
+    "openLogsFolder": "Відкрити папку логів",
+    "performanceNote": {
+      "description": "Налагоджувальне логування безперервно записує дані на диск і може незначно впливати на продуктивність. Вимикайте, коли не займаєтеся усуненням несправностей.",
+      "label": "Примітка"
+    },
+    "sharing": {
+      "footer": "Логи не містять API-ключів та конфіденційних даних",
+      "steps": {
+        "0": "Відтворіть проблему при увімкненому режимі налагодження",
+        "1": "Натисніть «Відкрити папку логів» вище",
+        "2": "Прикріпіть останній файл логів до звіту про помилку"
+      },
+      "title": "Надсилання логів до підтримки"
+    },
+    "title": "Налагоджувальне логування",
+    "toasts": {
+      "copied": {
+        "description": "Шлях до файлу логів скопійовано в буфер обміну",
+        "title": "Скопійовано"
+      },
+      "copyFailed": {
+        "description": "Сталася помилка під час копіювання в буфер обміну.",
+        "title": "Не вдалося скопіювати"
+      },
+      "debugDisabled": {
+        "description": "Налагоджувальне логування вимкнено",
+        "title": "Налагоджувальне логування вимкнено"
+      },
+      "debugEnabled": {
+        "description": "Детальні логи записуються на диск",
+        "title": "Налагоджувальне логування увімкнено"
+      },
+      "loadFailed": {
+        "description": "Щось пішло не так. Спробуйте повторно відкрити налаштування.",
+        "title": "Не вдалося завантажити налаштування налагодження"
+      },
+      "openLogsFailed": {
+        "description": "Сталася помилка під час відкриття папки логів.",
+        "title": "Не вдалося відкрити папку логів"
+      },
+      "updateFailed": {
+        "description": "Щось пішло не так. Спробуйте ще раз.",
+        "title": "Не вдалося оновити налагоджувальне логування"
+      }
+    },
+    "whatGetsLogged": {
+      "items": {
+        "apiRequests": "API-запити",
+        "audioProcessing": "Обробка аудіо",
+        "errorDetails": "Деталі помилок",
+        "ffmpegOperations": "Операції FFmpeg",
+        "systemDiagnostics": "Системна діагностика",
+        "transcriptionPipeline": "Конвеєр транскрипції"
+      },
+      "title": "Що записується в логи"
+    }
+  },
+  "dictionarySuffix": "Суфікс словника",
+  "emailVerification": {
+    "checkEmailDescription": "Ми надіслали посилання для підтвердження на",
+    "checkEmailTitle": "Перевірте пошту",
+    "errors": {
+      "resendFailed": "Не вдалося повторно надіслати лист. Спробуйте ще раз.",
+      "serverUnreachable": "Не вдалося підключитися до сервера. Перевірте з'єднання та спробуйте знову."
+    },
+    "resendButton": "Надіслати лист повторно",
+    "resendIn": "Повторне надсилання через {{seconds}} с",
+    "verifiedDescription": "Ваш акаунт налаштовано.",
+    "verifiedTitle": "Електронну пошту підтверджено",
+    "waiting": "Очікування підтвердження..."
+  },
+  "errorBoundary": {
+    "description": "Сталася непередбачена помилка. Перезавантажте, щоб спробувати знову.",
+    "reload": "Перезавантажити",
+    "title": "Щось пішло не так"
+  },
+  "forgotPassword": {
+    "back": "Назад",
+    "backToSignIn": "Повернутися до входу",
+    "emailPlaceholder": "Введіть вашу електронну пошту",
+    "goBack": "Повернутися",
+    "notConfigured": "Автентифікація ще не налаштована.",
+    "sendResetLink": "Надіслати посилання для скидання",
+    "sending": "Надсилання...",
+    "subtitle": "Введіть вашу електронну пошту, і ми надішлемо вам посилання для скидання пароля",
+    "success": {
+      "description": "Ми надіслали посилання для скидання пароля на",
+      "help": "Не отримали листа? Перевірте папку «Спам» або спробуйте знову.",
+      "title": "Перевірте пошту",
+      "tryAnother": "Спробувати іншу адресу"
+    },
+    "title": "Скидання пароля"
+  },
+  "actionPrompt": "Промпт дії",
+  "hotkeyGuidance": {
+    "blockedDescription": "Ці комбінації заблоковані, оскільки часто використовуються системою.",
+    "blockedTitle": "Заблоковані комбінації",
+    "description": "Використовуйте ці правила для вибору комбінації клавіш, яка не буде конфліктувати з системою.",
+    "examplesTitle": "Припустимі приклади",
+    "platforms": {
+      "linux": "Linux",
+      "macos": "macOS",
+      "windows": "Windows"
+    },
+    "recommended": {
+      "linux": {
+        "0": "Ctrl+Alt+Space",
+        "1": "Super+S",
+        "2": "Ctrl+Alt+D",
+        "3": "Ctrl+Shift+J",
+        "4": "Alt+Space"
+      },
+      "macos": {
+        "0": "⌥Space",
+        "1": "⌃⌥S",
+        "2": "⌃⌥D",
+        "3": "Fn",
+        "4": "⌘⇧J"
+      },
+      "windows": {
+        "0": "Ctrl+Alt+Space",
+        "1": "Ctrl+Shift+S",
+        "2": "Ctrl+Alt+D",
+        "3": "Win+Alt+K"
+      }
+    },
+    "recommendedTitle": "Рекомендовані комбінації",
+    "rulesTitle": "Правила комбінацій",
+    "showAll": "Показати всі",
+    "showFewer": "Показати менше",
+    "title": "Довідка по комбінаціям клавіш",
+    "validationRules": {
+      "0": "Необхідно використовувати хоча б один модифікатор (Ctrl, Alt, Shift тощо)",
+      "1": "Не можна використовувати зарезервовані системні комбінації",
+      "2": "Одиночні клавіші без модифікаторів не допускаються",
+      "3": "Деякі комбінації можуть конфліктувати з іншими програмами"
+    }
+  },
+  "hotkeyInput": {
+    "ariaLabel": "Натисніть комбінацію клавіш для призначення гарячої клавіші",
+    "clickToChange": "Натисніть для зміни",
+    "clickToChangeLower": "натисніть для зміни",
+    "clickToSet": "Натисніть для призначення гарячої клавіші",
+    "fnCaptureHint": "Натисніть клавішу для комбінації або відпустіть для Globe",
+    "fnHeldHint": "+ клавіша або відпустіть для Globe",
+    "globe": "Globe",
+    "hotkeyLabel": "Гаряча клавіша",
+    "keyHint": "+ клавіша",
+    "listening": "Очікування...",
+    "pressAnyKey": "Натисніть будь-яку клавішу або Ctrl+Shift+K",
+    "pressAnyKeyMac": "Натисніть будь-яку клавішу або ⌘⇧K",
+    "recording": "Запис",
+    "tryShortcut": "Спробуйте Ctrl+Shift+K",
+    "tryShortcutMac": "Спробуйте ⌘⇧K"
+  },
+  "languageSelector": {
+    "noLanguagesFound": "Мови не знайдено",
+    "searchPlaceholder": "Пошук..."
+  },
+  "microphoneSettings": {
+    "builtIn": "(Вбудований)",
+    "errors": {
+      "unableToAccess": "Не вдалося отримати доступ до мікрофона. Перевірте дозволи."
+    },
+    "helpText": "Виберіть конкретний мікрофон або використовуйте системні налаштування за замовчуванням.",
+    "inputDevice": "Пристрій введення",
+    "noBuiltInDetected": "Вбудований мікрофон не виявлено. Використовується системний за замовчуванням.",
+    "preferBuiltIn": {
+      "description": "Зовнішні мікрофони можуть викликати затримку або зниження якості транскрипції",
+      "label": "Надавати перевагу вбудованому мікрофону"
+    },
+    "selectPlaceholder": "Виберіть мікрофон",
+    "systemDefault": "Системний за замовчуванням",
+    "unknownDevice": "Невідомий пристрій",
+    "using": "Використовується: {{device}}"
+  },
+  "pasteToolsInfo": {
+    "checking": "Перевірка системних можливостей...",
+    "installCommands": {
+      "archLinux": "# Arch Linux",
+      "debianUbuntu": "# Debian / Ubuntu",
+      "debianUbuntuMint": "# Debian / Ubuntu / Mint",
+      "fedoraRhel": "# Fedora / RHEL"
+    },
+    "installPrefix": "Для автоматичної вставки тексту встановіть",
+    "methodReady": "для автоматичної вставки тексту",
+    "noteXwaylandAlso": "Примітка: для програм XWayland також працює xdotool.",
+    "noteXwaylandOnly": "Примітка: автоматична вставка працює лише для програм XWayland.",
+    "optionalEnableTitle": "Додатково: увімкніть автоматичну вставку",
+    "readyTitle": "Автоматична вставка готова",
+    "recheck": "Перевірити знову",
+    "recheckChecking": "Перевірка...",
+    "title": "Автоматична вставка",
+    "usingMethodPrefix": "Використовується",
+    "waylandClipboardDescription": "Автоматична вставка недоступна в цій сесії Wayland. OpenWhispr скопіює текст у буфер обміну, і ви зможете вставити його вручну за допомогою Ctrl+V.",
+    "waylandClipboardTitle": "Режим буфера обміну в Wayland",
+    "windowsReady": "Windows підтримує автоматичну вставку з коробки. Налаштування не потрібне!",
+    "withoutToolPrefix": "Без цього інструменту OpenWhispr скопіює текст у буфер обміну. Ви зможете вставити його вручну за допомогою Ctrl+V.",
+    "xwaylandAppsOnly": "автоматична вставка працює лише для програм XWayland"
+  },
+  "promptStudio": {
+    "common": {
+      "copied": "Скопійовано",
+      "copy": "Копіювати",
+      "reset": "Скинути",
+      "save": "Зберегти"
+    },
+    "defaultTestInput": "Привіт, Whispr, яка сьогодні погода?",
+    "dialogs": {
+      "reset": {
+        "description": "Промпт скинуто до значення за замовчуванням.",
+        "title": "Скидання завершено"
+      },
+      "saved": {
+        "description": "Ваш користувацький промпт буде використовуватися для всієї подальшої обробки ШІ.",
+        "title": "Промпт збережено"
+      }
+    },
+    "edit": {
+      "agentNameLabel": "Ім'я агента:",
+      "cautionLabel": "Увага",
+      "cautionTextPrefix": "Зміна цього промпту може вплинути на якість транскрипції.",
+      "cautionTextSuffix": "Зберігайте заповнювач {{agentName}}, щоб виявлення агента працювало коректно.",
+      "placeholder": "Введіть користувацький системний промпт..."
+    },
+    "tabs": {
+      "customize": "Налаштувати",
+      "test": "Тест",
+      "view": "Перегляд"
+    },
+    "test": {
+      "addressHint": "Спробуйте звернутися до «{{agentName}}» для перевірки режиму інструкцій",
+      "aiModels": "ШІ-моделі",
+      "baseUrlMissing": "Базова URL-адреса для {{provider}} не вказана. Додайте її в налаштуваннях ШІ-моделей.",
+      "cleanup": "Очищення",
+      "disabledInSettingsPrefix": "ШІ-покращення тексту вимкнено.",
+      "disabledInSettingsSuffix": "Увімкніть його в ШІ-моделях для тестування промптів.",
+      "disabledReasoning": "ШІ-покращення тексту вимкнено. Увімкніть його в ШІ-моделях для тестування промптів.",
+      "failed": "Тест не пройдено: {{error}}",
+      "inputLabel": "Введення",
+      "inputPlaceholder": "Введіть текст для тестування...",
+      "instruction": "Інструкція",
+      "modelLabel": "Модель",
+      "noModelSelected": "Модель не вибрано",
+      "none": "Немає",
+      "outputLabel": "Результат",
+      "processing": "Обробка...",
+      "openwhisprCloud": "OpenWhispr Cloud",
+      "providerLabel": "Провайдер",
+      "run": "Запустити тест",
+      "customEndpoint": "Користувацька кінцева точка"
+    },
+    "view": {
+      "customPrompt": "Користувацький промпт",
+      "defaultPrompt": "Промпт за замовчуванням",
+      "modes": {
+        "agent": {
+          "description": "Активується фразою «{{agentName}}» - виконує команди, відповідає на запитання, створює контент",
+          "label": "Агент"
+        },
+        "cleanup": {
+          "description": "Швидкий режим - прибирає слова-паразити, виправляє граматику та пунктуацію",
+          "label": "Очищення"
+        }
+      },
+      "modified": "Змінено"
+    }
+  },
+  "resetPassword": {
+    "backToSignIn": "Повернутися до входу",
+    "confirmPasswordPlaceholder": "Підтвердіть новий пароль",
+    "continue": "Продовжити",
+    "errors": {
+      "passwordMinLength": "Пароль повинен містити не менше 8 символів",
+      "passwordsDoNotMatch": "Паролі не збігаються"
+    },
+    "goBack": "Повернутися",
+    "newPasswordPlaceholder": "Новий пароль",
+    "notConfigured": "Автентифікація не налаштована.",
+    "passwordMinLength": "Пароль повинен містити не менше 8 символів",
+    "resetButton": "Скинути пароль",
+    "resetting": "Скидання...",
+    "subtitle": "Введіть новий пароль нижче",
+    "success": {
+      "description": "Ваш пароль оновлено. Ви увійшли до системи.",
+      "title": "Пароль успішно скинуто"
+    },
+    "title": "Створення нового пароля"
+  },
+  "settingsModal": {
+    "groups": {
+      "account": "Акаунт",
+      "app": "Програма",
+      "speechAi": "Мовлення та ШІ",
+      "system": "Система"
+    },
+    "sections": {
+      "account": {
+        "description": "Профіль та вхід",
+        "label": "Акаунт"
+      },
+      "plansBilling": {
+        "description": "Тарифи, використання та оплата",
+        "label": "Тарифи та оплата"
+      },
+      "general": {
+        "description": "Зовнішній вигляд, звуки та автозапуск",
+        "label": "Налаштування"
+      },
+      "hotkeys": {
+        "description": "Гаряча клавіша диктування та активація",
+        "label": "Гарячі клавіші"
+      },
+      "transcription": {
+        "description": "Рушій розпізнавання мовлення",
+        "label": "Транскрипція"
+      },
+      "intelligence": {
+        "description": "ШІ-моделі, агент та промпти",
+        "label": "Інтелект"
+      },
+      "privacyData": {
+        "description": "Конфіденційність, дозволи та аналітика",
+        "label": "Конфіденційність та дані"
+      },
+      "system": {
+        "description": "Оновлення, сховище та інструменти розробника",
+        "label": "Система"
+      },
+      "agentMode": {
+        "label": "Режим агента",
+        "description": "Голосовий чат-асистент"
+      }
+    },
+    "title": "Налаштування"
+  },
+  "settingsPage": {
+    "account": {
+      "badges": {
+        "free": "Безкоштовний",
+        "limitReached": "Ліміт досягнуто",
+        "pastDue": "Прострочено",
+        "pro": "Pro",
+        "business": "Business",
+        "trial": "Пробний"
+      },
+      "billing": {
+        "couldNotOpenDescription": "Не вдалося відкрити сторінку оплати. Спробуйте ще раз.",
+        "couldNotOpenTitle": "Не вдалося відкрити оплату",
+        "manageBilling": "Керування оплатою",
+        "opening": "Відкриття...",
+        "updatePaymentMethod": "Оновити спосіб оплати"
+      },
+      "checkout": {
+        "couldNotOpenDescription": "Не вдалося відкрити сторінку оформлення. Спробуйте ще раз.",
+        "couldNotOpenTitle": "Не вдалося відкрити оформлення",
+        "opening": "Відкриття...",
+        "upgradeToPro": "Перейти на Pro"
+      },
+      "disabled": "Вимкнено",
+      "featuresDisabled": "Функції акаунта вимкнено",
+      "featuresDisabledDescription": "Встановіть VITE_NEON_AUTH_URL у файлі .env для увімкнення функцій акаунта.",
+      "notConfigured": "Автентифікація не налаштована",
+      "notSignedIn": "Ви не увійшли до системи",
+      "notSignedInDescription": "Створіть акаунт, щоб розблокувати преміум-функції.",
+      "offline": "Немає мережі",
+      "pastDue": {
+        "description": "Зараз ви на безкоштовному плані. Оновіть спосіб оплати, щоб повернутися до Pro.",
+        "title": "Не вдалося обробити платіж"
+      },
+      "planDescriptions": {
+        "freeUsage": "{{used}} / {{limit}} слів цього тижня",
+        "nextBilling": "Наступне списання: {{date}}",
+        "pastDue": "{{used}} / {{limit}} безкоштовних слів цього тижня - оновіть платіж для відновлення Pro",
+        "trial": "Залишилося {{days}} днів - безлімітні транскрипції",
+        "unlimited": "Без обмежень"
+      },
+      "planLabels": {
+        "free": "Безкоштовний",
+        "pro": "Pro",
+        "business": "Business",
+        "trial": "Пробний"
+      },
+      "planTitle": "Тариф",
+      "rollingWeeklyLimit": "Змінний тижневий ліміт",
+      "signOut": {
+        "failedDescription": "Сталася помилка під час виходу. Спробуйте ще раз.",
+        "failedTitle": "Не вдалося вийти",
+        "signOut": "Вийти",
+        "signingOut": "Вихід..."
+      },
+      "signedIn": "Ви увійшли",
+      "title": "Акаунт",
+      "toasts": {
+        "approachingLimit": {
+          "description": "Ви використали {{used}} з {{limit}} безкоштовних слів цього тижня. Перейдіть на Pro для безлімітного використання.",
+          "title": "Наближення до тижневого ліміту"
+        }
+      },
+      "trialCta": {
+        "button": "Створити безкоштовний акаунт",
+        "description": "Безлімітні транскрипції, пріоритетна обробка та багато іншого.",
+        "title": "Спробуйте Pro безкоштовно протягом 7 днів"
+      },
+      "pricing": {
+        "title": "Тарифи",
+        "billedYearly": "Річна оплата",
+        "free": {
+          "name": "Free",
+          "price": "$0",
+          "period": "назавжди",
+          "features": [
+            "## OpenWhispr Cloud",
+            "2,000 слів/тиждень транскрипції",
+            "5 годин записів нарад/місяць",
+            "## Завжди безкоштовно",
+            "Безлімітні локальні ШІ-моделі",
+            "Безлімітна хмарна транскрипція з вашими власними API-ключами",
+            "Підтримка 100+ мов",
+            "Користувацький словник",
+            "Нульове зберігання даних",
+            "Підтримка спільноти"
+          ]
+        },
+        "pro": {
+          "name": "Pro",
+          "monthlyPrice": "$8",
+          "monthlyPeriod": "/міс.",
+          "annualPrice": "$80",
+          "annualPeriod": "/рік",
+          "annualEquivalent": "$6.67",
+          "includesPrefix": "Усі функції Free +",
+          "features": [
+            "Безлімітна хмарна транскрипція",
+            "20 годин записів нарад/місяць",
+            "Мобільний додаток (iOS незабаром)",
+            "Підтримка поштою"
+          ],
+          "cta": "Почати",
+          "switchToAnnual": "Перейти на річний"
+        },
+        "business": {
+          "name": "Business",
+          "monthlyPrice": "$20",
+          "monthlyPeriod": "/міс.",
+          "annualPrice": "$200",
+          "annualPeriod": "/рік",
+          "annualEquivalent": "$16.67",
+          "includesPrefix": "Усі функції Pro +",
+          "badge": "Найпопулярніший",
+          "features": [
+            "Безлімітні записи нарад",
+            "Режим агента",
+            "Чат з вашими даними (незабаром)",
+            "Пріоритетна підтримка"
+          ],
+          "cta": "Почати",
+          "switchToAnnual": "Перейти на річний"
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "price": "Індивідуально",
+          "subtitle": "Для розширеної безпеки та підтримки",
+          "includesPrefix": "Усі функції Business +",
+          "features": [
+            "Керовані API-кредити",
+            "Хмарна синхронізація між пристроями",
+            "Командні функції та адміністрування",
+            "SSO та відповідність вимогам",
+            "Виділена підтримка"
+          ],
+          "cta": "Зв'язатися з відділом продажів"
+        },
+        "currentPlan": "Поточний тариф",
+        "upgrade": "Покращити план",
+        "downgrade": "Понизити план",
+        "planSwitched": "План успішно оновлено",
+        "confirmSwitch": {
+          "title": "Підтвердіть зміну плану",
+          "description": "Перейти на {{plan}} ({{interval}})",
+          "monthly": "щомісяця",
+          "yearly": "щорічно",
+          "chargeToday": "Списання сьогодні",
+          "accountCredit": "Кредит на рахунку",
+          "newPrice": "Нова ціна",
+          "nextBilling": "Наступне списання",
+          "mo": "міс",
+          "yr": "рік",
+          "cancel": "Скасувати",
+          "confirm": "Підтвердити"
+        }
+      },
+      "signedOutPlans": {
+        "button": "Створити безкоштовний акаунт"
+      },
+      "user": "Користувач",
+      "wordsRemaining": "Залишилося {{remaining}}",
+      "deleteAccount": {
+        "label": "Видалити акаунт",
+        "labelDescription": "Назавжди видалити ваш акаунт, усі хмарні та локальні дані. Цю дію не можна скасувати.",
+        "button": "Видалити мій акаунт",
+        "deleting": "Видалення...",
+        "title": "Видалити ваш акаунт?",
+        "description": "Це назавжди видалить ваш акаунт OpenWhispr, усі синхронізовані хмарні нотатки та всі локальні дані, включно з транскрипціями, аудіозаписами, завантаженими моделями, підключеннями календаря та налаштуваннями. Цю дію не можна скасувати.",
+        "confirmText": "Видалити все",
+        "successTitle": "Акаунт видалено",
+        "successDescription": "Ваш акаунт та всі дані було видалено. Програма зараз перезавантажиться.",
+        "failedTitle": "Помилка видалення",
+        "failedDescription": "Щось пішло не так під час видалення вашого акаунта. Ваші локальні дані могли бути частково видалені. Спробуйте знову."
+      }
+    },
+    "agentConfig": {
+      "agentName": "Ім'я агента",
+      "cleanupExample": "Очищення",
+      "cleanupMode": "Режим очищення",
+      "description": "Назвіть вашого ШІ-помічника, щоб звертатися до нього під час диктування",
+      "dialogs": {
+        "updatedDescription": "Ваш агент тепер називається «{{name}}». Звертайтеся до нього, кажучи «Привіт, {{name}}», а потім давайте інструкції.",
+        "updatedTitle": "Ім'я агента оновлено"
+      },
+      "examplesTitle": "Приклади",
+      "helper": "Виберіть щось коротке та природне для вимови",
+      "howItWorksDescription": "Коли ви кажете «Привіт, {{agentName}}» і потім даєте інструкцію, ШІ перемикається з режиму очищення в режим інструкцій. Без тригерної фрази він просто очищає ваше диктування.",
+      "howItWorksTitle": "Як це працює",
+      "instructionMode": "Інструкція",
+      "placeholder": "наприклад, Джарвіс, Нова, Атлас...",
+      "save": "Зберегти",
+      "title": "Голосовий агент",
+      "examples": {
+        "formalEmail": "Hey {{agentName}}, напиши офіційного листа про бюджет",
+        "professional": "Hey {{agentName}}, зроби це більш професійним",
+        "bulletPoints": "Hey {{agentName}}, перетвори це на маркований список"
+      }
+    },
+    "aiModels": {
+      "customSetup": "Користувацьке налаштування",
+      "customSetupDescription": "Використовуйте власного провайдера та API-ключ.",
+      "description": "Очищуйте транскрипції, обробляйте команди та виправляйте помилки, зберігаючи вашу манеру мовлення.",
+      "enableTextCleanup": "Увімкнути очищення тексту",
+      "enableTextCleanupDescription": "ШІ покращує якість транскрипції",
+      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloudDescription": "Просто працює. Налаштування не потрібне.",
+      "title": "ШІ-покращення тексту",
+      "toasts": {
+        "switchedCloud": {
+          "description": "Покращення тексту буде використовувати хмарний сервіс OpenWhispr.",
+          "title": "Переключено на OpenWhispr Cloud"
+        },
+        "switchedCustom": {
+          "description": "Налаштуйте власного провайдера та API-ключ.",
+          "title": "Переключено на користувацьке налаштування"
+        }
+      }
+    },
+    "developer": {
+      "clearCache": "Очистити кеш",
+      "dataManagementDescription": "Керуйте кешованими моделями та даними програми",
+      "dataManagementTitle": "Керування даними",
+      "modelCache": "Кеш моделей",
+      "open": "Відкрити",
+      "removeModels": {
+        "confirmText": "Видалити моделі",
+        "description": "Будуть видалені всі локально кешовані моделі Whisper ({{path}}), що звільнить дисковий простір. Ви зможете завантажити їх знову у виборі моделей.",
+        "failedDescription": "Сталася помилка під час видалення моделей. Спробуйте ще раз.",
+        "failedDescriptionShort": "Не вдалося видалити кешовані моделі.",
+        "failedTitle": "Не вдалося видалити моделі",
+        "successDescription": "Усі кешовані моделі видалено.",
+        "successTitle": "Моделі видалено",
+        "title": "Видалити завантажені моделі?"
+      },
+      "removing": "Видалення...",
+      "resetAll": {
+        "confirmText": "Видалити все",
+        "description": "Це назавжди видалить усі локальні налаштування, транскрипції, аудіозаписи, завантажені ШІ-моделі, підключення календаря та кешовані дані. Хмарні дані та ваш акаунт не будуть зачеплені. Програма перезавантажиться після скидання.",
+        "failedDescription": "Щось пішло не так. Спробуйте ще раз або перевстановіть програму.",
+        "failedTitle": "Не вдалося скинути",
+        "successDescription": "Все скинуто. Програма зараз перезавантажиться.",
+        "successTitle": "Готово",
+        "title": "Скинути всі дані програми"
+      },
+      "resetAppData": "Скинути дані програми",
+      "resetAppDataDescription": "Назавжди видалити всі локальні налаштування, транскрипції, аудіозаписи, завантажені моделі та кешовані дані"
+    },
+    "dictionary": {
+      "title": "Користувацький словник",
+      "description": "Навчіть ШІ вашому словнику - іменам, жаргону та термінам, які він може не розпізнати",
+      "addWordOrPhrase": "Додати слово або фразу",
+      "placeholder": "Додати слово або фразу...",
+      "add": "Додати",
+      "pressEnterToAdd": "Натисніть Enter для додавання",
+      "autoLearnTitle": "Автоматичне навчання на виправленнях",
+      "autoLearnDescription": "Коли ви виправляєте транскрипцію в цільовій програмі, виправлене слово автоматично додається до вашого словника.",
+      "yourWords": "Ваші слова",
+      "clearDictionaryTitle": "Очистити словник?",
+      "clearDictionaryDescription": "Усі слова з вашого користувацького словника будуть видалені. Цю дію не можна скасувати.",
+      "clearAll": "Очистити все",
+      "agentNameAutoManaged": "Керується автоматично - синхронізовано з іменем агента",
+      "removeWord": "Видалити слово",
+      "noWords": "Слів поки що немає",
+      "wordsAppearHere": "Додані слова з'являться тут",
+      "howItWorksTitle": "Як це працює",
+      "howItWorksDescription": "Слова передаються як контекстні підказки моделі розпізнавання мовлення, допомагаючи їй розпізнавати рідкісні терміни. Для складних слів спробуйте додати контекст, наприклад \"The word is Synty\", поряд із самим словом.",
+      "tipLabel": "Порада",
+      "tipDescription": "Розділяйте кілька слів комами. Додавайте контекстні фрази, наприклад \"The word is Synty\", для кращого розпізнавання."
+    },
+    "general": {
+      "appearance": {
+        "auto": "Авто",
+        "dark": "Темна",
+        "description": "Керуйте зовнішнім виглядом OpenWhispr",
+        "light": "Світла",
+        "theme": "Тема",
+        "themeDescription": "Виберіть світлу, темну тему або слідуйте системним налаштуванням",
+        "title": "Зовнішній вигляд"
+      },
+      "floatingIcon": {
+        "autoHide": "Приховувати при бездіяльності",
+        "autoHideDescription": "Іконка буде прихована, поки ви не почнете диктування",
+        "description": "Керуйте видимістю іконки диктування на екрані",
+        "title": "Плаваюча іконка"
+      },
+      "hotkey": {
+        "activationMode": "Режим активації",
+        "description": "Комбінація клавіш для запуску та зупинки голосового диктування",
+        "resetToDefault": "Скинути на {{hotkey}}",
+        "title": "Гаряча клавіша диктування"
+      },
+      "meetingHotkey": {
+        "title": "Гаряча клавіша режиму зустрічі",
+        "description": "Запустити режим зустрічі та закріпити панель збоку екрана",
+        "clear": "Видалити гарячу клавішу"
+      },
+      "microphone": {
+        "description": "Виберіть пристрій введення для диктування",
+        "title": "Мікрофон"
+      },
+      "soundEffects": {
+        "dictationSounds": "Звуки диктування",
+        "dictationSoundsDescription": "Відтворювати звуковий сигнал при початку та закінченні запису",
+        "pauseMedia": "Пауза медіа",
+        "pauseMediaDescription": "Автоматично призупиняти музику при початку диктування",
+        "title": "Звукові ефекти"
+      },
+      "clipboard": {
+        "title": "Буфер обміну",
+        "keepInClipboard": "Зберігати транскрипцію в буфері обміну",
+        "keepInClipboardDescription": "Зберігати надиктований текст у буфері обміну для можливості ручної вставки за потреби"
+      },
+      "startup": {
+        "launchAtLogin": "Запускати при вході",
+        "launchAtLoginDescription": "Автоматично запускати OpenWhispr при вході до системи",
+        "title": "Автозапуск",
+        "description": "Керуйте поведінкою OpenWhispr при запуску",
+        "startMinimized": "Запуск у згорнутому вигляді",
+        "startMinimizedDescription": "Запускати без відображення вікна панелі керування"
+      },
+      "waylandPaste": {
+        "title": "Налаштування вставки в Wayland",
+        "description": "Автоматична вставка в Wayland вимагає ydotool. Перевірте стан кожного компонента нижче.",
+        "allGoodDesc": "Автоматична вставка готова до роботи.",
+        "recheck": "Перевірити знову",
+        "copy": "Копіювати",
+        "ydotoolDesc": "Інструмент автоматизації введення для Wayland",
+        "ydotooldDesc": "Демон ydotool (окремий пакет в Ubuntu/Pop!_OS)",
+        "uinputDesc": "Доступ до пристрою введення ядра",
+        "uinputRuleFound": "Правило знайдено, але не активне. Перезавантаження має допомогти.",
+        "uinputRuleMissing": "правило udev не знайдено",
+        "inputGroup": "група input",
+        "inputGroupDesc": "Користувач повинен належати до групи input (потрібен повторний вхід)",
+        "service": "служба systemd",
+        "serviceDesc": "Користувацький файл служби для автозапуску ydotoold",
+        "daemon": "демон ydotoold",
+        "daemonDesc": "Фонова служба повинна бути запущена",
+        "guide": {
+          "open": "Посібник",
+          "ydotool": {
+            "step1Title": "Встановити ydotool",
+            "step1Desc": "Використовуйте менеджер пакетів вашого дистрибутива для встановлення ydotool.",
+            "step2Title": "Перевірити встановлення",
+            "step2Desc": "Переконайтеся, що ydotool доступний у вашому PATH."
+          },
+          "ydotoold": {
+            "step1Title": "Встановити ydotoold",
+            "step1Desc": "В Ubuntu та Pop!_OS ydotoold - окремий пакет. У Fedora він входить до складу ydotool."
+          },
+          "uinput": {
+            "ruleFoundTitle": "Правило udev вже налаштовано",
+            "ruleFoundDesc": "Правило udev для /dev/uinput вже є в системі, але ще не застосоване. Спробуйте перезавантажити правила:",
+            "rebootTitle": "Якщо перезавантаження правил не допомогло, перезавантажте комп'ютер",
+            "rebootDesc": "У деяких дистрибутивах зміни udev набувають чинності лише після повного перезавантаження. Перезавантажте комп'ютер і перевірте знову.",
+            "step1Title": "Створити правило udev",
+            "step1Desc": "Це правило надає доступ до /dev/uinput користувачам групи input.",
+            "step2Title": "Перезавантажити правила udev",
+            "step2Desc": "Застосувати нове правило без перезавантаження."
+          },
+          "group": {
+            "step1Title": "Додати користувача до групи input",
+            "step2Title": "Вийти та увійти знову",
+            "step2Desc": "Зміни груп набувають чинності лише після нового входу до системи. Вийдіть з робочого столу, увійдіть знову та відкрийте OpenWhispr."
+          },
+          "service": {
+            "step1Title": "Створити каталог служби",
+            "step2Title": "Створити файл служби",
+            "step2Desc": "Створює користувацьку службу systemd, яка автоматично запускає ydotoold при вході до системи.",
+            "step3Title": "Перезавантажити та увімкнути"
+          },
+          "daemon": {
+            "step1Title": "Запустити демон",
+            "step1Desc": "Запустіть ydotoold та увімкніть його автозапуск при кожному вході.",
+            "step2Title": "Перевірити, що він працює"
+          }
+        }
+      },
+      "updates": {
+        "badges": {
+          "dev": "Dev",
+          "latest": "Остання",
+          "update": "Оновлення"
+        },
+        "checkForUpdates": "Перевірити оновлення",
+        "checking": "Перевірка...",
+        "currentVersion": "Поточна версія",
+        "devMode": "Запущено в режимі розробки",
+        "dialogs": {
+          "almostThere": {
+            "description": "Оновлення майже готове. Зачекайте трохи.",
+            "title": "Майже готово"
+          },
+          "checkFailed": {
+            "description": "Не вдалося перевірити наявність оновлень. Спробуйте пізніше.",
+            "title": "Не вдалося перевірити оновлення"
+          },
+          "downloadFailed": {
+            "description": "Не вдалося завантажити оновлення. Спробуйте ще раз.",
+            "title": "Не вдалося завантажити оновлення"
+          },
+          "installFailed": {
+            "description": "Не вдалося встановити оновлення. Спробуйте ще раз.",
+            "title": "Не вдалося встановити оновлення"
+          },
+          "installUpdate": {
+            "confirmText": "Встановити та перезапустити",
+            "description": "OpenWhispr перезапуститься для застосування оновлення.",
+            "title": "Встановити оновлення"
+          },
+          "noUpdates": {
+            "description": "У вас встановлена остання версія.",
+            "title": "Оновлень немає"
+          },
+          "updateAvailable": {
+            "description": "Доступне оновлення: v{{version}}",
+            "title": "Доступне оновлення"
+          },
+          "updateError": {
+            "description": "Сталася помилка під час оновлення. Спробуйте ще раз.",
+            "title": "Помилка оновлення"
+          }
+        },
+        "downloadUpdate": "Завантажити оновлення {{version}}",
+        "downloading": "Завантаження... {{progress}}%",
+        "installAndRestart": "Встановити та перезапустити",
+        "latestVersion": "У вас встановлена остання версія",
+        "newVersion": "Доступна нова версія",
+        "newVersionAvailable": "Доступна нова версія",
+        "restarting": "Перезапуск...",
+        "title": "Оновлення",
+        "versionPlaceholder": "-",
+        "whatsNew": "Що нового у v{{version}}"
+      }
+    },
+    "permissions": {
+      "accessibilityDescription": "Необхідно для автоматичної вставки після транскрипції",
+      "accessibilityTitle": "Універсальний доступ",
+      "description": "Перевіряйте та керуйте системними дозволами, необхідними для роботи OpenWhispr",
+      "microphoneDescription": "Записує ваш голос для диктування та транскрипції",
+      "microphoneTitle": "Мікрофон",
+      "resetAccessibility": {
+        "description": "OpenWhispr буде видалено з дозволів універсального доступу. Вам потрібно буде повторно надати доступ у Системні налаштування > Конфіденційність та безпека > Універсальний доступ.",
+        "label": "Скинути дозволи універсального доступу",
+        "rowDescription": "Виправте проблеми після перевстановлення або перезбирання програми, видаливши та повторно додавши OpenWhispr у системних налаштуваннях",
+        "title": "Скинути дозволи універсального доступу"
+      },
+      "optional": "Необов'язково",
+      "screenRecordingTitle": "Системне аудіо",
+      "screenRecordingDescription": "Записує аудіо інших учасників дзвінків та нарад",
+      "test": "Тест",
+      "testAndGrant": "Перевірити та надати",
+      "title": "Дозволи",
+      "troubleshoot": "Діагностика",
+      "troubleshootingTitle": "Усунення несправностей"
+    },
+    "privacy": {
+      "cloudBackup": "Хмарне резервне копіювання",
+      "cloudBackupDescription": "Зберігайте транскрипції та нотатки в хмарі для зручного доступу з усіх пристроїв.",
+      "cloudNotesMigration": "Резервне копіювання нотаток… {{done}} / {{total}}",
+      "cloudNotesMigrationDone": "Усі нотатки скопійовано в хмару",
+      "description": "Контролюйте, які дані залишають ваш пристрій. За замовчуванням все вимкнено.",
+      "title": "Конфіденційність",
+      "usageAnalytics": "Аналітика використання",
+      "usageAnalyticsDescription": "Допоможіть нам покращити OpenWhispr, ділячись анонімними метриками продуктивності. Ми ніколи не надсилаємо вміст транскрипцій - лише дані про час та помилки.",
+      "dataRetention": "Зберігання даних",
+      "dataRetentionDescription": "Зберігати транскрипції та аудіо локально в історії. При вимкненні транскрипції вставляються, але не зберігаються."
+    },
+    "prompts": {
+      "description": "Переглядайте, налаштовуйте та тестуйте єдиний системний промпт, який керує очищенням тексту та виявленням інструкцій",
+      "title": "Студія промптів"
+    },
+    "transcription": {
+      "customSetup": "Користувацьке налаштування",
+      "customSetupDescription": "Використовуйте власного провайдера та API-ключ.",
+      "description": "Виберіть, як OpenWhispr буде транскрибувати ваше мовлення",
+      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloudDescription": "Просто працює. Налаштування не потрібне.",
+      "title": "Розпізнавання мовлення",
+      "toasts": {
+        "switchedCloud": {
+          "description": "Транскрипція буде використовувати хмарний сервіс OpenWhispr.",
+          "title": "Переключено на OpenWhispr Cloud"
+        },
+        "switchedCustom": {
+          "description": "Налаштуйте власного провайдера та API-ключ.",
+          "title": "Переключено на користувацьке налаштування"
+        }
+      }
+    }
+  },
+  "models": {
+    "descriptions": {
+      "parakeet": {
+        "parakeet_tdt_0_6b_v3": "Швидке багатомовне розпізнавання з автовизначенням мови (25 мов)"
+      },
+      "whisper": {
+        "tiny": "Найшвидший, низька якість",
+        "base": "Хороший баланс",
+        "small": "Краща якість, повільніше",
+        "medium": "Висока якість",
+        "large": "Найкраща якість, найповільніший",
+        "turbo": "Швидкий з хорошою якістю"
+      },
+      "transcription": {
+        "openai_gpt_4o_mini_transcribe": "Швидка та точна транскрипція",
+        "openai_gpt_4o_transcribe": "Максимально точна транскрипція",
+        "openai_whisper_1": "Оригінальна модель Whisper",
+        "groq_whisper_large_v3_turbo": "Швидкість у 216 разів швидша за реальний час",
+        "groq_whisper_large_v3": "Модель Large v3, швидка та точна",
+        "mistral_voxtral_mini_latest": "Швидка багатомовна транскрипція"
+      },
+      "cloud": {
+        "openai_gpt_5_4": "Фронтирна модель для складного міркування",
+        "openai_gpt_5_2": "Сильна модель міркування",
+        "openai_gpt_5_mini": "Швидка та економічна",
+        "openai_gpt_5_nano": "Надшвидка, низька затримка",
+        "openai_gpt_4_1": "Надійна базова модель, контекст 1M",
+        "openai_gpt_4_1_mini": "Компактна версія GPT-4.1",
+        "openai_gpt_4_1_nano": "Мінімальна затримка GPT-4.1",
+        "anthropic_claude_sonnet_4_5": "Збалансована продуктивність",
+        "anthropic_claude_haiku_4_5": "Швидка з майже передовим інтелектом",
+        "anthropic_claude_opus_4_5": "Найпотужніша модель Claude",
+        "gemini_gemini_3_pro_preview": "Флагманська модель нового покоління для складних міркувань",
+        "gemini_gemini_3_flash_preview": "Надшвидка високопродуктивна модель нового покоління",
+        "gemini_gemini_2_5_flash_lite": "Мінімальна затримка та вартість",
+        "groq_qwen_qwen3_32b": "Потужна модель з міркуванням, контекст 131K",
+        "groq_openai_gpt_oss_120b": "Відкрита флагманська модель OpenAI, 500 т/с",
+        "groq_openai_gpt_oss_20b": "Швидка відкрита модель, 1000 т/с",
+        "groq_llama_3_3_70b_versatile": "Універсальна модель Meta, 280 т/с",
+        "groq_llama_3_1_8b_instant": "Надшвидка 560 т/с, контекст 131K",
+        "groq_llama_4_scout": "Ефективна мультимодальна Meta, 750 т/с",
+        "groq_compound": "Система Compound від Groq, 450 т/с",
+        "groq_compound_mini": "Швидка система Compound, 3x нижча затримка",
+        "groq_kimi_k2_0905": "Moonshot AI 1T MoE, контекст 256K"
+      },
+      "local": {
+        "qwen_qwen3_5_9b_q4_k_m": "Потужна гібридна модель",
+        "qwen_qwen3_5_4b_q4_k_m": "Збалансована Qwen3.5 для загального використання",
+        "qwen_qwen3_5_2b_q4_k_m": "Компактна Qwen3.5 для швидких завдань",
+        "qwen_qwen3_8b_q4_k_m": "Новітня Qwen3 з підтримкою режиму роздумів",
+        "qwen_qwen3_8b_q5_k_m": "Більш якісна Qwen3 з режимом роздумів",
+        "qwen_qwen3_4b_q4_k_m": "Компактна Qwen3 зі здатністю до міркування",
+        "qwen_qwen3_1_7b_q8_0": "Маленька, але здатна модель Qwen3",
+        "qwen_qwen3_32b_q4_k_m": "Найпотужніша локальна Qwen3 з глибоким міркуванням",
+        "qwen_qwen2_5_1_5b_instruct_q5_k_m": "Маленька модель для базових завдань",
+        "qwen_qwen2_5_3b_instruct_q5_k_m": "Збалансована модель загального призначення",
+        "qwen_qwen2_5_7b_instruct_q4_k_m": "Велика модель високої якості (Q4_K_M)",
+        "qwen_qwen2_5_7b_instruct_q5_k_m": "Велика модель, якісне міркування (Q5_K_M)",
+        "mistral_mistral_7b_instruct_v0_3_q4_k_m": "Швидка та ефективна модель для інструкцій",
+        "mistral_mistral_7b_instruct_v0_3_q5_k_m": "Більш якісна модель для інструкцій",
+        "llama_llama_3_2_1b_instruct_q4_k_m": "Мініатюрна модель для малопотужних пристроїв",
+        "llama_llama_3_2_3b_instruct_q4_k_m": "Маленька, але здатна багатомовна модель",
+        "llama_llama_3_1_8b_instruct_q4_k_m": "Потужна модель з відмінною продуктивністю",
+        "openai_oss_gpt_oss_20b_mxfp4": "Відкрита модель OpenAI для споживчого обладнання",
+        "gemma_gemma_3_4b_it_q4_k_m": "Відкрита модель Google, відмінний баланс швидкості та якості",
+        "gemma_gemma_3_1b_it_q4_k_m": "Надшвидка модель Google, найкраща для очищення коротких диктувань"
+      }
+    }
+  },
+  "referral": {
+    "modalTitle": "Реферальна програма",
+    "title": "Запрошуйте та отримуйте нагороди",
+    "subtitle": "Подаруйте місяць. Отримайте місяць.",
+    "tabs": {
+      "refer": "Запросити",
+      "pastInvites": "Надіслані запрошення"
+    },
+    "howItWorks": {
+      "shareLink": "Поділіться посиланням-запрошенням",
+      "theySignUp": "Вони реєструються та отримують ",
+      "freeMonthOfPro": "безкоштовний місяць Pro",
+      "youGet": "Ви отримуєте ",
+      "freeMonth": "безкоштовний місяць",
+      "whenTheyDictate": ", коли вони надиктують 2 000 слів"
+    },
+    "inviteLink": {
+      "title": "Ваше посилання-запрошення",
+      "copy": "Копіювати",
+      "copied": "Скопійовано"
+    },
+    "sendInvites": {
+      "title": "Надіслати запрошення",
+      "placeholder": "friend@example.com",
+      "send": "Надіслати",
+      "sending": "Надсилання"
+    },
+    "stats": {
+      "referred": "Запрошено",
+      "converted": "Активовано",
+      "monthsEarned": "Місяців зароблено"
+    },
+    "status": {
+      "converted": "Активовано",
+      "opened": "Відкрито",
+      "failed": "Не вдалося",
+      "sent": "Надіслано"
+    },
+    "empty": {
+      "title": "Запрошення ще не надіслано",
+      "description": "Поділіться посиланням або надішліть запрошення, щоб почати"
+    },
+    "toasts": {
+      "copiedTitle": "Скопійовано!",
+      "copiedDescription": "Реферальне посилання скопійовано в буфер обміну",
+      "copyFailedTitle": "Помилка копіювання",
+      "copyFailedDescription": "Не вдалося скопіювати посилання в буфер обміну",
+      "invalidEmailTitle": "Невірна адреса електронної пошти",
+      "invalidEmailDescription": "Будь ласка, введіть коректну адресу електронної пошти",
+      "inviteSentTitle": "Запрошення надіслано!",
+      "inviteSentDescription": "Запрошення надіслано на {{email}}",
+      "sendFailedTitle": "Помилка надсилання",
+      "sendFailedDescription": "Не вдалося надіслати запрошення. Будь ласка, спробуйте ще раз."
+    },
+    "errors": {
+      "unableToLoad": "Не вдалося завантажити дані реферальної програми",
+      "unableToLoadStats": "Не вдалося завантажити статистику рефералів. Будь ласка, спробуйте пізніше."
+    },
+    "tryAgain": "Спробувати знову",
+    "card": {
+      "brand": "OpenWhispr",
+      "signalId": "Signal ID",
+      "audioSignature": "Ваш аудіопідпис",
+      "stop": "Стоп",
+      "playSignal": "Відтворити сигнал"
+    },
+    "friends": {
+      "title": "Друзі",
+      "completed": "Завершено",
+      "sentInvites": "Надіслані запрошення"
+    }
+  },
+  "notes": {
+    "folders": {
+      "title": "Папки",
+      "soon": "Незабаром",
+      "folderName": "Назва папки",
+      "couldNotCreate": "Не вдалося створити папку",
+      "couldNotRename": "Не вдалося перейменувати папку",
+      "couldNotDelete": "Не вдалося видалити папку"
+    },
+    "list": {
+      "title": "Нотатки",
+      "newNote": "Нова нотатка",
+      "untitled": "Без назви",
+      "untitledNote": "Нотатка без назви",
+      "timeNow": "Щойно",
+      "minutesAgo": "{{count}} хв. тому",
+      "hoursAgo": "{{count}} год. тому",
+      "daysAgo": "{{count}} дн. тому"
+    },
+    "editor": {
+      "untitled": "Без назви",
+      "noteTitle": "Назва нотатки",
+      "stop": "Стоп",
+      "transcribe": "Транскрибувати",
+      "processing": "Обробка...",
+      "export": "Експорт",
+      "asMarkdown": "Як Markdown",
+      "asPlainText": "Як звичайний текст",
+      "raw": "Вихідний",
+      "enhanced": "Покращений",
+      "saving": "Збереження",
+      "wordsCount": "{{count}} слів",
+      "startWriting": "Почніть писати...",
+      "staleIndicator": "Вміст змінився після покращення",
+      "live": "Наживо",
+      "transcript": "Транскрипція",
+      "notes": "Нотатки"
+    },
+    "upload": {
+      "title": "Завантажити аудіо",
+      "using": "Використовується {{model}}",
+      "dropOrBrowse": "Перетягніть аудіо чи відеофайл або натисніть для вибору",
+      "supportedFormats": "MP3, WAV, M4A, WebM, OGG, FLAC, AAC",
+      "dropToUpload": "Відпустіть для завантаження",
+      "transcribe": "Транскрибувати",
+      "cancel": "Скасувати",
+      "transcribingCloud": "Транскрибування через хмару...",
+      "transcribingLocal": "Локальне транскрибування...",
+      "transcribingProvider": "Транскрибування через {{provider}}...",
+      "transcriptionComplete": "Транскрибування завершено",
+      "openNote": "Відкрити нотатку",
+      "uploadAnother": "Завантажити ще",
+      "retry": "Повторити",
+      "startOver": "Почати спочатку",
+      "transcriptionSettings": "Налаштування транскрибування",
+      "newFolder": "Нова папка",
+      "folderName": "Назва папки",
+      "create": "Створити",
+      "setupTitle": "Налаштуйте транскрибування",
+      "setupDescription": "Виберіть спосіб транскрибування аудіо. Це також застосовується до живого диктування.",
+      "continue": "Продовжити",
+      "openwhisprCloud": "OpenWhispr Cloud",
+      "custom": "Інший",
+      "selectFolder": "Вибрати папку",
+      "transcriptionFailed": "Помилка транскрибування",
+      "errorOccurred": "Сталася помилка",
+      "noProviderTitle": "Провайдер транскрипції не налаштований",
+      "noProviderDescription": "Додайте API-ключ або завантажте локальну модель, щоб почати транскрипцію.",
+      "noProviderAction": "Відкрити налаштування транскрипції",
+      "fileTooLarge": "Цей файл перевищує обмеження в 500 MB.",
+      "largeFileNote": "Великі файли розділяються та транскрибуються паралельно.",
+      "chunkProgress": "Транскрибування частини {{completed}} з {{total}}...",
+      "paidPlanRequired": "Хмарна транскрипція файлів понад 25 МБ вимагає платного плану. Великі файли обробляються через OpenWhispr Cloud для надійних та якісних результатів.",
+      "byokTooLarge": "Сторонні API-ключі підтримують файли лише до 25 МБ.",
+      "byokTooLargeDetail": "Для файлів понад 25 МБ OpenWhispr Cloud виконує розділення, паралельну обробку та збирання - для надійних результатів без обмежень сторонніх провайдерів.",
+      "byokTooLargeNeedsAccount": "Створіть акаунт та перейдіть на платний план, щоб транскрибувати великі файли через OpenWhispr Cloud.",
+      "byokTooLargeNeedsUpgrade": "Перейдіть на платний план, щоб транскрибувати великі файли через OpenWhispr Cloud.",
+      "switchToCloudForLargeFiles": "Переключіться на OpenWhispr Cloud, щоб транскрибувати цей файл.",
+      "createAccount": "Створити акаунт",
+      "upgrade": "Оновити",
+      "switchToCloud": "OpenWhispr Cloud"
+    },
+    "meeting": {
+      "title": "Нотатки з нарад",
+      "description": "Транскрипції та структуровані резюме",
+      "comingSoon": "Незабаром",
+      "back": "Назад"
+    },
+    "context": {
+      "moveToFolder": "Перемістити до папки",
+      "delete": "Видалити",
+      "rename": "Перейменувати",
+      "searchFolders": "Пошук папок...",
+      "noResults": "Папки не знайдено",
+      "newFolder": "Нова папка"
+    },
+    "actions": {
+      "manage": "Керування діями...",
+      "manageTitle": "Користувацькі дії",
+      "addAction": "Нова дія",
+      "editAction": "Редагувати дію",
+      "namePlaceholder": "Назва дії",
+      "descriptionPlaceholder": "Короткий опис (необов'язково)",
+      "promptPlaceholder": "Що ШІ має зробити з вмістом нотатки?",
+      "builtIn": "Вбудоване",
+      "save": "Зберегти",
+      "update": "Оновити",
+      "cancel": "Скасувати",
+      "noActions": "Користувацьких дій поки що немає",
+      "runAction": "Запустити {{name}}",
+      "selectAction": "Вибрати дію",
+      "done": "Готово",
+      "builtin": {
+        "generateNotes": {
+          "name": "Згенерувати нотатки",
+          "description": "Очистити, структурувати та покращити нотатки"
+        }
+      },
+      "errors": {
+        "noModel": "Модель ШІ не вибрано. Налаштуйте її в розділі Налаштування.",
+        "actionFailed": "Дію не виконано"
+      }
+    },
+    "empty": {
+      "title": "Немає нотаток",
+      "description": "Створіть першу нотатку",
+      "selectTitle": "Виберіть нотатку",
+      "selectDescription": "Виберіть нотатку на бічній панелі",
+      "createNote": "Створити нотатку",
+      "emptyFolder": "Папка порожня"
+    },
+    "addToFolder": {
+      "title": "Додати нотатки",
+      "searchPlaceholder": "Пошук нотаток...",
+      "addExisting": "Додати існуючі",
+      "addCount": "Додати: {{count}}",
+      "noResults": "Не знайдено",
+      "noNotesAvailable": "Немає доступних нотаток"
+    },
+    "onboarding": {
+      "llm": {
+        "title": "Налаштуйте модель ШІ",
+        "description": "Дії використовують ШІ для обробки ваших нотаток. Налаштуйте мовну модель, щоб почати.",
+        "configured": "Модель ШІ налаштована"
+      },
+      "actions": {
+        "title": "Дії на основі ШІ",
+        "description": "Дії перетворюють ваші нотатки - очищають транскрипції, створюють резюме нарад та багато іншого. Використовуйте вбудовані дії або створюйте свої.",
+        "builtInLabel": "Вбудоване",
+        "createTitle": "Створіть свою дію",
+        "createDescription": "Визначте користувацьку дію з власним промптом для ШІ. Ви завжди зможете змінити або додати нові в налаштуваннях.",
+        "created": "Створено!"
+      },
+      "getStarted": "Почати",
+      "systemAudio": {
+        "title": "Системний звук",
+        "description": "Записуйте звук із зібрань та інших програм разом із мікрофоном.",
+        "grant": "Надати дозвіл",
+        "enabled": "Увімкнено"
+      }
+    },
+    "realtimeBanner": {
+      "message": "Транскрипція в реальному часі доступна в Pro",
+      "upgrade": "Перейти"
+    },
+    "enhance": {
+      "title": "Помилка покращення"
+    }
+  },
+  "dictionary": {
+    "addWord": "Додати слово",
+    "removeWord": "Видалити {{word}}",
+    "clearAll": "Очистити все",
+    "howItWorks": "Як це працює",
+    "howItWorksDetail": "Додані слова включаються в промпт ШІ, щоб модель розпізнавала та зберігала ці терміни при очищенні транскрипції.",
+    "autoManaged": "Ім'я агента (керується автоматично)",
+    "inputHint": "Натисніть Enter для додавання",
+    "addPlaceholder": "Додати слово або фразу...",
+    "title": "Словник",
+    "description": "Додайте слова для покращення транскрипції",
+    "clearTitle": "Очистити словник?",
+    "clearDescription": "Усі слова будуть видалені без можливості відновлення."
+  },
+  "sidebar": {
+    "home": "Головна",
+    "notes": "Нотатки",
+    "upload": "Завантажити",
+    "dictionary": "Словник",
+    "referral": "Отримати безкоштовний місяць",
+    "settings": "Налаштування",
+    "support": "Підтримка",
+    "limitReached": "Тижневий ліміт досягнуто",
+    "limitReachedDescription": "Перейдіть на Pro для безлімітних транскрипцій.",
+    "upgradeToPro": "Перейти на Pro",
+    "upgradeTitle": "Перейдіть на Pro",
+    "upgradeDescription": "Безлімітні транскрипції, транскрипція в реальному часі та багато іншого.",
+    "learnMore": "Дізнатися більше",
+    "integrations": "Інтеграції",
+    "defaultUser": "Користувач",
+    "notSignedIn": "Не авторизовано"
+  },
+  "usage": {
+    "approachingLimit": "Наближається тижневий ліміт",
+    "approachingLimitDescription": "Цього тижня використано {{wordsUsed}} / {{limit}} слів.",
+    "yourPlan": "Ваш тариф",
+    "trial": "Пробний період ({{days}} дн.)",
+    "trial_other": "Пробний період ({{days}} дн.)",
+    "pro": "Pro",
+    "business": "Business",
+    "unlimitedTrial": "Без обмежень у пробний період",
+    "unlimited": "Без обмежень",
+    "manageSubscription": "Керування підпискою",
+    "weeklyUsage": "За тиждень",
+    "limitReached": "Ліміт досягнуто",
+    "free": "Безкоштовно",
+    "wordsRemaining": "Залишилося {{remaining}} слів",
+    "rollingLimit": "Змінний тижневий ліміт",
+    "upgradeToPro": "Перейти на Pro",
+    "useYourOwnKey": "Свій API-ключ",
+    "upgradeUnlimited": "Pro - без обмежень"
+  },
+  "support": {
+    "joinDiscord": "Приєднатися до Discord",
+    "contactSupport": "Зв'язатися з підтримкою",
+    "submitBug": "Повідомити про помилку"
+  },
+  "apiKeyInput": {
+    "placeholder": "Введіть ваш API-ключ",
+    "label": "API-ключ",
+    "save": "Зберегти",
+    "cancelEdit": "Скасувати редагування",
+    "edit": "Змінити",
+    "add": "Додати",
+    "editButton": "Змінити ключ",
+    "addButton": "Додати ключ"
+  },
+  "gpu": {
+    "transcriptionBanner": "Прискорте транскрипцію за допомогою GPU",
+    "reasoningBanner": "Прискорте обробку ШІ за допомогою GPU",
+    "enableButton": "Увімкнути GPU",
+    "active": "Прискорення GPU активне",
+    "ready": "Прискорення GPU готове",
+    "activating": "Активація GPU...",
+    "activationFailed": "Не вдалося активувати GPU",
+    "retry": "Повторити",
+    "remove": "Видалити",
+    "dismiss": "Не зараз",
+    "cancel": "Скасувати"
+  },
+  "app": {
+    "toasts": {
+      "hotkeyChanged": {
+        "title": "Гарячу клавішу змінено"
+      },
+      "hotkeyUnavailable": {
+        "title": "Гаряча клавіша недоступна",
+        "description": "Не вдалося зареєструвати вибрану комбінацію. Виберіть іншу в налаштуваннях."
+      },
+      "addedToDict": "{{words}} додано до вашого словника",
+      "undo": "Скасувати",
+      "accessibilityMissing": {
+        "title": "Потрібні дозволи універсального доступу",
+        "description": "OpenWhispr потрібні дозволи універсального доступу для розпізнавання гарячої клавіші та вставки тексту. Увімкніть їх у Панелі керування."
+      }
+    },
+    "mic": {
+      "hotkeyToSpeak": "{{hotkey}} для запису",
+      "recording": "Запис...",
+      "processing": "Обробка...",
+      "clickToSpeak": "Натисніть для запису"
+    },
+    "buttons": {
+      "cancelRecording": "Скасувати запис",
+      "cancelProcessing": "Скасувати обробку"
+    },
+    "commandMenu": {
+      "stopListening": "Зупинити запис",
+      "startListening": "Почати запис",
+      "hideForNow": "Сховати"
+    },
+    "oauth": {
+      "redirectTitle": "Перенаправлення до програми...",
+      "closeTab": "Можете закрити цю вкладку."
+    }
+  },
+  "agentMode": {
+    "settings": {
+      "title": "Режим агента",
+      "description": "Голосовий чат-асистент з окремою моделлю ШІ",
+      "enabled": "Увімкнути режим агента",
+      "enabledDescription": "Використовуйте окрему гарячу клавішу для відкриття накладення голосового чату",
+      "hotkey": "Гаряча клавіша агента",
+      "hotkeyDescription": "Гаряча клавіша для перемикання накладення агента",
+      "model": "Модель агента",
+      "modelDescription": "Модель ШІ для розмов з агентом",
+      "systemPrompt": "Системний промпт",
+      "systemPromptDescription": "Користувацькі інструкції для агента",
+      "systemPromptPlaceholder": "Введіть користувацький системний промпт...",
+      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloudDescription": "Використовувати хмарний ШІ OpenWhispr для розмов з агентом",
+      "customSetup": "Своє налаштування (BYOK)",
+      "customSetupDescription": "Використовуйте власні API-ключі та виберіть бажану модель"
+    },
+    "chat": {
+      "placeholder": "Натисніть {{hotkey}} щоб говорити",
+      "thinking": "Думаю...",
+      "transcribing": "Транскрибую...",
+      "listening": "Слухаю...",
+      "newConversation": "Новий",
+      "copyToClipboard": "Копіювати в буфер обміну",
+      "copied": "Скопійовано!",
+      "emptyState": "Утримуйте {{hotkey}}, щоб почати розмову",
+      "errorPrefix": "Помилка"
+    },
+    "titleBar": {
+      "label": "Агент",
+      "newChat": "Нова розмова",
+      "close": "Закрити"
+    },
+    "input": {
+      "holdToSpeak": "Утримуйте для розмови",
+      "toClose": "закрити",
+      "listening": "Слухаю...",
+      "transcribing": "Транскрибую...",
+      "thinking": "Думаю..."
+    }
+  },
+  "integrations": {
+    "title": "Інтеграції",
+    "description": "Підключіть сервіси для покращення робочого процесу",
+    "googleCalendar": {
+      "title": "Google Calendar",
+      "description": "Підключіть календар для автоматичного виявлення нарад та запису транскрипцій.",
+      "connect": "Підключити Google Calendar",
+      "connecting": "Підключення...",
+      "connected": "Підключено",
+      "addAnother": "Додати ще один календар",
+      "disconnect": "Відключити",
+      "disconnectConfirm": "Відключити {{email}}?",
+      "disconnectDescription": "Нотатки нарад більше не будуть записуватися з цього календаря.",
+      "screenRecordingRequired": "Потрібен дозвіл «Системне аудіо»",
+      "screenRecordingDescription": "Для транскрипції нарад OpenWhispr потрібен дозвіл «Системне аудіо» для запису звуку інших учасників. Ми ніколи не записуємо ваш екран. Вас буде перенаправлено до Системних налаштувань для увімкнення.",
+      "openSettings": "Відкрити Системні налаштування"
+    },
+    "plan": {
+      "title": "Ваш план",
+      "current": "Поточний",
+      "free": "Безкоштовний",
+      "freeLimit": "5 нарад / місяць",
+      "essential": "Essential",
+      "essentialLimit": "20 нарад / місяць",
+      "pro": "Pro",
+      "proLimit": "Безлімітно",
+      "upgrade": "Покращити"
+    },
+    "beta": {
+      "title": "Запис нарад у бета-версії",
+      "description": "Ми все ще працюємо над тим, як краще інтегрувати цю функцію. Будемо раді вашим відгукам!",
+      "freeTier": "Безкоштовний план: 5 годин / місяць",
+      "proTier": "Pro-план: 20 годин / місяць",
+      "feedback": "Потрібно більше 20 годин? Напишіть на gabe@openwhispr.com"
+    },
+    "notABot": {
+      "title": "OpenWhispr - це запис нарад, а не бот",
+      "description": "OpenWhispr захоплює аудіо безпосередньо з вашої системи - він ніколи не приєднується до нарад як учасник. Просто підключіть календар і робіть нотатки як зазвичай."
+    }
+  },
+  "calendar": {
+    "title": "Google Календар",
+    "status": "Статус",
+    "connected": "Підключено",
+    "disconnected": "Відключено",
+    "notConnectedDescription": "Підключіть для виявлення та запису нарад",
+    "connectCta": {
+      "title": "Інтеграція з Календарем",
+      "description": "Автоматичне виявлення нарад та запис транскрипцій"
+    },
+    "connect": "Підключити Google Календар",
+    "connecting": "Підключення...",
+    "disconnect": "Відключити",
+    "disconnecting": "Відключення...",
+    "sync": "Синхронізувати",
+    "syncing": "Синхронізація...",
+    "calendarsTitle": "Календарі",
+    "upcomingTitle": "Майбутні",
+    "noUpcoming": "Немає майбутніх подій",
+    "meetingStarting": "Нарада починається зараз",
+    "today": "Сьогодні",
+    "tomorrow": "Завтра",
+    "detection": {
+      "title": "Виявлення нарад",
+      "description": "Автоматично визначати, коли ви на нараді",
+      "processDetection": "Виявлення програм",
+      "processDescription": "Визначити, яку програму ви використовуєте при виявленні наради",
+      "audioDetection": "Виявлення аудіо",
+      "audioDescription": "Сповіщення при виявленні тривалої активності мікрофона"
+    }
+  },
+  "upcoming": {
+    "title": "Майбутні наради",
+    "transcriptions": "Транскрипції",
+    "tomorrow": "Завтра",
+    "noMoreMeetings": "Більше нарад сьогодні немає",
+    "now": "Зараз",
+    "join": "Приєднатися",
+    "untitledEvent": "Без назви",
+    "screenRecordingRequired": "Дозвіл «Системне аудіо» необхідний для запису звуку інших учасників.",
+    "openSettings": "Відкрити Системні налаштування",
+    "signInRequired": "Увійдіть, щоб записувати наради",
+    "signInDescription": "Створіть акаунт або увійдіть для запису та транскрипції нарад.",
+    "connectCalendar": "Підключіть календар",
+    "connectCalendarDescription": "Зв'яжіть Google Календар, щоб бачити майбутні наради та автоматично записувати нотатки.",
+    "notABot": "OpenWhispr записує через системний звук - він ніколи не приєднується до нарад як бот.",
+    "connectCalendarButton": "Підключити календар"
+  },
+  "notesView": {
+    "searchPlaceholder": "Пошук нотаток…",
+    "newNote": "Нова нотатка",
+    "empty": {
+      "title": "Нотаток поки що немає",
+      "description": "Створіть першу нотатку, щоб почати."
+    },
+    "searchEmpty": {
+      "title": "Немає результатів",
+      "description": "За запитом «{{query}}» нотатки не знайдено."
+    },
+    "noteType": {
+      "personal": "особиста",
+      "meeting": "нарада",
+      "upload": "завантаження"
+    }
+  },
+  "noteEditor": {
+    "saved": "Збережено",
+    "deleteNote": "Видалити нотатку",
+    "deleteConfirmTitle": "Видалити нотатку?",
+    "deleteConfirmDescription": "Ця нотатка буде видалена безповоротно.",
+    "deleteConfirm": "Видалити"
+  },
+  "commandSearch": {
+    "title": "Пошук",
+    "description": "Пошук по нотатках та транскрипціях",
+    "shortPlaceholder": "Пошук",
+    "placeholder": "Пошук по нотатках та транскрипціях…",
+    "sections": {
+      "notes": "Нотатки",
+      "transcripts": "Транскрипції"
+    },
+    "noResults": "Немає результатів",
+    "emptyState": "Почніть вводити для пошуку",
+    "footer": {
+      "navigate": "Навігація",
+      "open": "Відкрити",
+      "dismiss": "Закрити"
+    }
+  },
+  "updateNotification": {
+    "title": "Доступне оновлення",
+    "body": "Версія {{version}} готова",
+    "cta": "Оновити"
+  }
+}

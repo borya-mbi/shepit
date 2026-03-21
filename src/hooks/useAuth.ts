@@ -24,13 +24,21 @@ export function useAuth() {
   const lastSyncedRef = useRef(false);
 
   useEffect(() => {
-    if (!isPending && isSignedIn && !lastSyncedRef.current) {
-      logger.debug(
-        "Auth state sync",
-        { isSignedIn, rawIsSignedIn, gracePeriod: gracePeriodActive },
-        "auth"
-      );
-      useSettingsStore.getState().setIsSignedIn(true);
+    if (!isPending) {
+      const currentStoreState = useSettingsStore.getState().isSignedIn;
+      if (currentStoreState !== isSignedIn) {
+        logger.debug(
+          "Auth state sync",
+          {
+            isSignedIn,
+            rawIsSignedIn,
+            gracePeriod: gracePeriodActive,
+            previousStoreState: currentStoreState,
+          },
+          "auth"
+        );
+        useSettingsStore.getState().setIsSignedIn(isSignedIn);
+      }
       lastSyncedRef.current = true;
     }
   }, [isSignedIn, rawIsSignedIn, gracePeriodActive, isPending]);

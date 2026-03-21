@@ -26,6 +26,14 @@ function readString(key: string, fallback: string): string {
   return localStorage.getItem(key) ?? fallback;
 }
 
+function readNumber(key: string, fallback: number): number {
+  if (!isBrowser) return fallback;
+  const stored = localStorage.getItem(key);
+  if (stored === null) return fallback;
+  const parsed = parseFloat(stored);
+  return isNaN(parsed) ? fallback : parsed;
+}
+
 function readBoolean(key: string, fallback: boolean): boolean {
   if (!isBrowser) return fallback;
   const stored = localStorage.getItem(key);
@@ -69,7 +77,12 @@ const BOOLEAN_SETTINGS = new Set([
 
 const ARRAY_SETTINGS = new Set(["customDictionary", "gcalAccounts"]);
 
-const NUMERIC_SETTINGS = new Set(["audioRetentionDays"]);
+const NUMERIC_SETTINGS = new Set([
+  "audioRetentionDays",
+  "reasoningTemperature",
+  "reasoningRepeatPenalty",
+  "reasoningTopP",
+]);
 
 const LANGUAGE_MIGRATIONS: Record<string, string> = { zh: "zh-CN" };
 
@@ -125,6 +138,9 @@ export interface SettingsState
   setUseReasoningModel: (value: boolean) => void;
   setReasoningModel: (value: string) => void;
   setReasoningProvider: (value: string) => void;
+  setReasoningTemperature: (value: number) => void;
+  setReasoningRepeatPenalty: (value: number) => void;
+  setReasoningTopP: (value: number) => void;
   setUiLanguage: (language: string) => void;
 
   setOpenaiApiKey: (key: string) => void;
@@ -249,6 +265,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   useReasoningModel: readBoolean("useReasoningModel", true),
   reasoningModel: readString("reasoningModel", ""),
   reasoningProvider: readString("reasoningProvider", "openai"),
+  reasoningTemperature: readNumber("reasoningTemperature", 0.1),
+  reasoningRepeatPenalty: readNumber("reasoningRepeatPenalty", 1.15),
+  reasoningTopP: readNumber("reasoningTopP", 0.1),
 
   openaiApiKey: readString("openaiApiKey", ""),
   anthropicApiKey: readString("anthropicApiKey", ""),
@@ -338,6 +357,18 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setUseReasoningModel: createBooleanSetter("useReasoningModel"),
   setReasoningModel: createStringSetter("reasoningModel"),
   setReasoningProvider: createStringSetter("reasoningProvider"),
+  setReasoningTemperature: (value: number) => {
+    if (isBrowser) localStorage.setItem("reasoningTemperature", String(value));
+    set({ reasoningTemperature: value });
+  },
+  setReasoningRepeatPenalty: (value: number) => {
+    if (isBrowser) localStorage.setItem("reasoningRepeatPenalty", String(value));
+    set({ reasoningRepeatPenalty: value });
+  },
+  setReasoningTopP: (value: number) => {
+    if (isBrowser) localStorage.setItem("reasoningTopP", String(value));
+    set({ reasoningTopP: value });
+  },
 
   setCustomDictionary: (words: string[]) => {
     if (isBrowser) localStorage.setItem("customDictionary", JSON.stringify(words));
@@ -591,6 +622,11 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
       s.setCloudReasoningBaseUrl(settings.cloudReasoningBaseUrl);
     if (settings.cloudReasoningMode !== undefined)
       s.setCloudReasoningMode(settings.cloudReasoningMode);
+    if (settings.reasoningTemperature !== undefined)
+      s.setReasoningTemperature(settings.reasoningTemperature);
+    if (settings.reasoningRepeatPenalty !== undefined)
+      s.setReasoningRepeatPenalty(settings.reasoningRepeatPenalty);
+    if (settings.reasoningTopP !== undefined) s.setReasoningTopP(settings.reasoningTopP);
   },
 
   updateApiKeys: (keys: Partial<ApiKeySettings>) => {

@@ -720,7 +720,19 @@ class IPCHandlers {
         filters: [
           {
             name: "Audio/Video Files",
-            extensions: ["mp3", "wav", "m4a", "webm", "ogg", "flac", "aac", "mp4", "mkv", "avi", "mov"],
+            extensions: [
+              "mp3",
+              "wav",
+              "m4a",
+              "webm",
+              "ogg",
+              "flac",
+              "aac",
+              "mp4",
+              "mkv",
+              "avi",
+              "mov",
+            ],
           },
           { name: "Audio Files", extensions: ["mp3", "wav", "m4a", "webm", "ogg", "flac", "aac"] },
           { name: "Video Files", extensions: ["mp4", "mkv", "avi", "mov", "webm"] },

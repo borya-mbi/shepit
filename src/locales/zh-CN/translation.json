@@ -90,7 +90,7 @@
   "upgradePrompt": {
     "paymentFailed": "我们无法处理你的付款",
     "weeklyLimit": "你已达到本周的使用上限",
-    "pastDueDescription": "你目前使用的是免费版——别担心，每周仍有 {{limit}} 个词的额度。\n更新支付方式即可恢复无限制的 Pro 版。",
+    "pastDueDescription": "你目前使用的是免费版--别担心，每周仍有 {{limit}} 个词的额度。\n更新支付方式即可恢复无限制的 Pro 版。",
     "limitDescription": "已使用 {{used}} / {{limit}} 个词。\n你的转录已保存并粘贴。",
     "updatePayment": "更新支付方式",
     "updatePaymentDescription": "恢复无限制的 Pro 版转录。",
@@ -210,8 +210,8 @@
     },
     "billing": {
       "pastDueTitle": "我们无法处理你的付款",
-      "pastDueDescription": "别担心——你目前使用的是免费版。在设置中更新支付方式即可恢复 Pro 版。",
-      "bannerDescription": "你目前使用的是免费版——每周仍有 {{limit}} 个词的额度。更新支付方式即可恢复 Pro 版。",
+      "pastDueDescription": "别担心--你目前使用的是免费版。在设置中更新支付方式即可恢复 Pro 版。",
+      "bannerDescription": "你目前使用的是免费版--每周仍有 {{limit}} 个词的额度。更新支付方式即可恢复 Pro 版。",
       "updatePayment": "更新支付方式"
     },
     "history": {
@@ -247,7 +247,7 @@
     },
     "cloudMigration": {
       "title": "欢迎使用 OpenWhispr Pro",
-      "description": "你的 7 天免费试用已激活！我们已将转录切换到 OpenWhispr 云端，以获得更快、更准确的结果。你之前的设置已保存——随时可以在设置中切换回去。",
+      "description": "你的 7 天免费试用已激活！我们已将转录切换到 OpenWhispr 云端，以获得更快、更准确的结果。你之前的设置已保存--随时可以在设置中切换回去。",
       "viewSettings": "查看设置"
     },
     "aiCta": {
@@ -429,7 +429,7 @@
         "windowsReady": "Windows 无需特殊权限即可自动粘贴，一切就绪！",
         "linuxReadyWithMethod": "可使用 {{method}} 进行自动粘贴，一切就绪！",
         "waylandClipboardMode": "此 Wayland 会话不支持自动粘贴。OpenWhispr 会将文本复制到剪贴板，你可以使用 Ctrl+V 粘贴。",
-        "optionalPasteTool": "如需自动粘贴功能，请安装 {{tool}}：\n\n{{installCmd}}{{waylandNote}}\n\n即使不安装，你仍然可以使用 OpenWhispr——文本会被复制到剪贴板，你可以使用 Ctrl+V 粘贴。"
+        "optionalPasteTool": "如需自动粘贴功能，请安装 {{tool}}：\n\n{{installCmd}}{{waylandNote}}\n\n即使不安装，你仍然可以使用 OpenWhispr--文本会被复制到剪贴板，你可以使用 Ctrl+V 粘贴。"
       },
       "alerts": {
         "accessibilityNeeded": "需要辅助功能权限！请在系统设置中授权。"
@@ -781,11 +781,11 @@
       "defaultPrompt": "默认提示词",
       "modes": {
         "agent": {
-          "description": "通过“{{agentName}}”触发——执行命令、回答问题、撰写内容",
+          "description": "通过“{{agentName}}”触发--执行命令、回答问题、撰写内容",
           "label": "语音助手"
         },
         "cleanup": {
-          "description": "快速通道——去除语气词，修正语法和标点",
+          "description": "快速通道--去除语气词，修正语法和标点",
           "label": "文本整理"
         }
       },
@@ -897,8 +897,8 @@
       "planDescriptions": {
         "freeUsage": "本周已使用 {{used}} / {{limit}} 个词",
         "nextBilling": "下次扣费：{{date}}",
-        "pastDue": "本周 {{used}} / {{limit}} 免费词数——更新支付方式以恢复 Pro",
-        "trial": "剩余 {{days}} 天——无限转录",
+        "pastDue": "本周 {{used}} / {{limit}} 免费词数--更新支付方式以恢复 Pro",
+        "trial": "剩余 {{days}} 天--无限转录",
         "unlimited": "无限制"
       },
       "planLabels": {
@@ -1109,7 +1109,7 @@
     },
     "dictionary": {
       "title": "自定义词典",
-      "description": "教 AI 你的词汇 — 名字、术语和它可能遗漏的词语",
+      "description": "教 AI 你的词汇 - 名字、术语和它可能遗漏的词语",
       "addWordOrPhrase": "添加单词或短语",
       "placeholder": "添加一个单词或短语...",
       "add": "添加",
@@ -1120,7 +1120,7 @@
       "clearDictionaryTitle": "清除词典？",
       "clearDictionaryDescription": "这将删除自定义词典中的所有词语。此操作无法撤消。",
       "clearAll": "全部清除",
-      "agentNameAutoManaged": "自动管理 — 与助手名称同步",
+      "agentNameAutoManaged": "自动管理 - 与助手名称同步",
       "removeWord": "移除词语",
       "noWords": "暂无词语",
       "wordsAppearHere": "你添加的词语将显示在这里",
@@ -1290,7 +1290,7 @@
         "newVersionAvailable": "有新版本可用",
         "restarting": "正在重启...",
         "title": "更新",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "v{{version}} 更新内容"
       }
     },
@@ -1323,7 +1323,7 @@
       "description": "控制哪些数据会离开你的设备。默认全部关闭。",
       "title": "隐私",
       "usageAnalytics": "使用分析",
-      "usageAnalyticsDescription": "通过分享匿名性能数据帮助我们改进 OpenWhispr。我们绝不发送转录内容——仅发送计时和错误数据。",
+      "usageAnalyticsDescription": "通过分享匿名性能数据帮助我们改进 OpenWhispr。我们绝不发送转录内容--仅发送计时和错误数据。",
       "dataRetention": "数据保留",
       "dataRetentionDescription": "将转录和音频本地保存到历史记录中。禁用后，转录内容会被粘贴但不会被保存。"
     },
@@ -1565,7 +1565,7 @@
       "chunkProgress": "正在转录第 {{completed}} 部分，共 {{total}} 部分...",
       "paidPlanRequired": "超过 25 MB 的文件需要付费计划才能使用云端转录。大文件通过 OpenWhispr Cloud 处理，确保可靠、高质量的结果。",
       "byokTooLarge": "第三方 API 密钥仅支持 25 MB 以内的文件。",
-      "byokTooLargeDetail": "超过 25 MB 的文件由 OpenWhispr Cloud 负责分割、并行处理和重组——无需依赖第三方服务限制，即可获得可靠的结果。",
+      "byokTooLargeDetail": "超过 25 MB 的文件由 OpenWhispr Cloud 负责分割、并行处理和重组--无需依赖第三方服务限制，即可获得可靠的结果。",
       "byokTooLargeNeedsAccount": "创建账户并升级到付费计划，即可使用 OpenWhispr Cloud 转录更大的文件。",
       "byokTooLargeNeedsUpgrade": "升级到付费计划，即可使用 OpenWhispr Cloud 转录更大的文件。",
       "switchToCloudForLargeFiles": "切换到 OpenWhispr Cloud 来转录此文件。",
@@ -1638,7 +1638,7 @@
       },
       "actions": {
         "title": "AI 驱动的操作",
-        "description": "操作可以处理你的笔记——整理转录、总结会议等。使用内置操作或创建你自己的。",
+        "description": "操作可以处理你的笔记--整理转录、总结会议等。使用内置操作或创建你自己的。",
         "builtInLabel": "内置",
         "createTitle": "创建你的操作",
         "createDescription": "使用你自己的 AI 提示词定义自定义操作。你可以随时在设置中编辑或添加更多。",
@@ -1669,7 +1669,7 @@
     "autoManaged": "助手名称（自动管理）",
     "inputHint": "按回车键添加",
     "title": "自定义词典",
-    "description": "教 AI 学习你的词汇 — 名字、行话和它可能遗漏的术语",
+    "description": "教 AI 学习你的词汇 - 名字、行话和它可能遗漏的术语",
     "clearTitle": "清空词典？",
     "clearDescription": "这将删除自定义词典中的所有词汇，此操作无法撤销。",
     "addPlaceholder": "添加词语或短语..."
@@ -1710,7 +1710,7 @@
     "rollingLimit": "滚动周限额",
     "upgradeToPro": "升级到 Pro",
     "useYourOwnKey": "使用自己的 API Key",
-    "upgradeUnlimited": "升级到 Pro — 无限转录"
+    "upgradeUnlimited": "升级到 Pro - 无限转录"
   },
   "support": {
     "joinDiscord": "加入 Discord",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "OpenWhispr 是会议录制工具，不是机器人",
-      "description": "OpenWhispr 直接从您的系统捕获音频 — 它不会以参与者身份加入您的会议。只需连接日历，正常记录笔记即可。"
+      "description": "OpenWhispr 直接从您的系统捕获音频 - 它不会以参与者身份加入您的会议。只需连接日历，正常记录笔记即可。"
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "创建账户或登录以录制和转录会议。",
     "connectCalendar": "连接您的日历",
     "connectCalendarDescription": "关联 Google 日历以查看即将到来的会议并自动记录笔记。",
-    "notABot": "OpenWhispr 通过系统音频录制 — 它不会以机器人身份加入您的会议。",
+    "notABot": "OpenWhispr 通过系统音频录制 - 它不会以机器人身份加入您的会议。",
     "connectCalendarButton": "连接日历"
   },
   "notesView": {

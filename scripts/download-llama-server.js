@@ -170,6 +170,8 @@ function getEntriesForPlatformArch(platformArch) {
 }
 
 async function main() {
+  const args = parseArgs(process.argv.slice(2));
+
   if (args.isCurrent) {
     const entries = getEntriesForPlatformArch(args.platformArch);
 
@@ -210,7 +212,7 @@ async function main() {
       cleanupFiles(BIN_DIR, "llama-server", `llama-server-${args.platformArch}`);
     }
   } else {
-    console.log("Downloading binaries for all platforms:");
+    const release = await getRelease();
     for (const [key, config] of Object.entries(BINARIES)) {
       const ok = await downloadBinary(key, config, release, args.isForce);
       if (!ok && config.optional) {

@@ -90,7 +90,7 @@
   "upgradePrompt": {
     "paymentFailed": "Non siamo riusciti a elaborare il pagamento",
     "weeklyLimit": "Hai raggiunto il limite settimanale",
-    "pastDueDescription": "Sei nel piano gratuito per ora — nessun problema, hai ancora {{limit}} parole a settimana.\nAggiorna il metodo di pagamento per tornare a Pro illimitato.",
+    "pastDueDescription": "Sei nel piano gratuito per ora - nessun problema, hai ancora {{limit}} parole a settimana.\nAggiorna il metodo di pagamento per tornare a Pro illimitato.",
     "limitDescription": "{{used}} di {{limit}} parole utilizzate.\nLa trascrizione è stata salvata e incollata.",
     "updatePayment": "Aggiorna metodo di pagamento",
     "updatePaymentDescription": "Torna alle trascrizioni Pro illimitate.",
@@ -781,11 +781,11 @@
       "defaultPrompt": "Prompt predefinito",
       "modes": {
         "agent": {
-          "description": "Attivato da \"{{agentName}}\" — esegue comandi, risponde a domande, compone contenuti",
+          "description": "Attivato da \"{{agentName}}\" - esegue comandi, risponde a domande, compone contenuti",
           "label": "Agente"
         },
         "cleanup": {
-          "description": "Percorso rapido — rimuove parole superflue, corregge grammatica e punteggiatura",
+          "description": "Percorso rapido - rimuove parole superflue, corregge grammatica e punteggiatura",
           "label": "Correzione"
         }
       },
@@ -897,8 +897,8 @@
       "planDescriptions": {
         "freeUsage": "{{used}} / {{limit}} parole questa settimana",
         "nextBilling": "Prossima fatturazione: {{date}}",
-        "pastDue": "{{used}} / {{limit}} parole gratuite questa settimana — aggiorna il pagamento per ripristinare Pro",
-        "trial": "{{days}} giorni rimanenti — trascrizioni illimitate",
+        "pastDue": "{{used}} / {{limit}} parole gratuite questa settimana - aggiorna il pagamento per ripristinare Pro",
+        "trial": "{{days}} giorni rimanenti - trascrizioni illimitate",
         "unlimited": "Illimitato"
       },
       "planLabels": {
@@ -1109,7 +1109,7 @@
     },
     "dictionary": {
       "title": "Dizionario personalizzato",
-      "description": "Insegna all'IA il tuo vocabolario — nomi, gergo e termini che potrebbe altrimenti non riconoscere",
+      "description": "Insegna all'IA il tuo vocabolario - nomi, gergo e termini che potrebbe altrimenti non riconoscere",
       "addWordOrPhrase": "Aggiungi parola o frase",
       "placeholder": "Aggiungi una parola o frase...",
       "add": "Aggiungi",
@@ -1120,7 +1120,7 @@
       "clearDictionaryTitle": "Svuotare il dizionario?",
       "clearDictionaryDescription": "Verranno rimosse tutte le parole dal tuo dizionario personalizzato. Questa azione non può essere annullata.",
       "clearAll": "Cancella tutto",
-      "agentNameAutoManaged": "Gestito automaticamente — sincronizzato con il nome dell'agente",
+      "agentNameAutoManaged": "Gestito automaticamente - sincronizzato con il nome dell'agente",
       "removeWord": "Rimuovi parola",
       "noWords": "Nessuna parola ancora",
       "wordsAppearHere": "Le parole aggiunte appariranno qui",
@@ -1290,7 +1290,7 @@
         "newVersionAvailable": "Nuova versione disponibile",
         "restarting": "Riavvio...",
         "title": "Aggiornamenti",
-        "versionPlaceholder": "—",
+        "versionPlaceholder": "-",
         "whatsNew": "Novità nella v{{version}}"
       }
     },
@@ -1565,7 +1565,7 @@
       "chunkProgress": "Trascrizione parte {{completed}} di {{total}}...",
       "paidPlanRequired": "La trascrizione cloud per file superiori a 25 MB richiede un piano a pagamento. I file di grandi dimensioni vengono elaborati con OpenWhispr Cloud per risultati affidabili e di alta qualità.",
       "byokTooLarge": "Le chiavi API di terze parti supportano solo file fino a 25 MB.",
-      "byokTooLargeDetail": "Per file superiori a 25 MB, OpenWhispr Cloud gestisce la suddivisione, l'elaborazione parallela e il riassemblaggio — per risultati affidabili senza dipendere dai limiti dei provider di terze parti.",
+      "byokTooLargeDetail": "Per file superiori a 25 MB, OpenWhispr Cloud gestisce la suddivisione, l'elaborazione parallela e il riassemblaggio - per risultati affidabili senza dipendere dai limiti dei provider di terze parti.",
       "byokTooLargeNeedsAccount": "Crea un account e passa a un piano a pagamento per trascrivere file più grandi con OpenWhispr Cloud.",
       "byokTooLargeNeedsUpgrade": "Passa a un piano a pagamento per trascrivere file più grandi con OpenWhispr Cloud.",
       "switchToCloudForLargeFiles": "Passa a OpenWhispr Cloud per trascrivere questo file.",
@@ -1669,7 +1669,7 @@
     "autoManaged": "Gestito automaticamente",
     "inputHint": "Premi Invio per aggiungere",
     "title": "Dizionario personalizzato",
-    "description": "Insegna all'IA il tuo vocabolario — nomi, gergo e termini che potrebbe altrimenti non riconoscere",
+    "description": "Insegna all'IA il tuo vocabolario - nomi, gergo e termini che potrebbe altrimenti non riconoscere",
     "clearTitle": "Svuotare il dizionario?",
     "clearDescription": "Verranno rimossi tutti i termini dal tuo dizionario personalizzato. Questa azione non può essere annullata.",
     "addPlaceholder": "Aggiungi una parola o una frase..."
@@ -1710,7 +1710,7 @@
     "rollingLimit": "Limite settimanale mobile",
     "upgradeToPro": "Passa a Pro",
     "useYourOwnKey": "Usa la tua chiave API",
-    "upgradeUnlimited": "Passa a Pro — trascrizioni illimitate"
+    "upgradeUnlimited": "Passa a Pro - trascrizioni illimitate"
   },
   "support": {
     "joinDiscord": "Unisciti a Discord",
@@ -1855,7 +1855,7 @@
     },
     "notABot": {
       "title": "OpenWhispr è un registratore di riunioni, non un bot",
-      "description": "OpenWhispr cattura l'audio direttamente dal tuo sistema — non entra mai nelle tue riunioni come partecipante. Basta collegare il calendario e prendere appunti normalmente."
+      "description": "OpenWhispr cattura l'audio direttamente dal tuo sistema - non entra mai nelle tue riunioni come partecipante. Basta collegare il calendario e prendere appunti normalmente."
     }
   },
   "calendar": {
@@ -1903,7 +1903,7 @@
     "signInDescription": "Crea un account o accedi per registrare e trascrivere le riunioni.",
     "connectCalendar": "Collega il tuo calendario",
     "connectCalendarDescription": "Collega il tuo Google Calendar per vedere le prossime riunioni e registrare note automaticamente.",
-    "notABot": "OpenWhispr registra usando l'audio del tuo sistema — non entra mai nelle riunioni come bot.",
+    "notABot": "OpenWhispr registra usando l'audio del tuo sistema - non entra mai nelle riunioni come bot.",
     "connectCalendarButton": "Collega calendario"
   },
   "notesView": {

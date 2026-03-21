@@ -14,6 +14,7 @@ export const SUPPORTED_UI_LANGUAGES = [
   "ja",
   "zh-CN",
   "zh-TW",
+  "uk",
 ] as const;
 export type UiLanguage = (typeof SUPPORTED_UI_LANGUAGES)[number];
 
@@ -76,6 +77,10 @@ const resources = {
   "zh-TW": {
     translation: TRANSLATIONS_BY_LOCALE["zh-TW"],
     prompts: PROMPTS_BY_LOCALE["zh-TW"],
+  },
+  uk: {
+    translation: TRANSLATIONS_BY_LOCALE.uk,
+    prompts: PROMPTS_BY_LOCALE.uk,
   },
 } as const;
 
