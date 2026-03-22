@@ -19,8 +19,25 @@ import { useAgentName } from "../../utils/agentName";
 import ReasoningService from "../../services/ReasoningService";
 import { getModelProvider } from "../../models/ModelRegistry";
 import logger from "../../utils/logger";
-import { UNIFIED_SYSTEM_PROMPT } from "../../config/prompts";
+import { UNIFIED_SYSTEM_PROMPT, getSystemPrompt } from "../../config/prompts";
 import { useSettingsStore, selectIsCloudReasoningMode } from "../../stores/settingsStore";
+import { PROMPTS_FOLDER_NAME } from "../notes/shared";
+
+const SMALL_MODELS_PROMPT = `You are an automatic text grammar checker.
+Your ONLY job is to output the corrected version of the user's text.
+Do NOT talk. Do NOT explain. Do NOT add greetings.
+
+Examples:
+Input: ну типу я думаю що все нормально крапка
+Output: Я думаю, що все нормально.
+
+Input: я батерфлай
+Output: Я Батерфляй.
+
+Input: як ти
+Output: Як ти?
+
+Input:`;
 
 interface PromptStudioProps {
   className?: string;
@@ -46,7 +63,8 @@ const PROVIDER_CONFIG: Record<string, ProviderConfig> = {
   local: { label: "Local" },
 };
 
-function getCurrentPrompt(): string {
+// getCurrentPrompt is now only used as the default value for editedPrompt
+function getPromptTemplate(): string {
   const customPrompt = localStorage.getItem("customUnifiedPrompt");
   if (customPrompt) {
     try {
@@ -61,7 +79,7 @@ function getCurrentPrompt(): string {
 export default function PromptStudio({ className = "" }: PromptStudioProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<"current" | "edit" | "test">("current");
-  const [editedPrompt, setEditedPrompt] = useState(UNIFIED_SYSTEM_PROMPT);
+  const [editedPrompt, setEditedPrompt] = useState(getPromptTemplate());
   const [testText, setTestText] = useState(() => t("promptStudio.defaultTestInput"));
   const [testResult, setTestResult] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -75,6 +93,18 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
   const useReasoningModel = useSettingsStore((s) => s.useReasoningModel);
   const reasoningModel = useSettingsStore((s) => s.reasoningModel);
   const reasoningProviderFromStore = useSettingsStore((s) => s.reasoningProvider);
+  const customDictionary = useSettingsStore((s) => s.customDictionary);
+  const customDictionaryEnabled = useSettingsStore((s) => s.customDictionaryEnabled);
+  const uiLanguage = useSettingsStore((s) => s.uiLanguage);
+
+  const fullPrompt = getSystemPrompt(
+    agentName,
+    customDictionary,
+    undefined,
+    agentName, // Dummy transcript to trigger full prompt if needed
+    uiLanguage,
+    customDictionaryEnabled
+  );
 
   useEffect(() => {
     const legacyPrompts = localStorage.getItem("customPrompts");
@@ -115,6 +145,41 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
       title: t("promptStudio.dialogs.reset.title"),
       description: t("promptStudio.dialogs.reset.description"),
     });
+  };
+
+  const resetToSmallModels = () => {
+    setEditedPrompt(SMALL_MODELS_PROMPT);
+    localStorage.setItem("customUnifiedPrompt", JSON.stringify(SMALL_MODELS_PROMPT));
+    showAlertDialog({
+      title: t("promptStudio.dialogs.reset.title"),
+      description: t("promptStudio.dialogs.reset.description"),
+    });
+  };
+
+  const saveToNotes = async () => {
+    try {
+      const folders = await window.electronAPI.getFolders();
+      const promptsFolder = folders.find((f: any) => f.name === PROMPTS_FOLDER_NAME);
+      const folderId = promptsFolder ? promptsFolder.id : null;
+
+      const result = await window.electronAPI.saveNote(
+        t("promptStudio.view.customPrompt"),
+        editedPrompt,
+        "text",
+        null,
+        null,
+        folderId
+      );
+
+      if (result.success) {
+        showAlertDialog({
+          title: t("promptStudio.common.saveToNotes"),
+          description: t("promptStudio.dialogs.savedToNotes.description"),
+        });
+      }
+    } catch (error) {
+      logger.error("Failed to save prompt to notes", { error }, "prompts");
+    }
   };
 
   const copyText = (text: string) => {
@@ -205,7 +270,7 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
   };
 
   const isAgentAddressed = testText.toLowerCase().includes(agentName.toLowerCase());
-  const isCustomPrompt = getCurrentPrompt() !== UNIFIED_SYSTEM_PROMPT;
+  const isCustomPrompt = getPromptTemplate() !== UNIFIED_SYSTEM_PROMPT;
 
   const tabs = [
     { id: "current" as const, label: t("promptStudio.tabs.view"), icon: Eye },
@@ -286,7 +351,11 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
                   )}
                 </div>
                 <Button
-                  onClick={() => copyText(getCurrentPrompt())}
+                  onClick={() => {
+                    navigator.clipboard.writeText(fullPrompt);
+                    setCopiedPrompt(true);
+                    setTimeout(() => setCopiedPrompt(false), 2000);
+                  }}
                   variant="ghost"
                   size="sm"
                   className="h-7 px-2 text-xs"
@@ -305,7 +374,7 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
               </div>
               <div className="bg-muted/30 dark:bg-surface-raised/30 border border-border/30 rounded-lg p-4 max-h-80 overflow-y-auto">
                 <pre className="text-xs font-mono text-muted-foreground whitespace-pre-wrap leading-relaxed">
-                  {getCurrentPrompt().replace(/\{\{agentName\}\}/g, agentName)}
+                  {fullPrompt}
                 </pre>
               </div>
             </div>
@@ -343,14 +412,39 @@ export default function PromptStudio({ className = "" }: PromptStudioProps) {
             </div>
 
             <div className="px-5 py-4">
-              <div className="flex gap-2">
-                <Button onClick={savePrompt} size="sm" className="flex-1">
+              <div className="flex flex-col gap-2">
+                <Button onClick={savePrompt} size="sm" className="w-full">
                   <Save className="w-3.5 h-3.5 mr-2" />
                   {t("promptStudio.common.save")}
                 </Button>
-                <Button onClick={resetToDefault} variant="outline" size="sm">
-                  <RotateCcw className="w-3.5 h-3.5 mr-2" />
-                  {t("promptStudio.common.reset")}
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    onClick={resetToDefault}
+                    variant="outline"
+                    size="sm"
+                    className="text-[10px] px-1"
+                  >
+                    <RotateCcw className="w-3 h-3 mr-1" />
+                    {t("promptStudio.common.restoreStandard")}
+                  </Button>
+                  <Button
+                    onClick={resetToSmallModels}
+                    variant="outline"
+                    size="sm"
+                    className="text-[10px] px-1"
+                  >
+                    <RotateCcw className="w-3 h-3 mr-1" />
+                    {t("promptStudio.common.restoreSmallModels")}
+                  </Button>
+                </div>
+                <Button
+                  onClick={saveToNotes}
+                  variant="ghost"
+                  size="sm"
+                  className="w-full text-xs text-muted-foreground hover:text-foreground"
+                >
+                  <Copy className="w-3 h-3 mr-2" />
+                  {t("promptStudio.common.saveToNotes")}
                 </Button>
               </div>
             </div>

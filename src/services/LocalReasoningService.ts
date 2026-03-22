@@ -3,6 +3,7 @@ import { inferenceConfig } from "../config/InferenceConfig";
 import { BaseReasoningService } from "./BaseReasoningService";
 import { TOKEN_LIMITS } from "../config/constants";
 import logger from "../utils/logger";
+import { getSettings } from "../stores/settingsStore";
 
 interface LocalReasoningConfig {
   maxTokens?: number;
@@ -50,19 +51,25 @@ class LocalReasoningService extends BaseReasoningService {
           TOKEN_LIMITS.TOKEN_MULTIPLIER
         );
 
+      const settings = getSettings();
+      const contextSize = config.contextSize || settings.reasoningContextSize;
+      const threads = settings.reasoningThreads;
+
       logger.logReasoning("LOCAL_MODEL_INFERENCE_CONFIG", {
         modelId,
         maxTokens,
-        temperature: config.temperature || inferenceOptions.temperature,
-        contextSize: config.contextSize || TOKEN_LIMITS.REASONING_CONTEXT_SIZE,
+        temperature: config.temperature || settings.reasoningTemperature,
+        contextSize,
+        threads,
       });
 
       // Run inference
       const result = await modelManager.runInference(modelId, text, {
         ...inferenceOptions,
         maxTokens,
-        temperature: config.temperature || inferenceOptions.temperature,
-        contextSize: config.contextSize || TOKEN_LIMITS.REASONING_CONTEXT_SIZE,
+        temperature: config.temperature || settings.reasoningTemperature,
+        contextSize,
+        threads,
       });
 
       const processingTime = Date.now() - startTime;

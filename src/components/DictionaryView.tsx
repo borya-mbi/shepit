@@ -3,12 +3,18 @@ import { useTranslation } from "react-i18next";
 import { BookOpen, X, CornerDownLeft, Info } from "lucide-react";
 import { Input } from "./ui/input";
 import { ConfirmDialog } from "./ui/dialog";
+import { Toggle } from "./ui/toggle";
 import { useSettings } from "../hooks/useSettings";
 import { getAgentName } from "../utils/agentName";
 
 export default function DictionaryView() {
   const { t } = useTranslation();
-  const { customDictionary, setCustomDictionary } = useSettings();
+  const {
+    customDictionary,
+    setCustomDictionary,
+    customDictionaryEnabled,
+    setCustomDictionaryEnabled,
+  } = useSettings();
   const agentName = getAgentName();
   const [newWord, setNewWord] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -37,6 +43,21 @@ export default function DictionaryView() {
 
   return (
     <div className="flex flex-col h-full">
+      {/* ─── Enable Toggle ─── */}
+      <div className="px-5 py-4 border-b border-border/8 dark:bg-white/[0.01]">
+        <div className="flex items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <h3 className="text-[11px] font-medium text-foreground/80 tracking-tight">
+              {t("dictionary.enabled")}
+            </h3>
+            <p className="text-[10px] text-foreground/40 leading-normal">
+              {t("dictionary.enabledDescription")}
+            </p>
+          </div>
+          <Toggle checked={customDictionaryEnabled} onChange={setCustomDictionaryEnabled} />
+        </div>
+      </div>
+
       <ConfirmDialog
         open={confirmClear}
         onOpenChange={setConfirmClear}
@@ -48,7 +69,11 @@ export default function DictionaryView() {
 
       {isEmpty ? (
         /* ─── Empty state ─── */
-        <div className="flex-1 flex flex-col items-center justify-center px-8 -mt-4">
+        <div
+          className={`flex-1 flex flex-col items-center justify-center px-8 -mt-4 transition-opacity duration-200 ${
+            !customDictionaryEnabled ? "opacity-40 grayscale-[0.5] pointer-events-none" : ""
+          }`}
+        >
           <div className="w-10 h-10 rounded-[10px] bg-gradient-to-b from-primary/8 to-primary/4 dark:from-primary/12 dark:to-primary/6 border border-primary/10 dark:border-primary/15 flex items-center justify-center mb-4">
             <BookOpen
               size={17}
@@ -119,7 +144,11 @@ export default function DictionaryView() {
         </div>
       ) : (
         /* ─── Populated state ─── */
-        <>
+        <div
+          className={`flex-1 flex flex-col min-h-0 transition-opacity duration-200 ${
+            !customDictionaryEnabled ? "opacity-40 grayscale-[0.5] pointer-events-none" : ""
+          }`}
+        >
           <div className="px-5 pt-4 pb-2.5 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
               <h2 className="text-xs font-semibold text-foreground">{t("dictionary.title")}</h2>
@@ -207,7 +236,7 @@ export default function DictionaryView() {
               {t("dictionary.inputHint")}
             </p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

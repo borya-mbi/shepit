@@ -95,7 +95,8 @@ export type SettingsSectionType =
   | "aiModels"
   | "agentConfig"
   | "prompts"
-  | "agentMode";
+  | "agentMode"
+  | "intelligence-local";
 
 interface SettingsPageProps {
   activeSection?: SettingsSectionType;
@@ -248,14 +249,16 @@ function TranscriptionSection({
               className="w-full flex items-center gap-3 text-left cursor-pointer group"
             >
               <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCloudMode
+                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                  isCloudMode
                     ? "bg-primary/10 dark:bg-primary/15"
                     : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                  }`}
+                }`}
               >
                 <Cloud
-                  className={`w-4 h-4 transition-colors ${isCloudMode ? "text-primary" : "text-muted-foreground"
-                    }`}
+                  className={`w-4 h-4 transition-colors ${
+                    isCloudMode ? "text-primary" : "text-muted-foreground"
+                  }`}
                 />
               </div>
               <div className="flex-1 min-w-0">
@@ -274,10 +277,11 @@ function TranscriptionSection({
                 </p>
               </div>
               <div
-                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCloudMode
+                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                  isCloudMode
                     ? "border-primary bg-primary"
                     : "border-border-hover dark:border-border-subtle"
-                  }`}
+                }`}
               >
                 {isCloudMode && (
                   <div className="w-full h-full flex items-center justify-center">
@@ -305,14 +309,16 @@ function TranscriptionSection({
               className="w-full flex items-center gap-3 text-left cursor-pointer group"
             >
               <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCustomMode
+                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                  isCustomMode
                     ? "bg-accent/10 dark:bg-accent/15"
                     : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                  }`}
+                }`}
               >
                 <Key
-                  className={`w-4 h-4 transition-colors ${isCustomMode ? "text-accent" : "text-muted-foreground"
-                    }`}
+                  className={`w-4 h-4 transition-colors ${
+                    isCustomMode ? "text-accent" : "text-muted-foreground"
+                  }`}
                 />
               </div>
               <div className="flex-1 min-w-0">
@@ -331,10 +337,11 @@ function TranscriptionSection({
                 </p>
               </div>
               <div
-                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCustomMode
+                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                  isCustomMode
                     ? "border-accent bg-accent"
                     : "border-border-hover dark:border-border-subtle"
-                  }`}
+                }`}
               >
                 {isCustomMode && (
                   <div className="w-full h-full flex items-center justify-center">
@@ -407,6 +414,10 @@ interface AiModelsSectionProps {
   setReasoningRepeatPenalty: (value: number) => void;
   reasoningTopP: number;
   setReasoningTopP: (value: number) => void;
+  reasoningContextSize: number;
+  setReasoningContextSize: (value: number) => void;
+  reasoningThreads: number;
+  setReasoningThreads: (value: number) => void;
   cloudReasoningBaseUrl: string;
   setCloudReasoningBaseUrl: (url: string) => void;
   openaiApiKey: string;
@@ -425,6 +436,7 @@ interface AiModelsSectionProps {
     variant?: "default" | "destructive" | "success";
     duration?: number;
   }) => void;
+  isLocalHint?: boolean;
 }
 
 function AiModelsSection({
@@ -443,6 +455,10 @@ function AiModelsSection({
   setReasoningRepeatPenalty,
   reasoningTopP,
   setReasoningTopP,
+  reasoningContextSize,
+  setReasoningContextSize,
+  reasoningThreads,
+  setReasoningThreads,
   cloudReasoningBaseUrl,
   setCloudReasoningBaseUrl,
   openaiApiKey,
@@ -456,6 +472,7 @@ function AiModelsSection({
   customReasoningApiKey,
   setCustomReasoningApiKey,
   toast,
+  isLocalHint,
 }: AiModelsSectionProps) {
   const { t } = useTranslation();
   const isCustomMode = cloudReasoningMode === "byok";
@@ -502,14 +519,16 @@ function AiModelsSection({
                   className="w-full flex items-center gap-3 text-left cursor-pointer group"
                 >
                   <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCloudMode
+                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                      isCloudMode
                         ? "bg-primary/10 dark:bg-primary/15"
                         : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                      }`}
+                    }`}
                   >
                     <Cloud
-                      className={`w-4 h-4 transition-colors ${isCloudMode ? "text-primary" : "text-muted-foreground"
-                        }`}
+                      className={`w-4 h-4 transition-colors ${
+                        isCloudMode ? "text-primary" : "text-muted-foreground"
+                      }`}
                     />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -528,10 +547,11 @@ function AiModelsSection({
                     </p>
                   </div>
                   <div
-                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCloudMode
+                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                      isCloudMode
                         ? "border-primary bg-primary"
                         : "border-border-hover dark:border-border-subtle"
-                      }`}
+                    }`}
                   >
                     {isCloudMode && (
                       <div className="w-full h-full flex items-center justify-center">
@@ -557,14 +577,16 @@ function AiModelsSection({
                   className="w-full flex items-center gap-3 text-left cursor-pointer group"
                 >
                   <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCustomMode
+                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                      isCustomMode
                         ? "bg-accent/10 dark:bg-accent/15"
                         : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                      }`}
+                    }`}
                   >
                     <Key
-                      className={`w-4 h-4 transition-colors ${isCustomMode ? "text-accent" : "text-muted-foreground"
-                        }`}
+                      className={`w-4 h-4 transition-colors ${
+                        isCustomMode ? "text-accent" : "text-muted-foreground"
+                      }`}
                     />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -583,10 +605,11 @@ function AiModelsSection({
                     </p>
                   </div>
                   <div
-                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCustomMode
+                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                      isCustomMode
                         ? "border-accent bg-accent"
                         : "border-border-hover dark:border-border-subtle"
-                      }`}
+                    }`}
                   >
                     {isCustomMode && (
                       <div className="w-full h-full flex items-center justify-center">
@@ -618,6 +641,7 @@ function AiModelsSection({
               setGroqApiKey={setGroqApiKey}
               customReasoningApiKey={customReasoningApiKey}
               setCustomReasoningApiKey={setCustomReasoningApiKey}
+              defaultMode={isLocalHint ? "local" : undefined}
             />
           )}
 
@@ -712,6 +736,61 @@ function AiModelsSection({
                       className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
                     />
                   </div>
+
+                  {/* Context Size */}
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <label className="text-[11px] font-medium text-foreground capitalize">
+                          {t("settingsPage.aiModels.contextSize")}
+                        </label>
+                        <Tooltip content={t("settingsPage.aiModels.contextSizeHelp")}>
+                          <Info className="w-3 h-3 text-muted-foreground/50 cursor-help" />
+                        </Tooltip>
+                      </div>
+                      <span className="text-[10px] font-mono text-primary bg-primary/5 px-1.5 py-0.5 rounded leading-none">
+                        {reasoningContextSize}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="2048"
+                      max="32768"
+                      step="2048"
+                      value={reasoningContextSize}
+                      onChange={(e) => setReasoningContextSize(parseInt(e.target.value))}
+                      className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                    />
+                  </div>
+
+                  {/* Threads */}
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <label className="text-[11px] font-medium text-foreground capitalize">
+                          {t("settingsPage.aiModels.threads")}
+                        </label>
+                        <Tooltip content={t("settingsPage.aiModels.threadsHelp")}>
+                          <Info className="w-3 h-3 text-muted-foreground/50 cursor-help" />
+                        </Tooltip>
+                      </div>
+                      <span className="text-[10px] font-mono text-primary bg-primary/5 px-1.5 py-0.5 rounded leading-none">
+                        {reasoningThreads}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="24"
+                      step="1"
+                      value={reasoningThreads}
+                      onChange={(e) => setReasoningThreads(parseInt(e.target.value))}
+                      className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                    />
+                    <p className="text-[10px] text-muted-foreground/70 leading-relaxed mt-2 italic">
+                      {t("settingsPage.aiModels.threadsDescription")}
+                    </p>
+                  </div>
                 </div>
               </SettingsPanelRow>
             </SettingsPanel>
@@ -746,6 +825,8 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
     reasoningTemperature,
     reasoningRepeatPenalty,
     reasoningTopP,
+    reasoningContextSize,
+    reasoningThreads,
     useReasoningModel,
     reasoningModel,
     reasoningProvider,
@@ -773,6 +854,8 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
     setReasoningTemperature,
     setReasoningRepeatPenalty,
     setReasoningTopP,
+    setReasoningContextSize,
+    setReasoningThreads,
     setUseReasoningModel,
     setReasoningModel,
     setReasoningProvider,
@@ -870,7 +953,7 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
       .then((usage: { fileCount: number; totalBytes: number }) => {
         if (usage) setAudioStorageUsage(usage);
       })
-      .catch(() => { });
+      .catch(() => {});
   }, [activeSection]);
 
   const handleClearAllAudio = async () => {
@@ -903,7 +986,7 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
     try {
       const status = await window.electronAPI?.getYdotoolStatus?.();
       if (status) setYdotoolStatus(status);
-    } catch { }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -1160,10 +1243,8 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
   }, [isRemovingModels, cachePathHint, showConfirmDialog, showAlertDialog, t]);
   const { isSignedIn, isLoaded, user } = useAuth();
 
-
   const renderSectionContent = () => {
     switch (activeSection) {
-
       case "general":
         return (
           <div className="space-y-6">
@@ -1208,9 +1289,10 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
                             className={`
                               flex items-center gap-1 px-2.5 py-1 rounded-[5px] text-xs font-medium
                               transition-colors duration-100
-                              ${isSelected
-                                ? "bg-background dark:bg-surface-raised text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground"
+                              ${
+                                isSelected
+                                  ? "bg-background dark:bg-surface-raised text-foreground shadow-sm"
+                                  : "text-muted-foreground hover:text-foreground"
                               }
                             `}
                           >
@@ -1529,92 +1611,92 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
                       note: !ydotoolStatus.hasUinput
                         ? ydotoolStatus.hasUdevRule
                           ? t("settingsPage.general.waylandPaste.uinputRuleFound", {
-                            defaultValue: "Rule present but not active. A reboot should fix it.",
-                          })
+                              defaultValue: "Rule present but not active. A reboot should fix it.",
+                            })
                           : t("settingsPage.general.waylandPaste.uinputRuleMissing", {
-                            defaultValue: "no udev rule found",
-                          })
+                              defaultValue: "no udev rule found",
+                            })
                         : undefined,
                       steps:
                         ydotoolStatus.hasUdevRule && !ydotoolStatus.hasUinput
                           ? [
-                            {
-                              title: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.ruleFoundTitle",
-                                {
-                                  defaultValue: "udev rule already configured",
-                                }
-                              ),
-                              desc: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.ruleFoundDesc",
-                                {
-                                  defaultValue:
-                                    "The udev rule for /dev/uinput is already on your system but hasn't taken effect. Try reloading:",
-                                }
-                              ),
-                              cmds: [
-                                {
-                                  cmd: "sudo udevadm control --reload-rules && sudo udevadm trigger /dev/uinput",
-                                },
-                              ],
-                            },
-                            {
-                              title: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.rebootTitle",
-                                {
-                                  defaultValue: "If reloading didn't help, reboot",
-                                }
-                              ),
-                              desc: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.rebootDesc",
-                                {
-                                  defaultValue:
-                                    "On some distros, udev changes only apply after a full reboot. Restart your computer and come back to re-check.",
-                                }
-                              ),
-                            },
-                          ]
+                              {
+                                title: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.ruleFoundTitle",
+                                  {
+                                    defaultValue: "udev rule already configured",
+                                  }
+                                ),
+                                desc: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.ruleFoundDesc",
+                                  {
+                                    defaultValue:
+                                      "The udev rule for /dev/uinput is already on your system but hasn't taken effect. Try reloading:",
+                                  }
+                                ),
+                                cmds: [
+                                  {
+                                    cmd: "sudo udevadm control --reload-rules && sudo udevadm trigger /dev/uinput",
+                                  },
+                                ],
+                              },
+                              {
+                                title: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.rebootTitle",
+                                  {
+                                    defaultValue: "If reloading didn't help, reboot",
+                                  }
+                                ),
+                                desc: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.rebootDesc",
+                                  {
+                                    defaultValue:
+                                      "On some distros, udev changes only apply after a full reboot. Restart your computer and come back to re-check.",
+                                  }
+                                ),
+                              },
+                            ]
                           : [
-                            {
-                              title: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.step1Title",
-                                {
-                                  defaultValue: "Create a udev rule",
-                                }
-                              ),
-                              desc: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.step1Desc",
-                                {
-                                  defaultValue:
-                                    "This rule grants access to /dev/uinput for users in the input group.",
-                                }
-                              ),
-                              cmds: [
-                                {
-                                  cmd: 'echo \'KERNEL=="uinput", GROUP="input", MODE="0660", TAG+="uaccess"\' | sudo tee /etc/udev/rules.d/70-uinput.rules',
-                                },
-                              ],
-                            },
-                            {
-                              title: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.step2Title",
-                                {
-                                  defaultValue: "Reload udev rules",
-                                }
-                              ),
-                              desc: t(
-                                "settingsPage.general.waylandPaste.guide.uinput.step2Desc",
-                                {
-                                  defaultValue: "Apply the new rule without rebooting.",
-                                }
-                              ),
-                              cmds: [
-                                {
-                                  cmd: "sudo udevadm control --reload-rules && sudo udevadm trigger /dev/uinput",
-                                },
-                              ],
-                            },
-                          ],
+                              {
+                                title: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.step1Title",
+                                  {
+                                    defaultValue: "Create a udev rule",
+                                  }
+                                ),
+                                desc: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.step1Desc",
+                                  {
+                                    defaultValue:
+                                      "This rule grants access to /dev/uinput for users in the input group.",
+                                  }
+                                ),
+                                cmds: [
+                                  {
+                                    cmd: 'echo \'KERNEL=="uinput", GROUP="input", MODE="0660", TAG+="uaccess"\' | sudo tee /etc/udev/rules.d/70-uinput.rules',
+                                  },
+                                ],
+                              },
+                              {
+                                title: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.step2Title",
+                                  {
+                                    defaultValue: "Reload udev rules",
+                                  }
+                                ),
+                                desc: t(
+                                  "settingsPage.general.waylandPaste.guide.uinput.step2Desc",
+                                  {
+                                    defaultValue: "Apply the new rule without rebooting.",
+                                  }
+                                ),
+                                cmds: [
+                                  {
+                                    cmd: "sudo udevadm control --reload-rules && sudo udevadm trigger /dev/uinput",
+                                  },
+                                ],
+                              },
+                            ],
                     },
                     {
                       key: "hasGroup",
@@ -2015,6 +2097,10 @@ EOF`,
             setReasoningRepeatPenalty={setReasoningRepeatPenalty}
             reasoningTopP={reasoningTopP}
             setReasoningTopP={setReasoningTopP}
+            reasoningContextSize={reasoningContextSize}
+            setReasoningContextSize={setReasoningContextSize}
+            reasoningThreads={reasoningThreads}
+            setReasoningThreads={setReasoningThreads}
             cloudReasoningBaseUrl={cloudReasoningBaseUrl}
             setCloudReasoningBaseUrl={setCloudReasoningBaseUrl}
             openaiApiKey={openaiApiKey}
@@ -2108,10 +2194,11 @@ EOF`,
                     ].map((example, i) => (
                       <div key={i} className="flex items-start gap-3">
                         <span
-                          className={`shrink-0 mt-0.5 text-[10px] font-medium uppercase tracking-wider px-1.5 py-px rounded ${example.mode === t("settingsPage.agentConfig.instructionMode")
+                          className={`shrink-0 mt-0.5 text-[10px] font-medium uppercase tracking-wider px-1.5 py-px rounded ${
+                            example.mode === t("settingsPage.agentConfig.instructionMode")
                               ? "bg-primary/10 text-primary dark:bg-primary/15"
                               : "bg-muted text-muted-foreground"
-                            }`}
+                          }`}
                         >
                           {example.mode}
                         </span>
@@ -2140,6 +2227,7 @@ EOF`,
         );
 
       case "intelligence":
+      case "intelligence-local":
         return (
           <div className="space-y-6">
             {/* Text Cleanup (AI Models) */}
@@ -2161,6 +2249,10 @@ EOF`,
               setReasoningRepeatPenalty={setReasoningRepeatPenalty}
               reasoningTopP={reasoningTopP}
               setReasoningTopP={setReasoningTopP}
+              reasoningContextSize={reasoningContextSize}
+              setReasoningContextSize={setReasoningContextSize}
+              reasoningThreads={reasoningThreads}
+              setReasoningThreads={setReasoningThreads}
               cloudReasoningBaseUrl={cloudReasoningBaseUrl}
               setCloudReasoningBaseUrl={setCloudReasoningBaseUrl}
               openaiApiKey={openaiApiKey}
@@ -2174,6 +2266,7 @@ EOF`,
               customReasoningApiKey={customReasoningApiKey}
               setCustomReasoningApiKey={setCustomReasoningApiKey}
               toast={toast}
+              isLocalHint={activeSection === "intelligence-local"}
             />
 
             {/* Agent Config */}
@@ -2256,10 +2349,11 @@ EOF`,
                         ].map((example, i) => (
                           <div key={i} className="flex items-start gap-3">
                             <span
-                              className={`shrink-0 mt-0.5 text-xs font-medium uppercase tracking-wider px-1.5 py-px rounded ${example.mode === t("settingsPage.agentConfig.instructionMode")
+                              className={`shrink-0 mt-0.5 text-xs font-medium uppercase tracking-wider px-1.5 py-px rounded ${
+                                example.mode === t("settingsPage.agentConfig.instructionMode")
                                   ? "bg-primary/10 text-primary dark:bg-primary/15"
                                   : "bg-muted text-muted-foreground"
-                                }`}
+                              }`}
                             >
                               {example.mode}
                             </span>
@@ -2397,9 +2491,9 @@ EOF`,
                     description={
                       audioStorageUsage.fileCount > 0
                         ? t("settingsPage.privacy.audioStorageFiles", {
-                          count: audioStorageUsage.fileCount,
-                          size: formatBytes(audioStorageUsage.totalBytes),
-                        })
+                            count: audioStorageUsage.fileCount,
+                            size: formatBytes(audioStorageUsage.totalBytes),
+                          })
                         : t("settingsPage.privacy.audioStorageEmpty")
                     }
                   >
@@ -2575,7 +2669,7 @@ EOF`,
                               ),
                             });
                           }
-                        } catch { }
+                        } catch {}
                       }}
                       disabled={checkingForUpdates || updateStatus.isDevelopment}
                       variant="outline"
@@ -2619,11 +2713,11 @@ EOF`,
                           />
                           {downloadingUpdate
                             ? t("settingsPage.general.updates.downloading", {
-                              progress: Math.round(updateDownloadProgress),
-                            })
+                                progress: Math.round(updateDownloadProgress),
+                              })
                             : t("settingsPage.general.updates.downloadUpdate", {
-                              version: updateInfo?.version || "",
-                            })}
+                                version: updateInfo?.version || "",
+                              })}
                         </Button>
 
                         {downloadingUpdate && (
@@ -2757,7 +2851,7 @@ EOF`,
                               try {
                                 try {
                                   await signOut();
-                                } catch { }
+                                } catch {}
                                 await window.electronAPI?.cleanupApp();
                                 showAlertDialog({
                                   title: t("settingsPage.developer.resetAll.successTitle"),
@@ -2821,7 +2915,7 @@ EOF`,
         onOpenChange={(open) => !open && hideAlertDialog()}
         title={alertDialog.title}
         description={alertDialog.description}
-        onOk={() => { }}
+        onOk={() => {}}
       />
 
       {renderSectionContent()}

@@ -416,6 +416,9 @@ class LlamaServerManager {
       messages,
       temperature: options.temperature ?? 0.7,
       max_tokens: options.max_tokens ?? 512,
+      repeat_penalty: options.repeat_penalty ?? 1.1,
+      top_p: options.top_p ?? 0.9,
+      top_k: options.top_k ?? 40,
       stream: false,
     });
 

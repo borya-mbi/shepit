@@ -137,7 +137,6 @@ export default function ControlPanel() {
     }
   }, [updateError, toast, t]);
 
-
   useEffect(() => {
     if (!authLoaded || !isSignedIn || cloudMigrationProcessed.current) return;
     const isPending = localStorage.getItem("pendingCloudMigration") === "true";
@@ -161,7 +160,7 @@ export default function ControlPanel() {
           if (status?.gpuInfo.hasNvidiaGpu && !status.downloaded) results.cuda = true;
         } catch {}
       }
-      if (useReasoningModel) {
+      if (useReasoningModel && localTranscriptionProvider !== "nvidia") {
         try {
           const [gpu, vulkan] = await Promise.all([
             window.electronAPI?.detectVulkanGpu?.(),
@@ -584,7 +583,7 @@ export default function ControlPanel() {
                             className="h-7 text-xs"
                             onClick={() => {
                               setSettingsSection(
-                                gpuAccelAvailable.cuda ? "transcription" : "intelligence"
+                                gpuAccelAvailable.cuda ? "transcription" : "intelligence-local"
                               );
                               setShowSettings(true);
                             }}

@@ -220,7 +220,7 @@ export default function AgentModeSettings() {
                 {t("settingsPage.aiModels.inferenceParamsDescription")}
               </p>
             </div>
-            
+
             <SettingsPanel>
               <SettingsPanelRow>
                 <div className="w-full space-y-3 py-1">

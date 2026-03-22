@@ -30,7 +30,7 @@ import { useSettingsStore, selectIsCloudReasoningMode } from "../../stores/setti
 import { useFolderManagement } from "../../hooks/useFolderManagement";
 import { useNoteDragAndDrop } from "../../hooks/useNoteDragAndDrop";
 import { cn } from "../lib/utils";
-import { MEETINGS_FOLDER_NAME } from "./shared";
+import { MEETINGS_FOLDER_NAME, PROMPTS_FOLDER_NAME, DEFAULT_FOLDER_NAME } from "./shared";
 import logger from "../../utils/logger";
 import {
   useNotes,
@@ -527,7 +527,11 @@ export default function PersonalNotesView({
                         : "text-foreground/50 group-hover:text-foreground/70"
                     )}
                   >
-                    {folder.name}
+                    {folder.is_default
+                      ? t(`notes.folders.${folder.name.toLowerCase()}`, {
+                          defaultValue: folder.name,
+                        })
+                      : folder.name}
                   </span>
 
                   {isDropSuccess ? (

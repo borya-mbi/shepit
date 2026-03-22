@@ -95,7 +95,7 @@ export const TOKEN_LIMITS = {
   MIN_TOKENS_GEMINI: 100,
   MAX_TOKENS_GEMINI: 8192,
   TOKEN_MULTIPLIER: 2, // text.length * multiplier
-  REASONING_CONTEXT_SIZE: 4096,
+  REASONING_CONTEXT_SIZE: 4096, // 8192 for OpenAI?
 } as const;
 
 // Cache Configuration

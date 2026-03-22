@@ -170,6 +170,21 @@ class DatabaseManager {
         );
         seedFolder.run("Personal", 0);
         seedFolder.run("Meetings", 1);
+        seedFolder.run("Prompts", 2);
+      } else {
+        // Migration: Ensure "Prompts" folder exists for existing users
+        const promptsFolder = this.db
+          .prepare("SELECT id FROM folders WHERE name = 'Prompts'")
+          .get();
+        if (!promptsFolder) {
+          const maxOrder = this.db
+            .prepare("SELECT MAX(sort_order) as max_order FROM folders")
+            .get();
+          const sortOrder = (maxOrder?.max_order ?? 0) + 1;
+          this.db
+            .prepare("INSERT INTO folders (name, is_default, sort_order) VALUES (?, 1, ?)")
+            .run("Prompts", sortOrder);
+        }
       }
 
       try {

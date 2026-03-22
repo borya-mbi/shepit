@@ -25,10 +25,21 @@ export abstract class BaseReasoningService {
     return getSettings().uiLanguage || "en";
   }
 
+  protected getCustomDictionaryEnabled(): boolean {
+    return getSettings().customDictionaryEnabled;
+  }
+
   protected getSystemPrompt(agentName: string | null, transcript?: string): string {
     const language = this.getPreferredLanguage();
     const uiLanguage = this.getUiLanguage();
-    return getSystemPrompt(agentName, this.getCustomDictionary(), language, transcript, uiLanguage);
+    return getSystemPrompt(
+      agentName,
+      this.getCustomDictionary(),
+      language,
+      transcript,
+      uiLanguage,
+      this.getCustomDictionaryEnabled()
+    );
   }
 
   protected calculateMaxTokens(

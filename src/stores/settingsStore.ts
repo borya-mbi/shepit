@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { API_ENDPOINTS } from "../config/constants";
+import { API_ENDPOINTS, TOKEN_LIMITS } from "../config/constants";
 import i18n, { normalizeUiLanguage } from "../i18n";
 import { hasStoredByokKey } from "../utils/byokDetection";
 import { ensureAgentNameInDictionary } from "../utils/agentName";
@@ -73,6 +73,7 @@ const BOOLEAN_SETTINGS = new Set([
   "agentEnabled",
   "keepTranscriptionInClipboard",
   "dataRetentionEnabled",
+  "customDictionaryEnabled",
 ]);
 
 const ARRAY_SETTINGS = new Set(["customDictionary", "gcalAccounts"]);
@@ -82,6 +83,8 @@ const NUMERIC_SETTINGS = new Set([
   "reasoningTemperature",
   "reasoningRepeatPenalty",
   "reasoningTopP",
+  "reasoningContextSize",
+  "reasoningThreads",
 ]);
 
 const LANGUAGE_MIGRATIONS: Record<string, string> = { zh: "zh-CN" };
@@ -141,7 +144,10 @@ export interface SettingsState
   setReasoningTemperature: (value: number) => void;
   setReasoningRepeatPenalty: (value: number) => void;
   setReasoningTopP: (value: number) => void;
+  setReasoningContextSize: (value: number) => void;
+  setReasoningThreads: (value: number) => void;
   setUiLanguage: (language: string) => void;
+  setCustomDictionaryEnabled: (value: boolean) => void;
 
   setOpenaiApiKey: (key: string) => void;
   setAnthropicApiKey: (key: string) => void;
@@ -260,6 +266,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   cloudReasoningMode: readString("cloudReasoningMode", "openwhispr"),
   cloudReasoningBaseUrl: readString("cloudReasoningBaseUrl", API_ENDPOINTS.OPENAI_BASE),
   customDictionary: readStringArray("customDictionary", []),
+  customDictionaryEnabled: readBoolean("customDictionaryEnabled", true),
   assemblyAiStreaming: readBoolean("assemblyAiStreaming", true),
 
   useReasoningModel: readBoolean("useReasoningModel", true),
@@ -268,6 +275,8 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   reasoningTemperature: readNumber("reasoningTemperature", 0.1),
   reasoningRepeatPenalty: readNumber("reasoningRepeatPenalty", 1.15),
   reasoningTopP: readNumber("reasoningTopP", 0.1),
+  reasoningContextSize: readNumber("reasoningContextSize", TOKEN_LIMITS.REASONING_CONTEXT_SIZE),
+  reasoningThreads: readNumber("reasoningThreads", 4),
 
   openaiApiKey: readString("openaiApiKey", ""),
   anthropicApiKey: readString("anthropicApiKey", ""),
@@ -369,6 +378,14 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     if (isBrowser) localStorage.setItem("reasoningTopP", String(value));
     set({ reasoningTopP: value });
   },
+  setReasoningContextSize: (value: number) => {
+    if (isBrowser) localStorage.setItem("reasoningContextSize", String(value));
+    set({ reasoningContextSize: value });
+  },
+  setReasoningThreads: (value: number) => {
+    if (isBrowser) localStorage.setItem("reasoningThreads", String(value));
+    set({ reasoningThreads: value });
+  },
 
   setCustomDictionary: (words: string[]) => {
     if (isBrowser) localStorage.setItem("customDictionary", JSON.stringify(words));
@@ -397,6 +414,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
       });
     }
   },
+  setCustomDictionaryEnabled: createBooleanSetter("customDictionaryEnabled"),
 
   setOpenaiApiKey: (key: string) => {
     if (isBrowser) localStorage.setItem("openaiApiKey", key);
@@ -627,6 +645,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     if (settings.reasoningRepeatPenalty !== undefined)
       s.setReasoningRepeatPenalty(settings.reasoningRepeatPenalty);
     if (settings.reasoningTopP !== undefined) s.setReasoningTopP(settings.reasoningTopP);
+    if (settings.reasoningContextSize !== undefined)
+      s.setReasoningContextSize(settings.reasoningContextSize);
+    if (settings.reasoningThreads !== undefined) s.setReasoningThreads(settings.reasoningThreads);
   },
 
   updateApiKeys: (keys: Partial<ApiKeySettings>) => {

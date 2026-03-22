@@ -784,7 +784,10 @@
       "copied": "Copied",
       "copy": "Copy",
       "reset": "Reset",
-      "save": "Save"
+      "save": "Save",
+      "restoreStandard": "Restore Standard",
+      "restoreSmallModels": "Restore for Small Models",
+      "saveToNotes": "Save to Notes"
     },
     "defaultTestInput": "Hey Whispr, what's the weather like today?",
     "dialogs": {
@@ -795,6 +798,9 @@
       "saved": {
         "description": "Your custom prompt will be used for all future AI processing.",
         "title": "Prompt Saved"
+      },
+      "savedToNotes": {
+        "description": "Saved to notes in the Prompts section."
       }
     },
     "edit": {
@@ -1124,6 +1130,11 @@
       "temperatureHelp": "Low = deterministic, High = creative. Recommended: 0.0-0.1",
       "repeatPenaltyHelp": "Penalizes repeated words. Fixes looping. Recommended: 1.15-1.20",
       "topPHelp": "Limits vocabulary to the most probable tokens. Recommended: 0.1",
+      "contextSize": "Context Size",
+      "contextSizeHelp": "Maximum amount of text the model can consider. 8192 is default, 16384 for long documents.",
+      "threads": "Parallel Threads",
+      "threadsHelp": "Number of CPU cores dedicated to AI processing. Recommended: 4-8 for most CPUs.",
+      "threadsDescription": "Tip: For Intel Core 12th/13th/14th Gen processors, setting this to the number of P-cores (usually 4 or 6) significantly improves performance.",
       "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Just works. No configuration needed.",
       "title": "AI Text Enhancement",
@@ -1481,6 +1492,7 @@
         "qwen_qwen3_32b_q4_k_m": "Most powerful local Qwen3 with deep reasoning",
         "qwen_qwen2_5_1_5b_instruct_q5_k_m": "Small model, good for basic tasks",
         "qwen_qwen2_5_3b_instruct_q5_k_m": "Balanced model for general use",
+        "qwen_qwen2_5_3b_instruct_q4_k_m": "Recommended default for Ukrainian/English. Best balance of speed and quality.",
         "qwen_qwen2_5_7b_instruct_q4_k_m": "Large model with high quality (Q4_K_M)",
         "qwen_qwen2_5_7b_instruct_q5_k_m": "Large model, high quality reasoning (Q5_K_M)",
         "mistral_mistral_7b_instruct_v0_3_q4_k_m": "Fast and efficient instruction model",
@@ -1489,8 +1501,11 @@
         "llama_llama_3_2_3b_instruct_q4_k_m": "Small but capable multilingual model",
         "llama_llama_3_1_8b_instruct_q4_k_m": "Powerful model with great performance",
         "openai_oss_gpt_oss_20b_mxfp4": "OpenAI's open-weight model for consumer hardware",
+        "gemma_mamaylm_gemma_3_4b_it_q4_k_m": "SOTA Ukrainian-English fine-tune by INSAIT, optimized for both languages",
         "gemma_gemma_3_4b_it_q4_k_m": "Google's open-weight model, great balance of speed and quality",
-        "gemma_gemma_3_1b_it_q4_k_m": "Ultra-fast Google model, best for short dictation cleanup"
+        "gemma_gemma_3_1b_it_q4_k_m": "Ultra-fast Google model, best for short dictation cleanup",
+        "gemma_gemma_2_2b_it_q4_k_m": "Lightweight and fast Google model, suitable for quick text cleanup tasks.",
+        "phi_phi_4_mini_instruct_q4_k_m": "Powerful small model with strong logical reasoning, excellent for complex text editing."
       }
     }
   },
@@ -1607,6 +1622,9 @@
   "notes": {
     "folders": {
       "title": "Folders",
+      "personal": "Personal",
+      "meetings": "Meetings",
+      "prompts": "Prompts",
       "soon": "Soon",
       "folderName": "Folder name",
       "couldNotCreate": "Couldn't create folder",
@@ -1776,6 +1794,8 @@
   "dictionary": {
     "title": "Custom Dictionary",
     "description": "Teach the AI your vocabulary - names, jargon, and terms it might otherwise miss",
+    "enabled": "Enable Dictionary",
+    "enabledDescription": "Use your custom dictionary to improve AI cleanup and commands",
     "clearTitle": "Clear dictionary?",
     "clearDescription": "This will remove all words from your custom dictionary. This action cannot be undone.",
     "addWord": "Add word",
@@ -1813,7 +1833,8 @@
     "retry": "Retry",
     "remove": "Remove",
     "dismiss": "Not now",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "parakeetNativeGpu": "NVIDIA models natively use GPU acceleration."
   },
   "app": {
     "toasts": {
@@ -1932,23 +1953,6 @@
       "title": "OpenWhispr is a meeting recorder, not a bot",
       "description": "OpenWhispr captures audio directly from your system - it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
     }
-  },
-  "upcoming": {
-    "title": "Upcoming Meetings",
-    "transcriptions": "Transcriptions",
-    "tomorrow": "Tomorrow",
-    "noMoreMeetings": "No more meetings today",
-    "now": "Now",
-    "join": "Join",
-    "untitledEvent": "Untitled Event",
-    "screenRecordingRequired": "System Audio permission is needed to capture other participants' audio.",
-    "openSettings": "Open System Settings",
-    "signInRequired": "Sign in to use meeting recording",
-    "signInDescription": "Create an account or sign in to record and transcribe meetings.",
-    "connectCalendar": "Connect your calendar",
-    "connectCalendarDescription": "Link your Google Calendar to see upcoming meetings and automatically record notes.",
-    "notABot": "OpenWhispr records using your system audio - it never joins meetings as a bot.",
-    "connectCalendarButton": "Connect Calendar"
   },
   "notesView": {
     "searchPlaceholder": "Search notes…",

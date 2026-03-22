@@ -1,14 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Sliders,
-  Mic,
-  Brain,
-  Wrench,
-  Keyboard,
-  Shield,
-  MessageSquare,
-} from "lucide-react";
+import { Sliders, Mic, Brain, Wrench, Keyboard, Shield, MessageSquare } from "lucide-react";
 import SidebarModal, { SidebarItem } from "./ui/SidebarModal";
 import SettingsPage, { SettingsSectionType } from "./SettingsPage";
 
@@ -23,6 +15,7 @@ const SECTION_ALIASES: Record<string, SettingsSectionType> = {
   privacy: "privacyData",
   permissions: "privacyData",
   developer: "system",
+  "intelligence-local": "intelligence",
 };
 
 interface SettingsModalProps {

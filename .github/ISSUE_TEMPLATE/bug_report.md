@@ -1,38 +1,31 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Create a report to help us improve Shepit
 title: ''
-labels: ''
+labels: 'bug'
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Опишіть помилку**
+Стислий опис того, що сталося.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**Як відтворити**
+Кроки для відтворення помилки:
+1. Перейдіть до '...'
+2. Натисніть на '....'
+3. Прокрутіть вниз до '....'
+4. Побачте помилку
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Очікувана поведінка**
+Стислий опис того, що мало статися.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+**Скріншоти**
+Якщо можливо, додайте скріншоти, що ілюструють проблему.
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+**Оточення:**
+ - ОС: [наприклад, Windows 11, macOS Sequoia]
+ - Версія Shepit: [наприклад, 1.0.0]
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+**Додатковий контекст**
+Будь-яка інша інформація про проблему.

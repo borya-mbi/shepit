@@ -63,6 +63,16 @@ class WhisperCudaManager {
     return !!this.getCudaBinaryPath();
   }
 
+  getLocalVersion() {
+    const versionPath = path.join(this.getCudaBinaryDir(), ".version");
+    try {
+      if (fs.existsSync(versionPath)) {
+        return fs.readFileSync(versionPath, "utf8").trim();
+      }
+    } catch {}
+    return null;
+  }
+
   isDownloading() {
     return this._downloading;
   }
@@ -99,9 +109,34 @@ class WhisperCudaManager {
     let extractDir = null;
 
     try {
-      const releaseInfo = await this.fetchReleaseInfo();
+      let releaseInfo;
+      try {
+        releaseInfo = await this.fetchReleaseInfo();
+      } catch (err) {
+        if (err.message.includes("403") && this.isDownloaded()) {
+          debugLogger.warn("GitHub rate limit hit. Falling back to local CUDA binary.", {
+            error: err.message,
+          });
+          if (progressCallback) {
+            progressCallback({ type: "complete", percentage: 100 });
+          }
+          return;
+        }
+        throw err;
+      }
+
+      const localVersion = this.getLocalVersion();
+      if (this.isDownloaded() && releaseInfo.version === localVersion) {
+        debugLogger.info("CUDA binary is already up to date.", { version: releaseInfo.version });
+        if (progressCallback) {
+          progressCallback({ type: "complete", percentage: 100 });
+        }
+        return;
+      }
+
       debugLogger.info("CUDA binary download starting", {
         version: releaseInfo.version,
+        localVersion,
         size: releaseInfo.size,
       });
 
@@ -171,6 +206,12 @@ class WhisperCudaManager {
         path: this.getCudaBinaryPath(),
       });
 
+      try {
+        await fsPromises.writeFile(path.join(binDir, ".version"), releaseInfo.version, "utf8");
+      } catch (err) {
+        debugLogger.error("Failed to write CUDA version file", err);
+      }
+
       if (progressCallback) {
         progressCallback({ type: "complete", percentage: 100 });
       }
@@ -213,7 +254,7 @@ class WhisperCudaManager {
       const entries = await fsPromises.readdir(binDir);
 
       for (const entry of entries) {
-        if (entry === binaryName || companionPattern.test(entry)) {
+        if (entry === binaryName || companionPattern.test(entry) || entry === ".version") {
           const filePath = path.join(binDir, entry);
           try {
             const stats = await fsPromises.stat(filePath);

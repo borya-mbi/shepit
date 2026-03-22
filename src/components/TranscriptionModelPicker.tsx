@@ -108,22 +108,31 @@ function LocalModelCard({
           )}
         </div>
 
-        <div className="flex-1 min-w-0 flex items-center gap-1.5">
+        <div className="flex-1 min-w-0 flex items-center gap-2">
           <ProviderIcon provider={provider} className="w-3.5 h-3.5 shrink-0" />
-          <span className="font-semibold text-sm text-foreground truncate tracking-tight">
-            {name}
-          </span>
-          <span className="text-xs text-muted-foreground/50 tabular-nums shrink-0">
-            {actualSizeMb ? `${actualSizeMb}MB` : size}
-          </span>
-          {recommended && (
-            <span className={cardStyles.badges.recommended}>{t("common.recommended")}</span>
-          )}
-          {languageLabel && (
-            <span className="text-xs text-muted-foreground/50 font-medium shrink-0">
-              {languageLabel}
-            </span>
-          )}
+          <div className="flex-1 min-w-0 flex flex-col justify-center py-0.5">
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-sm text-foreground truncate tracking-tight">
+                {name}
+              </span>
+              {recommended && (
+                <span className="text-[10px] font-medium text-primary px-1 py-0 bg-primary/10 rounded-xs shrink-0 leading-tight">
+                  {t("common.recommended")}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="text-xs text-muted-foreground/50 tabular-nums leading-tight whitespace-normal line-clamp-2">
+                {actualSizeMb ? `${actualSizeMb}MB` : size}
+                {description && description !== size && ` · ${description}`}
+              </span>
+              {languageLabel && (
+                <span className="text-[10px] text-muted-foreground/40 font-medium shrink-0">
+                  {languageLabel}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -990,7 +999,22 @@ export default function TranscriptionModelPicker({
               </div>
             )}
 
-          <div className="p-2">
+          <div className="p-2 space-y-2">
+            {internalLocalProvider === "nvidia" && getCachedPlatform() !== "darwin" && (
+              <div className="rounded-md border border-border bg-surface-1 p-2.5 mb-1">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded bg-success/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <Zap size={12} className="text-success" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium text-foreground">{t("gpu.active")}</p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight">
+                      {t("gpu.parakeetNativeGpu", "NVIDIA models natively use GPU acceleration.")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
             {internalLocalProvider === "whisper" && renderLocalModels()}
             {internalLocalProvider === "nvidia" && renderParakeetModels()}
           </div>

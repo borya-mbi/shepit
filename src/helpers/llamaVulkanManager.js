@@ -66,6 +66,16 @@ class LlamaVulkanManager {
     return this.getBinaryPath() !== null;
   }
 
+  getLocalVersion() {
+    const versionPath = path.join(this.binDir, ".version");
+    try {
+      if (fs.existsSync(versionPath)) {
+        return fs.readFileSync(versionPath, "utf8").trim();
+      }
+    } catch {}
+    return null;
+  }
+
   getStatus() {
     return {
       supported: this.isSupported(),
@@ -86,8 +96,26 @@ class LlamaVulkanManager {
       await fsPromises.mkdir(this.binDir, { recursive: true });
       await cleanupStaleDownloads(this.binDir);
 
-      const release = await this._fetchJson(GITHUB_RELEASE_URL);
+      let release;
+      try {
+        release = await this._fetchJson(GITHUB_RELEASE_URL);
+      } catch (err) {
+        if (err.message.includes("403") && this.isDownloaded()) {
+          debugLogger.warn("GitHub rate limit hit. Falling back to local Vulkan binary.", {
+            error: err.message,
+          });
+          return { success: true };
+        }
+        throw err;
+      }
+
       if (!release?.assets) throw new Error("Could not fetch llama.cpp release info");
+
+      const localVersion = this.getLocalVersion();
+      if (this.isDownloaded() && release.tag_name && release.tag_name === localVersion) {
+        debugLogger.info("Vulkan binary is already up to date.", { version: release.tag_name });
+        return { success: true };
+      }
 
       const config = this._getConfig();
       const asset = release.assets.find((a) => config.assetPattern.test(a.name));
@@ -129,6 +157,16 @@ class LlamaVulkanManager {
         }
 
         debugLogger.info("Vulkan llama-server installed", { path: outputPath });
+
+        try {
+          await fsPromises.writeFile(
+            path.join(this.binDir, ".version"),
+            release.tag_name || "unknown",
+            "utf8"
+          );
+        } catch (err) {
+          debugLogger.error("Failed to write Vulkan version file", err);
+        }
       } finally {
         await fsPromises.rm(extractDir, { recursive: true, force: true }).catch(() => {});
         await fsPromises.unlink(archivePath).catch(() => {});
@@ -161,7 +199,7 @@ class LlamaVulkanManager {
     try {
       const entries = await fsPromises.readdir(this.binDir);
       for (const entry of entries) {
-        if (entry === config.outputName || config.libPattern.test(entry)) {
+        if (entry === config.outputName || config.libPattern.test(entry) || entry === ".version") {
           await fsPromises.unlink(path.join(this.binDir, entry)).catch(() => {});
           deletedCount++;
         }

@@ -119,7 +119,7 @@ export default function ModelCardList({
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-linear-to-b from-primary via-primary to-primary/80 rounded-l-md" />
             )}
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               {/* Status dot with LED glow */}
               <div
                 className={`w-1.5 h-1.5 rounded-full shrink-0 ${getStatusDotClass()} ${
@@ -132,33 +132,37 @@ export default function ModelCardList({
               />
 
               {/* Icon */}
-              {model.icon ? (
-                <img
-                  src={model.icon}
-                  alt=""
-                  className={`w-3.5 h-3.5 shrink-0 ${model.invertInDark ? "icon-monochrome" : ""}`}
-                  aria-hidden="true"
-                />
-              ) : (
-                <Globe className="w-3.5 h-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              )}
+              <div className="shrink-0">
+                {model.icon ? (
+                  <img
+                    src={model.icon}
+                    alt=""
+                    className={`w-3.5 h-3.5 ${model.invertInDark ? "icon-monochrome" : ""}`}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Globe className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                )}
+              </div>
 
-              {/* Model info - inline */}
-              <span className="text-sm font-semibold text-foreground truncate tracking-tight">
-                {model.label}
-              </span>
-              {model.description && (
-                <span className="text-xs text-muted-foreground/50 tabular-nums shrink-0">
-                  {model.description}
-                </span>
-              )}
-
-              {/* Recommended badge */}
-              {model.recommended && (
-                <span className="text-xs font-medium text-primary px-1.5 py-0.5 bg-primary/10 rounded-sm shrink-0">
-                  Recommended
-                </span>
-              )}
+              {/* Model info - two lines */}
+              <div className="flex-1 min-w-0 flex flex-col justify-center py-0.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-semibold text-foreground truncate tracking-tight">
+                    {model.label}
+                  </span>
+                  {model.recommended && (
+                    <span className="text-[10px] font-medium text-primary px-1 py-0 bg-primary/10 rounded-xs shrink-0 leading-tight">
+                      Recommended
+                    </span>
+                  )}
+                </div>
+                {model.description && (
+                  <span className="text-xs text-muted-foreground/50 tabular-nums leading-tight whitespace-normal line-clamp-2">
+                    {model.description}
+                  </span>
+                )}
+              </div>
 
               {/* Actions - right aligned */}
               <div className="ml-auto flex items-center gap-1.5 shrink-0">

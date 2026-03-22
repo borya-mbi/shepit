@@ -41,9 +41,9 @@ function levenshteinDistance(a: string, b: string): number {
 }
 
 function maxEditsForLength(len: number): number {
-  if (len <= 4) return 0;
-  if (len <= 6) return 1;
-  return 2;
+  if (len < 5) return 0; // No fuzzy matching for short names
+  if (len <= 7) return 1; // 1 edit allowed for medium names
+  return 2; // 2 edits allowed for long names
 }
 
 function detectAgentName(transcript: string, agentName: string): boolean {
@@ -96,7 +96,8 @@ export function getSystemPrompt(
   customDictionary?: string[],
   language?: string,
   transcript?: string,
-  uiLanguage?: string
+  uiLanguage?: string,
+  customDictionaryEnabled: boolean = true
 ): string {
   const name = agentName?.trim() || "Assistant";
   const prompts = getPromptBundle(uiLanguage);
@@ -127,7 +128,7 @@ export function getSystemPrompt(
     prompt += "\n\n" + langInstruction;
   }
 
-  if (customDictionary && customDictionary.length > 0) {
+  if (customDictionaryEnabled && customDictionary && customDictionary.length > 0) {
     prompt += prompts.dictionarySuffix + customDictionary.join(", ");
   }
 

@@ -57,18 +57,17 @@ export default function ControlPanelSidebar({
 }: ControlPanelSidebarProps) {
   const { t } = useTranslation();
 
-
   const navItems: {
     id: ControlPanelView;
     label: string;
     icon: React.ComponentType<{ size?: number; className?: string }>;
   }[] = [
-      { id: "home", label: t("sidebar.home"), icon: Home },
-      { id: "personal-notes", label: t("sidebar.notes"), icon: NotebookPen },
-      { id: "upload", label: t("sidebar.upload"), icon: Upload },
-      { id: "dictionary", label: t("sidebar.dictionary"), icon: BookOpen },
-      { id: "integrations", label: t("sidebar.integrations"), icon: Blocks },
-    ];
+    { id: "home", label: t("sidebar.home"), icon: Home },
+    { id: "personal-notes", label: t("sidebar.notes"), icon: NotebookPen },
+    { id: "upload", label: t("sidebar.upload"), icon: Upload },
+    { id: "dictionary", label: t("sidebar.dictionary"), icon: BookOpen },
+    { id: "integrations", label: t("sidebar.integrations"), icon: Blocks },
+  ];
 
   return (
     <div className="w-48 h-full shrink-0 border-r border-border/15 dark:border-white/6 flex flex-col bg-surface-1/60 dark:bg-surface-1">
@@ -144,7 +143,6 @@ export default function ControlPanelSidebar({
       </nav>
 
       <div className="flex-1" />
-
 
       <div className="px-2 pb-2 space-y-0.5">
         {updateAction && (

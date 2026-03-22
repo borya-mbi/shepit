@@ -1076,7 +1076,17 @@
           "description": "Configurez votre propre fournisseur et clé API.",
           "title": "Basculé vers la configuration personnalisée"
         }
-      }
+      },
+      "inferenceParams": "Paramètres d'inférence",
+      "inferenceParamsDescription": "Contrôlez les performances et le comportement du modèle de raisonnement local.",
+      "temperatureHelp": "Une valeur plus élevée augmente la créativité, une valeur plus faible est meilleure pour la logique.",
+      "repeatPenaltyHelp": "Empêche le modèle de se répéter dans ses réponses.",
+      "topPHelp": "Contrôle la diversité des réponses via l'échantillonnage.",
+      "contextSize": "Taille du contexte",
+      "contextSizeHelp": "Quantité de mémoire allouée à la fenêtre de contexte (en tokens).",
+      "threads": "Threads parallèles",
+      "threadsHelp": "Nombre de cœurs de processeur pour l'IA. Recommandé : 4-8 pour la plupart des CPU.",
+      "threadsDescription": "Astuce : Pour les processeurs Intel Core 12/13/14ème Gén, régler ceci sur le nombre de cœurs P (souvent 4 ou 6) améliore nettement les performances."
     },
     "developer": {
       "clearCache": "Vider le cache",
@@ -1415,7 +1425,11 @@
         "llama_llama_3_1_8b_instruct_q4_k_m": "Modèle puissant avec d'excellentes performances",
         "openai_oss_gpt_oss_20b_mxfp4": "Modèle open-weight d'OpenAI pour matériel grand public",
         "gemma_gemma_3_4b_it_q4_k_m": "Modèle open-weight de Google, excellent équilibre vitesse/qualité",
-        "gemma_gemma_3_1b_it_q4_k_m": "Modèle Google ultra-rapide, idéal pour le nettoyage de courtes dictées"
+        "gemma_gemma_3_1b_it_q4_k_m": "Modèle Google ultra-rapide, idéal pour le nettoyage de courtes dictées",
+        "qwen_qwen2_5_3b_instruct_q4_k_m": "Meilleur équilibre vitesse/qualité pour l'ukrainien et l'anglais",
+        "mamaylm_gemma_3_4b_it_q4_k_m": "Modèle SOTA pour l'ukrainien (INSAIT)",
+        "google_gemma_2_2b_it_q4_k_m": "Modèle Google léger et rapide",
+        "microsoft_phi_4_mini_instruct_q4_k_m": "Modèle Microsoft compact et performant"
       }
     }
   },

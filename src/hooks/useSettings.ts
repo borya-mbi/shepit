@@ -19,6 +19,7 @@ export interface TranscriptionSettings {
   cloudTranscriptionBaseUrl?: string;
   cloudTranscriptionMode: string;
   customDictionary: string[];
+  customDictionaryEnabled: boolean;
   assemblyAiStreaming: boolean;
 }
 
@@ -31,6 +32,8 @@ export interface ReasoningSettings {
   reasoningTemperature: number;
   reasoningRepeatPenalty: number;
   reasoningTopP: number;
+  reasoningContextSize: number;
+  reasoningThreads: number;
 }
 
 export interface HotkeySettings {
@@ -106,10 +109,10 @@ function useSettingsInternal() {
   // Auto-learn corrections from user edits in external apps
   const [autoLearnCorrections, setAutoLearnCorrectionsRaw] = useLocalStorage(
     "autoLearnCorrections",
-    true,
+    false,
     {
       serialize: String,
-      deserialize: (value: string) => value !== "false",
+      deserialize: (value: string) => value === "true",
     }
   );
 
@@ -182,9 +185,12 @@ function useSettingsInternal() {
     reasoningTemperature: store.reasoningTemperature,
     reasoningRepeatPenalty: store.reasoningRepeatPenalty,
     reasoningTopP: store.reasoningTopP,
+    reasoningContextSize: store.reasoningContextSize,
+    reasoningThreads: store.reasoningThreads,
     cloudTranscriptionMode: store.cloudTranscriptionMode,
     cloudReasoningMode: store.cloudReasoningMode,
     customDictionary: store.customDictionary,
+    customDictionaryEnabled: store.customDictionaryEnabled,
     assemblyAiStreaming: store.assemblyAiStreaming,
     setAssemblyAiStreaming: store.setAssemblyAiStreaming,
     useReasoningModel: store.useReasoningModel,
@@ -214,12 +220,15 @@ function useSettingsInternal() {
     setCloudTranscriptionMode: store.setCloudTranscriptionMode,
     setCloudReasoningMode: store.setCloudReasoningMode,
     setCustomDictionary: store.setCustomDictionary,
+    setCustomDictionaryEnabled: store.setCustomDictionaryEnabled,
     setUseReasoningModel: store.setUseReasoningModel,
     setReasoningModel: store.setReasoningModel,
     setReasoningProvider: store.setReasoningProvider,
     setReasoningTemperature: store.setReasoningTemperature,
     setReasoningRepeatPenalty: store.setReasoningRepeatPenalty,
     setReasoningTopP: store.setReasoningTopP,
+    setReasoningContextSize: store.setReasoningContextSize,
+    setReasoningThreads: store.setReasoningThreads,
     setOpenaiApiKey: store.setOpenaiApiKey,
     setAnthropicApiKey: store.setAnthropicApiKey,
     setGeminiApiKey: store.setGeminiApiKey,
