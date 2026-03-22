@@ -2,26 +2,23 @@
   <img src="src/assets/logo.svg" alt="Shepit" width="120" />
 </p>
 
-<h1 align="center">Shepit — офлайн-диктування українською 🇺🇦</h1>
+<h1 align="center">Shepit - офлайн-диктування українською 🇺🇦</h1>
 
 <p align="center">
-  <a href="https://github.com/Borya/shepit/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Borya/shepit?style=flat" alt="License" /></a>
+  <a href="https://github.com/borya-mbi/shepit/blob/main/LICENSE"><img src="https://img.shields.io/github/license/borya-mbi/shepit?style=flat" alt="License" /></a>
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey?style=flat" alt="Platform" />
-  <a href="https://github.com/Borya/shepit/releases/latest"><img src="https://img.shields.io/github/v/release/Borya/shepit?style=flat&sort=semver" alt="GitHub release" /></a>
-  <a href="https://github.com/Borya/shepit/releases"><img src="https://img.shields.io/github/downloads/Borya/shepit/total?style=flat&color=blue" alt="Downloads" /></a>
-  <a href="https://github.com/Borya/shepit/stargazers"><img src="https://img.shields.io/github/stars/Borya/shepit?style=flat" alt="GitHub stars" /></a>
+  <a href="https://github.com/borya-mbi/shepit/releases/latest"><img src="https://img.shields.io/github/v/release/borya-mbi/shepit?style=flat&sort=semver" alt="GitHub release" /></a>
+  <a href="https://github.com/borya-mbi/shepit/releases"><img src="https://img.shields.io/github/downloads/borya-mbi/shepit/total?style=flat&color=blue" alt="Downloads" /></a>
+  <a href="https://github.com/borya-mbi/shepit/stargazers"><img src="https://img.shields.io/github/stars/borya-mbi/shepit?style=flat" alt="GitHub stars" /></a>
 </p>
 
-<p align="center">
+<div align="center">
+
 Shepit перетворює голос у текст локально, без хмари.
-Засновано на [open-whisper](https://github.com/HeroTools/open-whisper)
-від HeroTools, суттєво перероблено: прибрано хмарні залежності,
-додано підтримку українських Whisper-моделей, виправлено критичні
-помилки та повністю локалізовано інтерфейс.</p>
+Засновано на [open-whisper](https://github.com/HeroTools/open-whisper) від HeroTools, суттєво перероблено: прибрано хмарні залежності, додано підтримку українських Whisper-моделей, виправлено критичні помилки та повністю локалізовано інтерфейс.
 
-## Star History
+</div>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=OpenWhispr/openwhispr&type=date&legend=top-left)](https://www.star-history.com/#OpenWhispr/openwhispr&type=date&legend=top-left)
 
 ## License
 
@@ -43,7 +40,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### AI Agent Mode
 
 - 🤖 **Agent Overlay**: Glassmorphism chat overlay with real-time AI streaming, resizable window, and conversation history
-- 🎯 **Agent Naming**: Personalize your AI assistant with a custom name — say "Hey [AgentName]" to give commands
+- 🎯 **Agent Naming**: Personalize your AI assistant with a custom name - say "Hey [AgentName]" to give commands
 - 🧠 **Multi-Provider AI**:
   - **OpenAI**: GPT-5, GPT-4.1, o-series reasoning models
   - **Anthropic**: Claude Opus 4.6, Claude Sonnet 4.6
@@ -56,7 +53,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - 📅 **Google Calendar Integration**: Connect multiple Google accounts, view upcoming meetings in the sidebar, and receive auto-detection prompts
 - 🎙️ **Live Meeting Transcription**: Record and transcribe meetings in real-time via OpenAI Realtime API with automatic meeting detection (Zoom, Teams, FaceTime)
-- ⚡ **WebSocket Streaming for BYOK**: Real-time OpenAI Realtime API streaming for standard dictation mode, not just meetings — unified streaming path for all transcription
+- ⚡ **WebSocket Streaming for BYOK**: Real-time OpenAI Realtime API streaming for standard dictation mode, not just meetings - unified streaming path for all transcription
 - ⌨️ **Meeting Hotkey**: Dedicated hotkey to start/stop meeting transcription independently from dictation
 - 🔍 **Smart Detection**: Combines process monitoring, sustained audio detection, and calendar awareness to detect meetings automatically
 
@@ -67,19 +64,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - ☁️ **Cloud Sync**: Local-first storage with cloud backup and semantic search
 - 📁 **Folder Organization**: Organize notes into custom folders with drag-and-drop
 
-### Cloud & Account
-
-- ☁️ **OpenWhispr Cloud**: Sign in and transcribe instantly — no API keys needed, with free and Pro plans
-- 🔐 **Account System**: Google OAuth and email/password sign-in with email verification
-- 💳 **Subscription Management**: Free tier (2,000 words/week), Pro tier (unlimited), 7-day free trial
-- 🔗 **Referral Program**: Invite friends and earn free Pro months with shareable referral cards
 
 ### Platform & UI
 
 - 🌐 **Cross-Platform**: Works on macOS, Windows, and Linux
 - 🎨 **Modern UI**: Built with React 19, TypeScript, and Tailwind CSS v4
 - 🖱️ **Draggable Interface**: Move the dictation panel anywhere on your screen with configurable start position
-- 🌐 **Globe Key Toggle (macOS)**: Optional Fn/Globe key listener for a hardware-level dictation trigger — no Input Monitoring permission required
+- 🌐 **Globe Key Toggle (macOS)**: Optional Fn/Globe key listener for a hardware-level dictation trigger - no Input Monitoring permission required
 - ⌨️ **Compound Hotkeys**: Support for multi-key combinations like `Cmd+Shift+K`
 - 🎙️ **Push-to-Talk (Windows)**: Native low-level keyboard hook for true push-to-talk with compound hotkey support
 - 🐧 **GNOME Wayland Support**: Native global shortcuts via D-Bus for GNOME Wayland users
@@ -100,8 +91,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 1. **Clone the repository**:
 
    ```bash
-   git clone https://github.com/OpenWhispr/openwhispr.git
-   cd openwhispr
+   git clone https://github.com/borya-mbi/shepit.git
+   cd shepit
    ```
 
 2. **Install dependencies**:
@@ -156,9 +147,9 @@ If you want to build a standalone app for personal use:
 # Build without code signing (no certificates required)
 npm run pack
 
-# The unsigned app will be in: dist/mac-arm64/OpenWhispr.app (macOS)
-# or dist/win-unpacked/OpenWhispr.exe (Windows)
-# or dist/linux-unpacked/open-whispr (Linux)
+# The unsigned app will be in: dist/mac-arm64/Shepit.app (macOS)
+# or dist/win-unpacked/Shepit.exe (Windows)
+# or dist/linux-unpacked/shepit (Linux)
 ```
 
 **Note**: On macOS, you may see a security warning when first opening the unsigned app. Right-click and select "Open" to bypass this.
@@ -167,7 +158,7 @@ npm run pack
 
 **Native Paste Binary (`windows-fast-paste`)**:
 
-OpenWhispr ships a native C binary for pasting text on Windows, using the Win32 `SendInput` API. This is the **primary** paste mechanism — `nircmd` and PowerShell are only used as fallbacks if the native binary fails.
+Shepit ships a native C binary for pasting text on Windows, using the Win32 `SendInput` API. This is the **primary** paste mechanism - `nircmd` and PowerShell are only used as fallbacks if the native binary fails.
 
 How it works:
 
@@ -192,7 +183,7 @@ The build script (`scripts/build-windows-fast-paste.js`) first attempts to downl
 
 #### Linux (Multiple Package Formats)
 
-OpenWhispr now supports multiple Linux package formats for maximum compatibility:
+Shepit now supports multiple Linux package formats for maximum compatibility:
 
 **Available Formats**:
 
@@ -209,10 +200,10 @@ OpenWhispr now supports multiple Linux package formats for maximum compatibility
 npm run build:linux
 
 # Find packages in dist/:
-# - OpenWhispr-x.x.x-linux-x64.AppImage
-# - OpenWhispr-x.x.x-linux-x64.deb
-# - OpenWhispr-x.x.x-linux-x64.rpm
-# - OpenWhispr-x.x.x-linux-x64.tar.gz
+# - Shepit-x.x.x-linux-x64.AppImage
+# - Shepit-x.x.x-linux-x64.deb
+# - Shepit-x.x.x-linux-x64.rpm
+# - Shepit-x.x.x-linux-x64.tar.gz
 ```
 
 **Optional: Building Flatpak** (requires additional setup):
@@ -235,27 +226,27 @@ npm run build:linux
 
 ```bash
 # Debian/Ubuntu
-sudo apt install ./dist/OpenWhispr-*-linux-x64.deb
+sudo apt install ./dist/Shepit-*-linux-x64.deb
 
 # Fedora/RHEL
-sudo dnf install ./dist/OpenWhispr-*-linux-x64.rpm
+sudo dnf install ./dist/Shepit-*-linux-x64.rpm
 
 # Universal tar.gz (no root required)
-tar -xzf dist/OpenWhispr-*-linux-x64.tar.gz
-cd OpenWhispr-*/
-./openwhispr
+tar -xzf dist/Shepit-*-linux-x64.tar.gz
+cd Shepit-*/
+./shepit
 
 # Flatpak
-flatpak install --user ./dist/OpenWhispr-*-linux-x64.flatpak
+flatpak install --user ./dist/Shepit-*-linux-x64.flatpak
 
 # AppImage (existing method)
-chmod +x dist/OpenWhispr-*.AppImage
-./dist/OpenWhispr-*.AppImage
+chmod +x dist/Shepit-*.AppImage
+./dist/Shepit-*.AppImage
 ```
 
 **Native Paste Binary (`linux-fast-paste`)**:
 
-OpenWhispr ships a native C binary for pasting text on Linux, compiled automatically at build time. This is the **primary** paste mechanism — external tools like `xdotool` and `wtype` are only used as fallbacks if the native binary fails.
+Shepit ships a native C binary for pasting text on Linux, compiled automatically at build time. This is the **primary** paste mechanism - external tools like `xdotool` and `wtype` are only used as fallbacks if the native binary fails.
 
 How it works:
 
@@ -284,7 +275,7 @@ The build script (`scripts/build-linux-fast-paste.js`) runs during `npm run comp
 3. Caches the binary and skips rebuilds unless the source or flags change
 4. Gracefully falls back to system tools if compilation fails
 
-If the native binary isn't available, OpenWhispr falls back to external paste tools in this order:
+If the native binary isn't available, Shepit falls back to external paste tools in this order:
 
 **Fallback Dependencies for Automatic Paste**:
 
@@ -354,13 +345,13 @@ sudo dnf install kdotool  # Fedora/RHEL
 sudo pacman -S kdotool    # Arch
 ```
 
-> ℹ️ **Note**: OpenWhispr automatically tries paste methods in this order: native `linux-fast-paste` binary (XTest or uinput) → `wtype` → `ydotool` → `xdotool` (for XWayland apps). If no paste method works, text will still be copied to the clipboard - you'll just need to paste manually with Ctrl+V.
+> ℹ️ **Note**: Shepit automatically tries paste methods in this order: native `linux-fast-paste` binary (XTest or uinput) → `wtype` → `ydotool` → `xdotool` (for XWayland apps). If no paste method works, text will still be copied to the clipboard - you'll just need to paste manually with Ctrl+V.
 
 > ⚠️ **ydotool Requirements**: The `ydotoold` daemon must be running for ydotool to work. Start it manually with `sudo ydotoold &` or enable the systemd service as shown above.
 
 **GNOME Wayland Global Hotkeys**:
 
-On GNOME Wayland, Electron's standard global shortcuts don't work due to Wayland's security model. OpenWhispr automatically uses native GNOME keyboard shortcuts via D-Bus and gsettings:
+On GNOME Wayland, Electron's standard global shortcuts don't work due to Wayland's security model. Shepit automatically uses native GNOME keyboard shortcuts via D-Bus and gsettings:
 
 - Hotkeys are registered as GNOME custom shortcuts (visible in Settings → Keyboard → Shortcuts)
 - Default hotkey is `Alt+R` (backtick not supported on GNOME Wayland)
@@ -386,14 +377,13 @@ npm run build:linux  # Linux
 ### First Time Setup
 
 1. **Choose Processing Method**:
-   - **OpenWhispr Cloud**: Sign in for instant cloud transcription with free and Pro plans
    - **Bring Your Own Key**: Use your own OpenAI/Groq/AssemblyAI API keys
    - **Local Processing**: Download Whisper or Parakeet models for completely private transcription
 
 2. **Grant Permissions**:
    - **Microphone Access**: Required for voice recording
    - **Accessibility Permissions**: Required for automatic text pasting (macOS)
-   - **Screen Recording** (optional, macOS): Required for meeting audio capture — prompted during onboarding if you want meeting features
+   - **Screen Recording** (optional, macOS): Required for meeting audio capture - prompted during onboarding if you want meeting features
 
 3. **Name Your Agent**: Give your AI assistant a personal name (e.g., "Assistant", "Jarvis", "Alex")
    - Makes interactions feel more natural and conversational
@@ -426,11 +416,11 @@ npm run build:linux  # Linux
 
 ### Uninstall & Cache Cleanup
 
-- **In-App**: Use _Settings → General → Local Model Storage → Remove Downloaded Models_ to clear cached Whisper and Parakeet models from `~/.cache/openwhispr/` (or `%USERPROFILE%\.cache\openwhispr\` on Windows).
+- **In-App**: Use _Settings → General → Local Model Storage → Remove Downloaded Models_ to clear cached Whisper and Parakeet models from `~/.cache/shepit/` (or `%USERPROFILE%\.cache\shepit\` on Windows).
 - **Audio Files**: Retained audio files are stored in your app data directory and cleaned up automatically after 30 days. Clear manually via Settings if needed.
 - **Windows Uninstall**: The NSIS uninstaller automatically deletes the cache directory.
 - **Linux Packages**: `deb`/`rpm` post-uninstall scripts also remove cached models.
-- **macOS**: If you uninstall manually, remove `~/Library/Caches` or `~/.cache/openwhispr/` if desired.
+- **macOS**: If you uninstall manually, remove `~/Library/Caches` or `~/.cache/shepit/` if desired.
 
 ### Agent Naming & AI Processing
 
@@ -471,7 +461,7 @@ Improve transcription accuracy for specific words, names, or technical terms:
 
 - Uncommon names (e.g., "Sergey", "Xanthe")
 - Technical jargon (e.g., "Kubernetes", "OAuth")
-- Brand names (e.g., "OpenWhispr", "whisper.cpp")
+- Brand names (e.g., "Shepit", "whisper.cpp")
 - Domain-specific terms (e.g., "amortization", "polymerase")
 
 ### Agent Mode
@@ -496,10 +486,6 @@ Automatically detect and transcribe meetings with Google Calendar integration:
 
 ### Processing Options
 
-- **OpenWhispr Cloud**:
-  - Sign in with Google or email — no API keys needed
-  - Free plan: 2,000 words/week with 7-day Pro trial for new accounts
-  - Pro plan: unlimited transcriptions
 - **Bring Your Own Key (BYOK)**:
   - Use your own API keys from OpenAI, Groq, Mistral, AssemblyAI, or custom endpoints
   - Full control over provider and model selection
@@ -511,7 +497,7 @@ Automatically detect and transcribe meetings with Google Calendar integration:
 ## Project Structure
 
 ```
-open-whispr/
+shepit/
 ├── main.js              # Electron main process & IPC handlers
 ├── preload.js           # Electron preload script & API bridge
 ├── setup.js             # First-time setup script
@@ -696,10 +682,10 @@ DEBUG=false
 
 ### Local Whisper Setup
 
-For local processing, OpenWhispr uses OpenAI's Whisper model via whisper.cpp - a high-performance C++ implementation:
+For local processing, Shepit uses OpenAI's Whisper model via whisper.cpp - a high-performance C++ implementation:
 
 1. **Bundled Binary**: whisper.cpp is bundled with the app for all platforms
-2. **GGML Models**: Downloads optimized GGML models on first use to `~/.cache/openwhispr/whisper-models/`
+2. **GGML Models**: Downloads optimized GGML models on first use to `~/.cache/shepit/whisper-models/`
 3. **No Dependencies**: No Python or other runtime required
 
 **System Fallback**: If the bundled binary fails, install via package manager:
@@ -713,15 +699,13 @@ For local processing, OpenWhispr uses OpenAI's Whisper model via whisper.cpp - a
 
 - Sufficient disk space for models (75MB - 3GB depending on model)
 
-**Upgrading from Python-based version**: If you previously used the Python-based Whisper, you'll need to re-download models in GGML format. You can safely delete the old Python environment (`~/.openwhispr/python/`) and PyTorch models (`~/.cache/whisper/`) to reclaim disk space.
-
 ### Local Parakeet Setup (Alternative)
 
-OpenWhispr also supports NVIDIA Parakeet models via sherpa-onnx - a fast alternative to Whisper:
+Shepit also supports NVIDIA Parakeet models via sherpa-onnx - a fast alternative to Whisper:
 
 1. **Bundled Binary**: sherpa-onnx is bundled with the app for all platforms
 2. **INT8 Quantized Models**: Efficient CPU inference
-3. **Models stored in**: `~/.cache/openwhispr/parakeet-models/`
+3. **Models stored in**: `~/.cache/shepit/parakeet-models/`
 
 **Available Models**:
 
@@ -735,7 +719,7 @@ OpenWhispr also supports NVIDIA Parakeet models via sherpa-onnx - a fast alterna
 ### Customization
 
 - **Hotkey**: Change in the Control Panel (default: backtick `) - fully customizable
-- **Panel Position**: Drag the dictation panel to any location on your screen`
+- **Panel Position**: Drag the dictation panel to any location on your screen
 - **Processing Method**: Choose local or cloud in Control Panel
 - **Whisper Model**: Select quality vs speed in Control Panel
 - **UI Theme**: Edit CSS variables in `src/index.css`
@@ -761,14 +745,14 @@ We welcome contributions! Please follow these steps:
 
 ## Security
 
-OpenWhispr is designed with privacy and security in mind:
+Shepit is designed with privacy and security in mind:
 
 - **Local Processing Option**: Keep your voice data completely private
 - **No Analytics**: We don't collect any usage data or telemetry
 - **Open Source**: All code is available for review
 - **Secure Storage**: API keys are stored securely in your system's keychain/credential manager
 - **Minimal Permissions**: Only requests necessary permissions (microphone, accessibility, screen recording for meetings)
-- **OAuth 2.0 PKCE**: Google Calendar uses secure PKCE flow — no client secrets stored
+- **OAuth 2.0 PKCE**: Google Calendar uses secure PKCE flow - no client secrets stored
 - **Local-First Notes**: Notes are stored locally in SQLite; cloud sync is optional
 
 ## Troubleshooting
@@ -778,7 +762,7 @@ OpenWhispr is designed with privacy and security in mind:
 1. **Microphone permissions**: Grant permissions in System Preferences/Settings
 2. **Accessibility permissions (macOS)**: Required for automatic text pasting
    - Go to System Settings → Privacy & Security → Accessibility
-   - Add OpenWhispr and enable the checkbox
+   - Add Shepit and enable the checkbox
    - Use "Fix Permission Issues" in Control Panel if needed
 3. **API key errors** (cloud processing only): Ensure your OpenAI API key is valid and has credits
    - Set key through Control Panel or .env file
@@ -806,26 +790,24 @@ OpenWhispr is designed with privacy and security in mind:
 
 ### Getting Help
 
-- Check the [Issues](https://github.com/OpenWhispr/openwhispr/issues) page
+- Check the [Issues](https://github.com/borya-mbi/shepit/issues) page
 - Review the console logs for debugging information
 - For local processing: Ensure whisper.cpp is accessible and models are downloaded
-- For cloud processing: Verify your OpenAI API key and billing status
 - Check the Control Panel for system status and diagnostics
 
 ### Performance Tips
 
 - **Local Processing**: Use "base" model for best balance of speed and accuracy
-- **Cloud Processing**: Generally faster but requires internet connection
 - **Model Selection**: tiny (fastest) → base (recommended) → small → medium → large (best quality)
 - **Permissions**: Ensure all required permissions are granted for smooth operation
 
 ## FAQ
 
-**Q: Is OpenWhispr really free?**
-A: Yes! OpenWhispr is open source and free to use. The free plan includes 2,000 words/week of cloud transcription, and local processing is completely free with no limits. Paid plans start from as little as $8/month.
+**Q: Is Shepit really free?**
+A: Yes! Shepit is open source and free to use natively via standard local processing with no limits. Optional upstream cloud features may have separate costs.
 
 **Q: Which processing method should I use?**
-A: Use local processing for privacy and offline use. Use cloud processing for speed and convenience.
+A: Local processing is highly recommended for privacy and offline use. Upstream cloud processing is only for advanced users with their own API keys who need speed.
 
 **Q: Can I use this commercially?**
 A: Yes! The MIT license allows commercial use.
@@ -834,30 +816,29 @@ A: Yes! The MIT license allows commercial use.
 A: Open the Control Panel (right-click tray icon) and go to Settings. You can set any key as your hotkey.
 
 **Q: Is my data secure?**
-A: With local processing, your audio never leaves your device. With cloud processing, audio is sent to OpenAI's servers (see their privacy policy).
+A: With local processing, which is the default, your voice data never leaves your device.
 
 **Q: What languages are supported?**
-A: OpenWhispr supports 58 languages including English, Spanish, French, German, Chinese, Japanese, and more. Set your preferred language in the .env file or use auto-detect.
+A: Shepit supports 58 languages including Ukrainian, English, Spanish, French, German, Chinese, Japanese, and more. Set your preferred language in the settings or use auto-detect.
 
 **Q: What is Agent Mode?**
 A: Agent Mode opens a chat overlay where you can have interactive AI conversations using voice. It supports streaming responses from all providers (OpenAI, Anthropic, Gemini, Groq, local) and saves conversation history.
 
 **Q: How does meeting transcription work?**
-A: Connect your Google Calendar in Integrations. When a meeting starts (Zoom, Teams, FaceTime), OpenWhispr detects it and offers to record. Audio is transcribed in real-time via OpenAI Realtime API. On macOS, screen recording permission is required to capture meeting audio.
+A: Connect your Google Calendar in Integrations. When a meeting starts (Zoom, Teams, FaceTime), Shepit detects it and offers to record. Audio is transcribed in real-time. On macOS, screen recording permission is required to capture meeting audio.
 
 **Q: Where are my notes stored?**
 A: Notes are stored locally in SQLite with optional cloud sync. They support full-text search (FTS5), folder organization, and AI-powered enhancement actions.
 
-**Q: Does OpenWhispr require Input Monitoring on macOS?**
-A: No. As of v1.6.0, OpenWhispr uses NSEvent monitors instead of CGEvent taps, eliminating the Input Monitoring permission requirement. Only Microphone and Accessibility permissions are needed (plus Screen Recording for meeting features).
+**Q: Does Shepit require Input Monitoring on macOS?**
+A: No. Shepit uses NSEvent monitors instead of CGEvent taps, eliminating the Input Monitoring permission requirement. Only Microphone and Accessibility permissions are needed (plus Screen Recording for meeting features).
 
 ## Project Status
 
-OpenWhispr is actively maintained and ready for production use. Current version: 1.6.5
+Shepit is actively maintained and ready for production use. Current version: 1.0.0
 
 - ✅ Core dictation with local and cloud processing
 - ✅ Cross-platform support (macOS, Windows, Linux)
-- ✅ OpenWhispr Cloud with account system, usage tracking, and Stripe billing
 - ✅ Multi-provider AI (OpenAI, Anthropic, Gemini, Groq, Mistral, Local)
 - ✅ Agent Mode with streaming chat overlay and conversation history
 - ✅ Google Calendar integration with automatic meeting detection
@@ -870,13 +851,12 @@ OpenWhispr is actively maintained and ready for production use. Current version:
 - ✅ NVIDIA Parakeet support via sherpa-onnx
 - ✅ Compound hotkeys and Windows Push-to-Talk
 - ✅ GNOME Wayland and Hyprland native global shortcuts
-- ✅ Referral program with shareable invite cards
 - ✅ Dedicated meeting mode hotkey
 - ✅ CodeQL static analysis and Dependabot dependency updates
 
 ## Acknowledgments
 
-- **[OpenAI Whisper](https://github.com/openai/whisper)** - The speech recognition model that powers both local and cloud transcription
+- **[OpenAI Whisper](https://github.com/openai/whisper)** - The speech recognition model that powers local transcription
 - **[whisper.cpp](https://github.com/ggerganov/whisper.cpp)** - High-performance C++ implementation of Whisper for local processing
 - **[NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)** - Fast ASR model for efficient local transcription
 - **[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)** - Cross-platform ONNX runtime for Parakeet model inference
